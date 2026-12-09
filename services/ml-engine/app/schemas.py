@@ -153,6 +153,7 @@ class CatalystItem(BaseSchema):
     polarity: CatalystPolarity
     affected_us_themes: list[str] = Field(default_factory=list)
     urgency_days: int = Field(..., ge=0)
+    confidence: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     affected_tickers: list[AffectedTickerExposure] = Field(default_factory=list)
     source_url: Optional[str] = None
     dedup_cluster_id: Optional[UUID] = None

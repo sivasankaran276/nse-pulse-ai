@@ -1,0 +1,1103 @@
+{
+  "as_of_utc": "2026-12-09T13:56:36.726175Z",
+  "market_session_tag": "US_PRE_MARKET",
+  "total_count": 16,
+  "bullish_catalysts": [
+    {
+      "id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "source": "US_NSA_DIRECTIVE_SAMPLE",
+      "headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "published_utc": "2026-12-09T10:56:34.915946Z",
+      "market_session_tag": "IST_POST_CLOSE",
+      "catalyst_type": "REGULATORY",
+      "polarity": "BULLISH",
+      "affected_us_themes": [
+        "Post-Quantum Cryptography & Cybersecurity",
+        "Enterprise AI/Cloud IT"
+      ],
+      "urgency_days": 2,
+      "confidence": 0.82,
+      "affected_tickers": [
+        {
+          "nse_ticker": "HCLTECH",
+          "company_name": "HCL Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.65,
+          "beta_to_us": 0.88
+        },
+        {
+          "nse_ticker": "TECHM",
+          "company_name": "Tech Mahindra Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.52,
+          "beta_to_us": 0.84
+        },
+        {
+          "nse_ticker": "TATACOMM",
+          "company_name": "Tata Communications Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.34,
+          "beta_to_us": 0.72
+        },
+        {
+          "nse_ticker": "QUICKHEAL",
+          "company_name": "Quick Heal Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.12,
+          "beta_to_us": 0.52
+        },
+        {
+          "nse_ticker": "LTTS",
+          "company_name": "L&T Technology Services Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.55,
+          "beta_to_us": 0.86
+        },
+        {
+          "nse_ticker": "TCS",
+          "company_name": "Tata Consultancy Services Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.51,
+          "beta_to_us": 0.82
+        },
+        {
+          "nse_ticker": "INFY",
+          "company_name": "Infosys Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.6,
+          "beta_to_us": 0.95
+        },
+        {
+          "nse_ticker": "WIPRO",
+          "company_name": "Wipro Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.61,
+          "beta_to_us": 0.91
+        },
+        {
+          "nse_ticker": "LTIM",
+          "company_name": "LTIMindtree Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.73,
+          "beta_to_us": 1.04
+        },
+        {
+          "nse_ticker": "PERSISTENT",
+          "company_name": "Persistent Systems Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.8,
+          "beta_to_us": 1.15
+        }
+      ],
+      "source_url": "https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/",
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "8fa341fd-d4b5-55c3-aa55-23dd473a9553",
+      "source": "FINNHUB_SAMPLE",
+      "headline": "US hyperscalers lift 2027 enterprise AI cloud infrastructure capex guidance by 18%",
+      "published_utc": "2026-12-09T08:56:34.915946Z",
+      "market_session_tag": "IST_REGULAR",
+      "catalyst_type": "GUIDANCE",
+      "polarity": "BULLISH",
+      "affected_us_themes": [
+        "Enterprise AI/Cloud IT"
+      ],
+      "urgency_days": 2,
+      "confidence": 0.82,
+      "affected_tickers": [
+        {
+          "nse_ticker": "TCS",
+          "company_name": "Tata Consultancy Services Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.51,
+          "beta_to_us": 0.82
+        },
+        {
+          "nse_ticker": "INFY",
+          "company_name": "Infosys Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.6,
+          "beta_to_us": 0.95
+        },
+        {
+          "nse_ticker": "WIPRO",
+          "company_name": "Wipro Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.61,
+          "beta_to_us": 0.91
+        },
+        {
+          "nse_ticker": "LTIM",
+          "company_name": "LTIMindtree Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.73,
+          "beta_to_us": 1.04
+        },
+        {
+          "nse_ticker": "PERSISTENT",
+          "company_name": "Persistent Systems Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.8,
+          "beta_to_us": 1.15
+        }
+      ],
+      "source_url": null,
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "414606c3-2e32-56e7-91c8-a90810ebf4e6",
+      "source": "FINNHUB_SAMPLE",
+      "headline": "US CHIPS office approves new semiconductor packaging and EMS supply chain expansion grants",
+      "published_utc": "2026-12-09T05:56:34.915946Z",
+      "market_session_tag": "IST_REGULAR",
+      "catalyst_type": "MACRO_POLICY",
+      "polarity": "BULLISH",
+      "affected_us_themes": [
+        "Enterprise AI/Cloud IT",
+        "Semiconductors/EMS"
+      ],
+      "urgency_days": 2,
+      "confidence": 0.82,
+      "affected_tickers": [
+        {
+          "nse_ticker": "TCS",
+          "company_name": "Tata Consultancy Services Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.51,
+          "beta_to_us": 0.82
+        },
+        {
+          "nse_ticker": "INFY",
+          "company_name": "Infosys Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.6,
+          "beta_to_us": 0.95
+        },
+        {
+          "nse_ticker": "WIPRO",
+          "company_name": "Wipro Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.61,
+          "beta_to_us": 0.91
+        },
+        {
+          "nse_ticker": "LTIM",
+          "company_name": "LTIMindtree Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.73,
+          "beta_to_us": 1.04
+        },
+        {
+          "nse_ticker": "PERSISTENT",
+          "company_name": "Persistent Systems Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.8,
+          "beta_to_us": 1.15
+        },
+        {
+          "nse_ticker": "DIXON",
+          "company_name": "Dixon Technologies (India) Ltd.",
+          "us_theme": "Semiconductors/EMS",
+          "us_sector_etf": "SOXX",
+          "us_revenue_weight": 0.22,
+          "beta_to_us": 0.78
+        },
+        {
+          "nse_ticker": "KAYNES",
+          "company_name": "Kaynes Technology India Ltd.",
+          "us_theme": "Semiconductors/EMS",
+          "us_sector_etf": "SOXX",
+          "us_revenue_weight": 0.26,
+          "beta_to_us": 0.89
+        },
+        {
+          "nse_ticker": "SYRMA",
+          "company_name": "Syrma SGS Technology Ltd.",
+          "us_theme": "Semiconductors/EMS",
+          "us_sector_etf": "SOXX",
+          "us_revenue_weight": 0.28,
+          "beta_to_us": 0.82
+        },
+        {
+          "nse_ticker": "TATAELXSI",
+          "company_name": "Tata Elxsi Ltd.",
+          "us_theme": "Semiconductors/EMS",
+          "us_sector_etf": "SOXX",
+          "us_revenue_weight": 0.42,
+          "beta_to_us": 0.93
+        },
+        {
+          "nse_ticker": "CGPOWER",
+          "company_name": "CG Power and Industrial Solutions Ltd.",
+          "us_theme": "Semiconductors/EMS",
+          "us_sector_etf": "SOXX",
+          "us_revenue_weight": 0.18,
+          "beta_to_us": 0.74
+        }
+      ],
+      "source_url": null,
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "75e37086-cc0d-5779-913c-bd4d3633c28b",
+      "source": "FINNHUB_SAMPLE",
+      "headline": "Spot gold surges to record high as Treasury yields slip ahead of Federal Reserve policy minutes",
+      "published_utc": "2026-12-09T04:56:34.915946Z",
+      "market_session_tag": "IST_REGULAR",
+      "catalyst_type": "MACRO_POLICY",
+      "polarity": "BULLISH",
+      "affected_us_themes": [
+        "Gold/Safe-Haven"
+      ],
+      "urgency_days": 2,
+      "confidence": 0.82,
+      "affected_tickers": [
+        {
+          "nse_ticker": "TITAN",
+          "company_name": "Titan Company Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.05,
+          "beta_to_us": 0.45
+        },
+        {
+          "nse_ticker": "MUTHOOTFIN",
+          "company_name": "Muthoot Finance Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.02,
+          "beta_to_us": 0.68
+        },
+        {
+          "nse_ticker": "MANAPPURAM",
+          "company_name": "Manappuram Finance Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.02,
+          "beta_to_us": 0.64
+        },
+        {
+          "nse_ticker": "KALYANKJIL",
+          "company_name": "Kalyan Jewellers India Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.04,
+          "beta_to_us": 0.52
+        },
+        {
+          "nse_ticker": "SENCO",
+          "company_name": "Senco Gold Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.03,
+          "beta_to_us": 0.56
+        }
+      ],
+      "source_url": null,
+      "dedup_cluster_id": null
+    }
+  ],
+  "bearish_loss_risk_catalysts": [
+    {
+      "id": "d352051a-108a-566a-9eca-38f031a27526",
+      "source": "FINNHUB_SAMPLE",
+      "headline": "US FDA issues Form 483 inspection observations on sterile injectable export facility",
+      "published_utc": "2026-12-09T07:56:34.915946Z",
+      "market_session_tag": "IST_REGULAR",
+      "catalyst_type": "REGULATORY",
+      "polarity": "LOSS_RISK",
+      "affected_us_themes": [
+        "US Pharma/FDA"
+      ],
+      "urgency_days": 1,
+      "confidence": 0.84,
+      "affected_tickers": [
+        {
+          "nse_ticker": "SUNPHARMA",
+          "company_name": "Sun Pharmaceutical Industries Ltd.",
+          "us_theme": "US Pharma/FDA",
+          "us_sector_etf": "PPH",
+          "us_revenue_weight": 0.32,
+          "beta_to_us": 0.68
+        },
+        {
+          "nse_ticker": "DRREDDY",
+          "company_name": "Dr. Reddy's Laboratories Ltd.",
+          "us_theme": "US Pharma/FDA",
+          "us_sector_etf": "PPH",
+          "us_revenue_weight": 0.47,
+          "beta_to_us": 0.79
+        },
+        {
+          "nse_ticker": "CIPLA",
+          "company_name": "Cipla Ltd.",
+          "us_theme": "US Pharma/FDA",
+          "us_sector_etf": "PPH",
+          "us_revenue_weight": 0.29,
+          "beta_to_us": 0.62
+        },
+        {
+          "nse_ticker": "LUPIN",
+          "company_name": "Lupin Ltd.",
+          "us_theme": "US Pharma/FDA",
+          "us_sector_etf": "PPH",
+          "us_revenue_weight": 0.37,
+          "beta_to_us": 0.76
+        },
+        {
+          "nse_ticker": "AUROPHARMA",
+          "company_name": "Aurobindo Pharma Ltd.",
+          "us_theme": "US Pharma/FDA",
+          "us_sector_etf": "PPH",
+          "us_revenue_weight": 0.48,
+          "beta_to_us": 0.84
+        }
+      ],
+      "source_url": null,
+      "dedup_cluster_id": null
+    }
+  ],
+  "neutral_catalysts": [
+    {
+      "id": "b0f42f2d-4cb7-553a-9690-6c3213b287d8",
+      "source": "CISA_ADVISORY",
+      "headline": "Siemens Mendix OIDC Provider",
+      "published_utc": "2026-12-08T12:00:00Z",
+      "market_session_tag": "US_PRE_MARKET",
+      "catalyst_type": "CYBER_INCIDENT",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [
+        "Post-Quantum Cryptography & Cybersecurity"
+      ],
+      "urgency_days": 5,
+      "confidence": 0.65,
+      "affected_tickers": [
+        {
+          "nse_ticker": "HCLTECH",
+          "company_name": "HCL Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.65,
+          "beta_to_us": 0.88
+        },
+        {
+          "nse_ticker": "TECHM",
+          "company_name": "Tech Mahindra Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.52,
+          "beta_to_us": 0.84
+        },
+        {
+          "nse_ticker": "TATACOMM",
+          "company_name": "Tata Communications Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.34,
+          "beta_to_us": 0.72
+        },
+        {
+          "nse_ticker": "QUICKHEAL",
+          "company_name": "Quick Heal Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.12,
+          "beta_to_us": 0.52
+        },
+        {
+          "nse_ticker": "LTTS",
+          "company_name": "L&T Technology Services Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.55,
+          "beta_to_us": 0.86
+        }
+      ],
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-08",
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "4d9e8b12-2d6d-5324-bc0b-3752a3b3a762",
+      "source": "CISA_ADVISORY",
+      "headline": "CISA Malcolm",
+      "published_utc": "2026-12-08T12:00:00Z",
+      "market_session_tag": "US_PRE_MARKET",
+      "catalyst_type": "CYBER_INCIDENT",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [
+        "Post-Quantum Cryptography & Cybersecurity"
+      ],
+      "urgency_days": 5,
+      "confidence": 0.65,
+      "affected_tickers": [
+        {
+          "nse_ticker": "HCLTECH",
+          "company_name": "HCL Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.65,
+          "beta_to_us": 0.88
+        },
+        {
+          "nse_ticker": "TECHM",
+          "company_name": "Tech Mahindra Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.52,
+          "beta_to_us": 0.84
+        },
+        {
+          "nse_ticker": "TATACOMM",
+          "company_name": "Tata Communications Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.34,
+          "beta_to_us": 0.72
+        },
+        {
+          "nse_ticker": "QUICKHEAL",
+          "company_name": "Quick Heal Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.12,
+          "beta_to_us": 0.52
+        },
+        {
+          "nse_ticker": "LTTS",
+          "company_name": "L&T Technology Services Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.55,
+          "beta_to_us": 0.86
+        }
+      ],
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-02",
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "91aa7414-2d59-5dcb-9e83-1b225391f2c4",
+      "source": "CISA_ADVISORY",
+      "headline": "Hitachi Energy RTU500 series CMU",
+      "published_utc": "2026-12-08T12:00:00Z",
+      "market_session_tag": "US_PRE_MARKET",
+      "catalyst_type": "CYBER_INCIDENT",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [
+        "Post-Quantum Cryptography & Cybersecurity"
+      ],
+      "urgency_days": 5,
+      "confidence": 0.65,
+      "affected_tickers": [
+        {
+          "nse_ticker": "HCLTECH",
+          "company_name": "HCL Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.65,
+          "beta_to_us": 0.88
+        },
+        {
+          "nse_ticker": "TECHM",
+          "company_name": "Tech Mahindra Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.52,
+          "beta_to_us": 0.84
+        },
+        {
+          "nse_ticker": "TATACOMM",
+          "company_name": "Tata Communications Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.34,
+          "beta_to_us": 0.72
+        },
+        {
+          "nse_ticker": "QUICKHEAL",
+          "company_name": "Quick Heal Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.12,
+          "beta_to_us": 0.52
+        },
+        {
+          "nse_ticker": "LTTS",
+          "company_name": "L&T Technology Services Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.55,
+          "beta_to_us": 0.86
+        }
+      ],
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-03",
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "8ecec34a-9f3e-53f2-ac46-4e7ac0aaad8f",
+      "source": "CISA_ADVISORY",
+      "headline": "Siemens Desigo CC, Siveillance Control",
+      "published_utc": "2026-12-08T12:00:00Z",
+      "market_session_tag": "US_PRE_MARKET",
+      "catalyst_type": "CYBER_INCIDENT",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [
+        "Post-Quantum Cryptography & Cybersecurity"
+      ],
+      "urgency_days": 5,
+      "confidence": 0.65,
+      "affected_tickers": [
+        {
+          "nse_ticker": "HCLTECH",
+          "company_name": "HCL Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.65,
+          "beta_to_us": 0.88
+        },
+        {
+          "nse_ticker": "TECHM",
+          "company_name": "Tech Mahindra Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.52,
+          "beta_to_us": 0.84
+        },
+        {
+          "nse_ticker": "TATACOMM",
+          "company_name": "Tata Communications Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.34,
+          "beta_to_us": 0.72
+        },
+        {
+          "nse_ticker": "QUICKHEAL",
+          "company_name": "Quick Heal Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.12,
+          "beta_to_us": 0.52
+        },
+        {
+          "nse_ticker": "LTTS",
+          "company_name": "L&T Technology Services Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.55,
+          "beta_to_us": 0.86
+        }
+      ],
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-05",
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "10a80660-3110-5efc-b857-443e442c2c91",
+      "source": "CISA_ADVISORY",
+      "headline": "CEFALY Connected",
+      "published_utc": "2026-12-08T12:00:00Z",
+      "market_session_tag": "US_PRE_MARKET",
+      "catalyst_type": "CYBER_INCIDENT",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [
+        "Post-Quantum Cryptography & Cybersecurity"
+      ],
+      "urgency_days": 5,
+      "confidence": 0.65,
+      "affected_tickers": [
+        {
+          "nse_ticker": "HCLTECH",
+          "company_name": "HCL Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.65,
+          "beta_to_us": 0.88
+        },
+        {
+          "nse_ticker": "TECHM",
+          "company_name": "Tech Mahindra Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.52,
+          "beta_to_us": 0.84
+        },
+        {
+          "nse_ticker": "TATACOMM",
+          "company_name": "Tata Communications Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.34,
+          "beta_to_us": 0.72
+        },
+        {
+          "nse_ticker": "QUICKHEAL",
+          "company_name": "Quick Heal Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.12,
+          "beta_to_us": 0.52
+        },
+        {
+          "nse_ticker": "LTTS",
+          "company_name": "L&T Technology Services Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.55,
+          "beta_to_us": 0.86
+        }
+      ],
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-01",
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "9ef81963-906f-52ae-a8df-118be31fd401",
+      "source": "CISA_ADVISORY",
+      "headline": "Siemens Industrial Edge Management Pro/Virtual",
+      "published_utc": "2026-12-08T12:00:00Z",
+      "market_session_tag": "US_PRE_MARKET",
+      "catalyst_type": "CYBER_INCIDENT",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [
+        "Post-Quantum Cryptography & Cybersecurity"
+      ],
+      "urgency_days": 5,
+      "confidence": 0.65,
+      "affected_tickers": [
+        {
+          "nse_ticker": "HCLTECH",
+          "company_name": "HCL Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.65,
+          "beta_to_us": 0.88
+        },
+        {
+          "nse_ticker": "TECHM",
+          "company_name": "Tech Mahindra Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.52,
+          "beta_to_us": 0.84
+        },
+        {
+          "nse_ticker": "TATACOMM",
+          "company_name": "Tata Communications Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.34,
+          "beta_to_us": 0.72
+        },
+        {
+          "nse_ticker": "QUICKHEAL",
+          "company_name": "Quick Heal Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.12,
+          "beta_to_us": 0.52
+        },
+        {
+          "nse_ticker": "LTTS",
+          "company_name": "L&T Technology Services Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.55,
+          "beta_to_us": 0.86
+        }
+      ],
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-07",
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "d6b77414-914a-5317-8cb5-58f25743d64d",
+      "source": "CISA_ADVISORY",
+      "headline": "Schneider Electric Oracle Java SE and OpenJDK",
+      "published_utc": "2026-12-08T12:00:00Z",
+      "market_session_tag": "US_PRE_MARKET",
+      "catalyst_type": "CYBER_INCIDENT",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [
+        "Post-Quantum Cryptography & Cybersecurity"
+      ],
+      "urgency_days": 5,
+      "confidence": 0.65,
+      "affected_tickers": [
+        {
+          "nse_ticker": "HCLTECH",
+          "company_name": "HCL Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.65,
+          "beta_to_us": 0.88
+        },
+        {
+          "nse_ticker": "TECHM",
+          "company_name": "Tech Mahindra Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.52,
+          "beta_to_us": 0.84
+        },
+        {
+          "nse_ticker": "TATACOMM",
+          "company_name": "Tata Communications Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.34,
+          "beta_to_us": 0.72
+        },
+        {
+          "nse_ticker": "QUICKHEAL",
+          "company_name": "Quick Heal Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.12,
+          "beta_to_us": 0.52
+        },
+        {
+          "nse_ticker": "LTTS",
+          "company_name": "L&T Technology Services Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.55,
+          "beta_to_us": 0.86
+        }
+      ],
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-04",
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "8657eb63-13a6-5ce8-8818-8afb432435a6",
+      "source": "CISA_ADVISORY",
+      "headline": "Siemens Mendix Runtime",
+      "published_utc": "2026-12-08T12:00:00Z",
+      "market_session_tag": "US_PRE_MARKET",
+      "catalyst_type": "CYBER_INCIDENT",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [
+        "Post-Quantum Cryptography & Cybersecurity"
+      ],
+      "urgency_days": 5,
+      "confidence": 0.65,
+      "affected_tickers": [
+        {
+          "nse_ticker": "HCLTECH",
+          "company_name": "HCL Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.65,
+          "beta_to_us": 0.88
+        },
+        {
+          "nse_ticker": "TECHM",
+          "company_name": "Tech Mahindra Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.52,
+          "beta_to_us": 0.84
+        },
+        {
+          "nse_ticker": "TATACOMM",
+          "company_name": "Tata Communications Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.34,
+          "beta_to_us": 0.72
+        },
+        {
+          "nse_ticker": "QUICKHEAL",
+          "company_name": "Quick Heal Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.12,
+          "beta_to_us": 0.52
+        },
+        {
+          "nse_ticker": "LTTS",
+          "company_name": "L&T Technology Services Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "us_revenue_weight": 0.55,
+          "beta_to_us": 0.86
+        }
+      ],
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-09",
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "e0e49a11-81b3-5e9a-b696-5a163090f356",
+      "source": "FEDERAL_REGISTER",
+      "headline": "Introduction to the Unified Agenda of Federal Regulatory and Deregulatory Actions-2026",
+      "published_utc": "2026-08-14T00:00:00Z",
+      "market_session_tag": "US_AFTER_HOURS",
+      "catalyst_type": "MACRO_POLICY",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [
+        "Gold/Safe-Haven"
+      ],
+      "urgency_days": 5,
+      "confidence": 0.65,
+      "affected_tickers": [
+        {
+          "nse_ticker": "TITAN",
+          "company_name": "Titan Company Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.05,
+          "beta_to_us": 0.45
+        },
+        {
+          "nse_ticker": "MUTHOOTFIN",
+          "company_name": "Muthoot Finance Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.02,
+          "beta_to_us": 0.68
+        },
+        {
+          "nse_ticker": "MANAPPURAM",
+          "company_name": "Manappuram Finance Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.02,
+          "beta_to_us": 0.64
+        },
+        {
+          "nse_ticker": "KALYANKJIL",
+          "company_name": "Kalyan Jewellers India Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.04,
+          "beta_to_us": 0.52
+        },
+        {
+          "nse_ticker": "SENCO",
+          "company_name": "Senco Gold Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.03,
+          "beta_to_us": 0.56
+        }
+      ],
+      "source_url": "https://www.federalregister.gov/documents/2026/08/14/2026-16603/introduction-to-the-unified-agenda-of-federal-regulatory-and-deregulatory-actions-2026",
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "5b9b6732-2a46-5e9f-8d8b-beea3eb07439",
+      "source": "FEDERAL_REGISTER",
+      "headline": "Provisions Pertaining to Preventing Access to U.S. Sensitive Personal Data and Government-Related Data by Countries of Concern or Covered Persons",
+      "published_utc": "2024-10-29T00:00:00Z",
+      "market_session_tag": "US_AFTER_HOURS",
+      "catalyst_type": "MACRO_POLICY",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [
+        "Enterprise AI/Cloud IT",
+        "Gold/Safe-Haven"
+      ],
+      "urgency_days": 5,
+      "confidence": 0.65,
+      "affected_tickers": [
+        {
+          "nse_ticker": "TCS",
+          "company_name": "Tata Consultancy Services Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.51,
+          "beta_to_us": 0.82
+        },
+        {
+          "nse_ticker": "INFY",
+          "company_name": "Infosys Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.6,
+          "beta_to_us": 0.95
+        },
+        {
+          "nse_ticker": "WIPRO",
+          "company_name": "Wipro Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.61,
+          "beta_to_us": 0.91
+        },
+        {
+          "nse_ticker": "LTIM",
+          "company_name": "LTIMindtree Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.73,
+          "beta_to_us": 1.04
+        },
+        {
+          "nse_ticker": "PERSISTENT",
+          "company_name": "Persistent Systems Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.8,
+          "beta_to_us": 1.15
+        },
+        {
+          "nse_ticker": "TITAN",
+          "company_name": "Titan Company Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.05,
+          "beta_to_us": 0.45
+        },
+        {
+          "nse_ticker": "MUTHOOTFIN",
+          "company_name": "Muthoot Finance Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.02,
+          "beta_to_us": 0.68
+        },
+        {
+          "nse_ticker": "MANAPPURAM",
+          "company_name": "Manappuram Finance Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.02,
+          "beta_to_us": 0.64
+        },
+        {
+          "nse_ticker": "KALYANKJIL",
+          "company_name": "Kalyan Jewellers India Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.04,
+          "beta_to_us": 0.52
+        },
+        {
+          "nse_ticker": "SENCO",
+          "company_name": "Senco Gold Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.03,
+          "beta_to_us": 0.56
+        }
+      ],
+      "source_url": "https://www.federalregister.gov/documents/2024/10/29/2024-24582/provisions-pertaining-to-preventing-access-to-us-sensitive-personal-data-and-government-related-data",
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "3cae282c-5cab-52ce-856f-ce10415a9d69",
+      "source": "FEDERAL_REGISTER",
+      "headline": "Medicare Program; Revisions to Payment Policies Under the Physician Fee Schedule and Other Revisions to Part B for CY 2019; Medicare Shared Savings Program Requirements; Quality Payment Program; Medicaid Promoting Interoperability Program; Quality Payment Program-Extreme and Uncontrollable Circumstance Policy for the 2019 MIPS Payment Year; Provisions From the Medicare Shared Savings Program-Accountable Care Organizations-Pathways to Success; and Expanding the Use of Telehealth Services for the Treatment of Opioid Use Disorder Under the Substance Use-Disorder Prevention That Promotes Opioid Recovery and Treatment (SUPPORT) for Patients and Communities Act",
+      "published_utc": "2018-11-23T00:00:00Z",
+      "market_session_tag": "US_AFTER_HOURS",
+      "catalyst_type": "MACRO_POLICY",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [
+        "Enterprise AI/Cloud IT",
+        "Gold/Safe-Haven"
+      ],
+      "urgency_days": 5,
+      "confidence": 0.65,
+      "affected_tickers": [
+        {
+          "nse_ticker": "TCS",
+          "company_name": "Tata Consultancy Services Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.51,
+          "beta_to_us": 0.82
+        },
+        {
+          "nse_ticker": "INFY",
+          "company_name": "Infosys Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.6,
+          "beta_to_us": 0.95
+        },
+        {
+          "nse_ticker": "WIPRO",
+          "company_name": "Wipro Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.61,
+          "beta_to_us": 0.91
+        },
+        {
+          "nse_ticker": "LTIM",
+          "company_name": "LTIMindtree Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.73,
+          "beta_to_us": 1.04
+        },
+        {
+          "nse_ticker": "PERSISTENT",
+          "company_name": "Persistent Systems Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "us_revenue_weight": 0.8,
+          "beta_to_us": 1.15
+        },
+        {
+          "nse_ticker": "TITAN",
+          "company_name": "Titan Company Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.05,
+          "beta_to_us": 0.45
+        },
+        {
+          "nse_ticker": "MUTHOOTFIN",
+          "company_name": "Muthoot Finance Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.02,
+          "beta_to_us": 0.68
+        },
+        {
+          "nse_ticker": "MANAPPURAM",
+          "company_name": "Manappuram Finance Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.02,
+          "beta_to_us": 0.64
+        },
+        {
+          "nse_ticker": "KALYANKJIL",
+          "company_name": "Kalyan Jewellers India Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.04,
+          "beta_to_us": 0.52
+        },
+        {
+          "nse_ticker": "SENCO",
+          "company_name": "Senco Gold Ltd.",
+          "us_theme": "Gold/Safe-Haven",
+          "us_sector_etf": "GLD",
+          "us_revenue_weight": 0.03,
+          "beta_to_us": 0.56
+        }
+      ],
+      "source_url": "https://www.federalregister.gov/documents/2018/11/23/2018-24170/medicare-program-revisions-to-payment-policies-under-the-physician-fee-schedule-and-other-revisions",
+      "dedup_cluster_id": null
+    }
+  ]
+}
