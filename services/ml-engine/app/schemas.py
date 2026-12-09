@@ -220,6 +220,20 @@ class SectorRegimeSnapshot(BaseSchema):
     momentum_status: MomentumStatus
 
 
+class SectorRegimeResponse(BaseSchema):
+    """Response contract for /api/regime."""
+
+    trade_date: date
+    feature_cutoff_utc: UtcDatetime
+    market_session_tag: MarketSessionTag = MarketSessionTag.IST_PRE_OPEN
+    regimes: list[SectorRegimeSnapshot]
+
+    @model_validator(mode="after")
+    def validate_cutoff(self) -> SectorRegimeResponse:
+        validate_feature_cutoff_ist(self.trade_date, self.feature_cutoff_utc)
+        return self
+
+
 class TopGainerItem(BaseSchema):
     """Single ranked candidate in the Next-Day Top Gainers Watchlist."""
 
