@@ -118,6 +118,8 @@ class HorizonLabel(str, Enum):
 class MomentumStatus(str, Enum):
     """Relative-rotation momentum regime for an NSE sector."""
 
+    ACTIVE = "ACTIVE"
+    FLAT_FILTERED = "FLAT_FILTERED"
     LEADING = "LEADING"
     IMPROVING = "IMPROVING"
     WEAKENING = "WEAKENING"

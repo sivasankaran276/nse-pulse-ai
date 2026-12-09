@@ -1,0 +1,583 @@
+{
+  "trade_date": "2026-12-10",
+  "as_of_utc": "2026-12-09T14:03:39.345524Z",
+  "feature_cutoff_utc": "2026-12-10T03:15:00Z",
+  "market_session_tag": "IST_PRE_OPEN",
+  "items": [
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "QUICKHEAL",
+      "company_name": "Quick Heal Technologies Ltd.",
+      "reference_open_price": 227.01,
+      "high_return_quantiles": {
+        "q10": 0.001119,
+        "q50": 0.020222,
+        "q90": 0.071993
+      },
+      "low_return_quantiles": {
+        "q10": -0.071236,
+        "q50": -0.026045,
+        "q90": -0.003911
+      },
+      "pred_low": 221.1,
+      "pred_high": 231.6,
+      "pred_low_q10": 210.84,
+      "pred_high_q90": 243.35,
+      "direction": "BULLISH",
+      "confidence": 0.8407,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "PERSISTENT",
+      "company_name": "Persistent Systems Ltd.",
+      "reference_open_price": 6526.86,
+      "high_return_quantiles": {
+        "q10": 0.000143,
+        "q50": 0.012438,
+        "q90": 0.032452
+      },
+      "low_return_quantiles": {
+        "q10": -0.028012,
+        "q50": -0.0111,
+        "q90": -0.001852
+      },
+      "pred_low": 6454.41,
+      "pred_high": 6608.04,
+      "pred_low_q10": 6344.03,
+      "pred_high_q90": 6738.67,
+      "direction": "BULLISH",
+      "confidence": 0.8056,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "TCS",
+      "company_name": "Tata Consultancy Services Ltd.",
+      "reference_open_price": 2723.44,
+      "high_return_quantiles": {
+        "q10": 0.00117,
+        "q50": 0.012152,
+        "q90": 0.036538
+      },
+      "low_return_quantiles": {
+        "q10": -0.027011,
+        "q50": -0.011289,
+        "q90": -0.001832
+      },
+      "pred_low": 2692.69,
+      "pred_high": 2756.53,
+      "pred_low_q10": 2649.88,
+      "pred_high_q90": 2822.95,
+      "direction": "BULLISH",
+      "confidence": 0.8033,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "INFY",
+      "company_name": "Infosys Ltd.",
+      "reference_open_price": 1269.21,
+      "high_return_quantiles": {
+        "q10": 0.000413,
+        "q50": 0.010992,
+        "q90": 0.033475
+      },
+      "low_return_quantiles": {
+        "q10": -0.02725,
+        "q50": -0.011595,
+        "q90": -0.001804
+      },
+      "pred_low": 1254.49,
+      "pred_high": 1283.16,
+      "pred_low_q10": 1234.62,
+      "pred_high_q90": 1311.7,
+      "direction": "BULLISH",
+      "confidence": 0.6254,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "COFORGE",
+      "company_name": "Coforge Ltd.",
+      "reference_open_price": 2308.78,
+      "high_return_quantiles": {
+        "q10": 0.000306,
+        "q50": 0.010433,
+        "q90": 0.031296
+      },
+      "low_return_quantiles": {
+        "q10": -0.031943,
+        "q50": -0.01217,
+        "q90": -0.002563
+      },
+      "pred_low": 2280.68,
+      "pred_high": 2332.87,
+      "pred_low_q10": 2235.03,
+      "pred_high_q90": 2381.04,
+      "direction": "BULLISH",
+      "confidence": 0.6188,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "WIPRO",
+      "company_name": "Wipro Ltd.",
+      "reference_open_price": 206.85,
+      "high_return_quantiles": {
+        "q10": 0.000661,
+        "q50": 0.010605,
+        "q90": 0.029569
+      },
+      "low_return_quantiles": {
+        "q10": -0.025606,
+        "q50": -0.011491,
+        "q90": -0.001903
+      },
+      "pred_low": 204.47,
+      "pred_high": 209.04,
+      "pred_low_q10": 201.55,
+      "pred_high_q90": 212.97,
+      "direction": "BULLISH",
+      "confidence": 0.6159,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "DIXON",
+      "company_name": "Dixon Technologies (India) Ltd.",
+      "reference_open_price": 12870.71,
+      "high_return_quantiles": {
+        "q10": 0.000789,
+        "q50": 0.017191,
+        "q90": 0.046697
+      },
+      "low_return_quantiles": {
+        "q10": -0.035025,
+        "q50": -0.012199,
+        "q90": -0.001963
+      },
+      "pred_low": 12713.69,
+      "pred_high": 13091.97,
+      "pred_low_q10": 12419.92,
+      "pred_high_q90": 13471.73,
+      "direction": "BULLISH",
+      "confidence": 0.6147,
+      "catalyst_id": "414606c3-2e32-56e7-91c8-a90810ebf4e6"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "TECHM",
+      "company_name": "Tech Mahindra Ltd.",
+      "reference_open_price": 975.13,
+      "high_return_quantiles": {
+        "q10": 0.000767,
+        "q50": 0.013765,
+        "q90": 0.039387
+      },
+      "low_return_quantiles": {
+        "q10": -0.030159,
+        "q50": -0.01145,
+        "q90": -0.002291
+      },
+      "pred_low": 963.96,
+      "pred_high": 988.55,
+      "pred_low_q10": 945.72,
+      "pred_high_q90": 1013.54,
+      "direction": "BULLISH",
+      "confidence": 0.6084,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "LTTS",
+      "company_name": "L&T Technology Services Ltd.",
+      "reference_open_price": 4618.02,
+      "high_return_quantiles": {
+        "q10": 0.000085,
+        "q50": 0.009678,
+        "q90": 0.028596
+      },
+      "low_return_quantiles": {
+        "q10": -0.02459,
+        "q50": -0.010596,
+        "q90": -0.002374
+      },
+      "pred_low": 4569.09,
+      "pred_high": 4662.71,
+      "pred_low_q10": 4504.47,
+      "pred_high_q90": 4750.07,
+      "direction": "BULLISH",
+      "confidence": 0.5878,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "HCLTECH",
+      "company_name": "HCL Technologies Ltd.",
+      "reference_open_price": 1627.1,
+      "high_return_quantiles": {
+        "q10": 0.001588,
+        "q50": 0.015018,
+        "q90": 0.038095
+      },
+      "low_return_quantiles": {
+        "q10": -0.029271,
+        "q50": -0.01145,
+        "q90": -0.002328
+      },
+      "pred_low": 1608.47,
+      "pred_high": 1651.54,
+      "pred_low_q10": 1579.47,
+      "pred_high_q90": 1689.08,
+      "direction": "BULLISH",
+      "confidence": 0.5859,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "TATAELXSI",
+      "company_name": "Tata Elxsi Ltd.",
+      "reference_open_price": 4170.61,
+      "high_return_quantiles": {
+        "q10": 0.000664,
+        "q50": 0.01713,
+        "q90": 0.043372
+      },
+      "low_return_quantiles": {
+        "q10": -0.039043,
+        "q50": -0.013328,
+        "q90": -0.001667
+      },
+      "pred_low": 4115.02,
+      "pred_high": 4242.05,
+      "pred_low_q10": 4007.78,
+      "pred_high_q90": 4351.5,
+      "direction": "BULLISH",
+      "confidence": 0.5525,
+      "catalyst_id": "414606c3-2e32-56e7-91c8-a90810ebf4e6"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "TATACOMM",
+      "company_name": "Tata Communications Ltd.",
+      "reference_open_price": 1786.97,
+      "high_return_quantiles": {
+        "q10": 0.00085,
+        "q50": 0.009613,
+        "q90": 0.028051
+      },
+      "low_return_quantiles": {
+        "q10": -0.023518,
+        "q50": -0.01055,
+        "q90": -0.002453
+      },
+      "pred_low": 1768.12,
+      "pred_high": 1804.15,
+      "pred_low_q10": 1744.94,
+      "pred_high_q90": 1837.1,
+      "direction": "BULLISH",
+      "confidence": 0.5407,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "MUTHOOTFIN",
+      "company_name": "Muthoot Finance Ltd.",
+      "reference_open_price": 2616.41,
+      "high_return_quantiles": {
+        "q10": 0.000491,
+        "q50": 0.010886,
+        "q90": 0.029808
+      },
+      "low_return_quantiles": {
+        "q10": -0.033386,
+        "q50": -0.011174,
+        "q90": -0.001258
+      },
+      "pred_low": 2587.18,
+      "pred_high": 2644.89,
+      "pred_low_q10": 2529.06,
+      "pred_high_q90": 2694.4,
+      "direction": "BULLISH",
+      "confidence": 0.4672,
+      "catalyst_id": "75e37086-cc0d-5779-913c-bd4d3633c28b"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "MANAPPURAM",
+      "company_name": "Manappuram Finance Ltd.",
+      "reference_open_price": 270.99,
+      "high_return_quantiles": {
+        "q10": 0.000843,
+        "q50": 0.012926,
+        "q90": 0.035276
+      },
+      "low_return_quantiles": {
+        "q10": -0.036802,
+        "q50": -0.011955,
+        "q90": -0.001982
+      },
+      "pred_low": 267.75,
+      "pred_high": 274.49,
+      "pred_low_q10": 261.02,
+      "pred_high_q90": 280.55,
+      "direction": "NEUTRAL",
+      "confidence": 0.433,
+      "catalyst_id": "75e37086-cc0d-5779-913c-bd4d3633c28b"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "AUROPHARMA",
+      "company_name": "Aurobindo Pharma Ltd.",
+      "reference_open_price": 1898.31,
+      "high_return_quantiles": {
+        "q10": 0.000338,
+        "q50": 0.009429,
+        "q90": 0.020151
+      },
+      "low_return_quantiles": {
+        "q10": -0.024189,
+        "q50": -0.010008,
+        "q90": -0.001572
+      },
+      "pred_low": 1879.31,
+      "pred_high": 1916.21,
+      "pred_low_q10": 1852.39,
+      "pred_high_q90": 1936.56,
+      "direction": "BEARISH",
+      "confidence": 0.4215,
+      "catalyst_id": "d352051a-108a-566a-9eca-38f031a27526"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "KAYNES",
+      "company_name": "Kaynes Technology India Ltd.",
+      "reference_open_price": 2709.16,
+      "high_return_quantiles": {
+        "q10": 0.000879,
+        "q50": 0.013956,
+        "q90": 0.034303
+      },
+      "low_return_quantiles": {
+        "q10": -0.038667,
+        "q50": -0.0139,
+        "q90": -0.002686
+      },
+      "pred_low": 2671.5,
+      "pred_high": 2746.97,
+      "pred_low_q10": 2604.4,
+      "pred_high_q90": 2802.09,
+      "direction": "BULLISH",
+      "confidence": 0.3943,
+      "catalyst_id": "414606c3-2e32-56e7-91c8-a90810ebf4e6"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "SYRMA",
+      "company_name": "Syrma SGS Technology Ltd.",
+      "reference_open_price": 1657.31,
+      "high_return_quantiles": {
+        "q10": 0.000714,
+        "q50": 0.015352,
+        "q90": 0.038257
+      },
+      "low_return_quantiles": {
+        "q10": -0.035703,
+        "q50": -0.01363,
+        "q90": -0.002245
+      },
+      "pred_low": 1634.72,
+      "pred_high": 1682.75,
+      "pred_low_q10": 1598.14,
+      "pred_high_q90": 1720.71,
+      "direction": "BULLISH",
+      "confidence": 0.3826,
+      "catalyst_id": "414606c3-2e32-56e7-91c8-a90810ebf4e6"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "TITAN",
+      "company_name": "Titan Company Ltd.",
+      "reference_open_price": 4761.96,
+      "high_return_quantiles": {
+        "q10": 0.00039,
+        "q50": 0.009822,
+        "q90": 0.024095
+      },
+      "low_return_quantiles": {
+        "q10": -0.025682,
+        "q50": -0.010392,
+        "q90": -0.001553
+      },
+      "pred_low": 4712.47,
+      "pred_high": 4808.73,
+      "pred_low_q10": 4639.66,
+      "pred_high_q90": 4876.7,
+      "direction": "NEUTRAL",
+      "confidence": 0.3763,
+      "catalyst_id": "75e37086-cc0d-5779-913c-bd4d3633c28b"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "CGPOWER",
+      "company_name": "CG Power and Industrial Solutions Ltd.",
+      "reference_open_price": 808.55,
+      "high_return_quantiles": {
+        "q10": 0.000302,
+        "q50": 0.008549,
+        "q90": 0.021926
+      },
+      "low_return_quantiles": {
+        "q10": -0.024018,
+        "q50": -0.009857,
+        "q90": -0.001367
+      },
+      "pred_low": 800.58,
+      "pred_high": 815.46,
+      "pred_low_q10": 789.13,
+      "pred_high_q90": 826.28,
+      "direction": "BULLISH",
+      "confidence": 0.3519,
+      "catalyst_id": "414606c3-2e32-56e7-91c8-a90810ebf4e6"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "KALYANKJIL",
+      "company_name": "Kalyan Jewellers India Ltd.",
+      "reference_open_price": 708.44,
+      "high_return_quantiles": {
+        "q10": 0.001023,
+        "q50": 0.013774,
+        "q90": 0.042351
+      },
+      "low_return_quantiles": {
+        "q10": -0.038389,
+        "q50": -0.015242,
+        "q90": -0.003375
+      },
+      "pred_low": 697.64,
+      "pred_high": 718.2,
+      "pred_low_q10": 681.24,
+      "pred_high_q90": 738.44,
+      "direction": "BEARISH",
+      "confidence": 0.3499,
+      "catalyst_id": "75e37086-cc0d-5779-913c-bd4d3633c28b"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "SENCO",
+      "company_name": "Senco Gold Ltd.",
+      "reference_open_price": 297.4,
+      "high_return_quantiles": {
+        "q10": 0.0005,
+        "q50": 0.010051,
+        "q90": 0.026756
+      },
+      "low_return_quantiles": {
+        "q10": -0.03181,
+        "q50": -0.010161,
+        "q90": -0.001015
+      },
+      "pred_low": 294.38,
+      "pred_high": 300.39,
+      "pred_low_q10": 287.94,
+      "pred_high_q90": 305.36,
+      "direction": "BEARISH",
+      "confidence": 0.3083,
+      "catalyst_id": "75e37086-cc0d-5779-913c-bd4d3633c28b"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "DRREDDY",
+      "company_name": "Dr. Reddy's Laboratories Ltd.",
+      "reference_open_price": 1442.79,
+      "high_return_quantiles": {
+        "q10": 0.000322,
+        "q50": 0.008362,
+        "q90": 0.018579
+      },
+      "low_return_quantiles": {
+        "q10": -0.022144,
+        "q50": -0.009424,
+        "q90": -0.00147
+      },
+      "pred_low": 1429.19,
+      "pred_high": 1454.85,
+      "pred_low_q10": 1410.84,
+      "pred_high_q90": 1469.6,
+      "direction": "BEARISH",
+      "confidence": 0.2956,
+      "catalyst_id": "d352051a-108a-566a-9eca-38f031a27526"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "CIPLA",
+      "company_name": "Cipla Ltd.",
+      "reference_open_price": 1486.02,
+      "high_return_quantiles": {
+        "q10": 0.000419,
+        "q50": 0.008711,
+        "q90": 0.019565
+      },
+      "low_return_quantiles": {
+        "q10": -0.022148,
+        "q50": -0.009142,
+        "q90": -0.001407
+      },
+      "pred_low": 1472.44,
+      "pred_high": 1498.97,
+      "pred_low_q10": 1453.11,
+      "pred_high_q90": 1515.09,
+      "direction": "BEARISH",
+      "confidence": 0.2862,
+      "catalyst_id": "d352051a-108a-566a-9eca-38f031a27526"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "LUPIN",
+      "company_name": "Lupin Ltd.",
+      "reference_open_price": 2122.29,
+      "high_return_quantiles": {
+        "q10": 0.000349,
+        "q50": 0.008195,
+        "q90": 0.019007
+      },
+      "low_return_quantiles": {
+        "q10": -0.020451,
+        "q50": -0.008005,
+        "q90": -0.001429
+      },
+      "pred_low": 2105.3,
+      "pred_high": 2139.68,
+      "pred_low_q10": 2078.89,
+      "pred_high_q90": 2162.63,
+      "direction": "BEARISH",
+      "confidence": 0.2712,
+      "catalyst_id": "d352051a-108a-566a-9eca-38f031a27526"
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "SUNPHARMA",
+      "company_name": "Sun Pharmaceutical Industries Ltd.",
+      "reference_open_price": 1935.7,
+      "high_return_quantiles": {
+        "q10": 0.000336,
+        "q50": 0.008276,
+        "q90": 0.019166
+      },
+      "low_return_quantiles": {
+        "q10": -0.019369,
+        "q50": -0.008354,
+        "q90": -0.001481
+      },
+      "pred_low": 1919.53,
+      "pred_high": 1951.72,
+      "pred_low_q10": 1898.21,
+      "pred_high_q90": 1972.8,
+      "direction": "BEARISH",
+      "confidence": 0.2681,
+      "catalyst_id": "d352051a-108a-566a-9eca-38f031a27526"
+    }
+  ]
+}

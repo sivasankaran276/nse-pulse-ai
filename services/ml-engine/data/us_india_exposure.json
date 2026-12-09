@@ -73,10 +73,10 @@
     {
       "us_theme": "Enterprise AI/Cloud IT",
       "us_sector_etf": "IGV",
-      "nse_ticker": "LTIM",
-      "company_name": "LTIMindtree Ltd.",
-      "us_revenue_weight": 0.73,
-      "beta_to_us": 1.04
+      "nse_ticker": "COFORGE",
+      "company_name": "Coforge Ltd.",
+      "us_revenue_weight": 0.51,
+      "beta_to_us": 0.98
     },
     {
       "us_theme": "Enterprise AI/Cloud IT",

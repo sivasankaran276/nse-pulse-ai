@@ -90,7 +90,15 @@ CREATE TABLE IF NOT EXISTS sector_regimes (
     rs_20d NUMERIC(8, 4) NOT NULL,
     adx_14 NUMERIC(6, 2) NOT NULL CHECK (adx_14 >= 0 AND adx_14 <= 100),
     momentum_status TEXT NOT NULL CHECK (
-        momentum_status IN ('LEADING', 'IMPROVING', 'WEAKENING', 'LAGGING', 'NEUTRAL')
+        momentum_status IN (
+            'ACTIVE',
+            'FLAT_FILTERED',
+            'LEADING',
+            'IMPROVING',
+            'WEAKENING',
+            'LAGGING',
+            'NEUTRAL'
+        )
     ),
     as_of_utc TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     market_session_tag TEXT NOT NULL DEFAULT 'IST_PRE_OPEN' CHECK (

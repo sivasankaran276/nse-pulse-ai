@@ -1,0 +1,36 @@
+{
+  "trade_date": "2026-12-10",
+  "feature_cutoff_utc": "2026-12-10T03:15:00+00:00",
+  "regimes": [
+    {
+      "sector_name": "Post-Quantum Cryptography & Cybersecurity",
+      "rs_20d": 0.119704,
+      "adx_14": 48.23,
+      "momentum_status": "ACTIVE"
+    },
+    {
+      "sector_name": "Enterprise AI/Cloud IT",
+      "rs_20d": 0.038719,
+      "adx_14": 29.84,
+      "momentum_status": "ACTIVE"
+    },
+    {
+      "sector_name": "US Pharma/FDA",
+      "rs_20d": 0.002483,
+      "adx_14": 42.57,
+      "momentum_status": "IMPROVING"
+    },
+    {
+      "sector_name": "Semiconductors/EMS",
+      "rs_20d": -0.022338,
+      "adx_14": 12.48,
+      "momentum_status": "LAGGING"
+    },
+    {
+      "sector_name": "Gold/Safe-Haven",
+      "rs_20d": -0.081155,
+      "adx_14": 17.1,
+      "momentum_status": "LAGGING"
+    }
+  ]
+}

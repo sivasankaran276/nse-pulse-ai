@@ -1,0 +1,512 @@
+{
+  "trade_date": "2026-12-10",
+  "as_of_utc": "2026-12-09T14:03:39.345524Z",
+  "feature_cutoff_utc": "2026-12-10T03:15:00Z",
+  "market_session_tag": "IST_PRE_OPEN",
+  "intraday_picks": [
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "QUICKHEAL",
+      "company_name": "Quick Heal Technologies Ltd.",
+      "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+      "horizon_label": "INTRADAY",
+      "direction": "BULLISH",
+      "confidence": 0.8407,
+      "pred_low": 221.1,
+      "pred_high": 231.6,
+      "urgency_days": 2,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Post-Quantum Cryptography & Cybersecurity",
+        "rs_20d": 0.119704,
+        "adx_14": 48.23,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "DIXON",
+      "company_name": "Dixon Technologies (India) Ltd.",
+      "us_theme": "Semiconductors/EMS",
+      "horizon_label": "INTRADAY",
+      "direction": "BULLISH",
+      "confidence": 0.6147,
+      "pred_low": 12713.69,
+      "pred_high": 13091.97,
+      "urgency_days": 2,
+      "catalyst_id": "414606c3-2e32-56e7-91c8-a90810ebf4e6",
+      "catalyst_headline": "US CHIPS office approves new semiconductor packaging and EMS supply chain expansion grants",
+      "sector_regime": {
+        "sector_name": "Semiconductors/EMS",
+        "rs_20d": -0.022338,
+        "adx_14": 12.48,
+        "momentum_status": "LAGGING"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "TECHM",
+      "company_name": "Tech Mahindra Ltd.",
+      "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+      "horizon_label": "INTRADAY",
+      "direction": "BULLISH",
+      "confidence": 0.6084,
+      "pred_low": 963.96,
+      "pred_high": 988.55,
+      "urgency_days": 2,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Post-Quantum Cryptography & Cybersecurity",
+        "rs_20d": 0.119704,
+        "adx_14": 48.23,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "HCLTECH",
+      "company_name": "HCL Technologies Ltd.",
+      "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+      "horizon_label": "INTRADAY",
+      "direction": "BULLISH",
+      "confidence": 0.5859,
+      "pred_low": 1608.47,
+      "pred_high": 1651.54,
+      "urgency_days": 2,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Post-Quantum Cryptography & Cybersecurity",
+        "rs_20d": 0.119704,
+        "adx_14": 48.23,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "TATAELXSI",
+      "company_name": "Tata Elxsi Ltd.",
+      "us_theme": "Semiconductors/EMS",
+      "horizon_label": "INTRADAY",
+      "direction": "BULLISH",
+      "confidence": 0.5525,
+      "pred_low": 4115.02,
+      "pred_high": 4242.05,
+      "urgency_days": 2,
+      "catalyst_id": "414606c3-2e32-56e7-91c8-a90810ebf4e6",
+      "catalyst_headline": "US CHIPS office approves new semiconductor packaging and EMS supply chain expansion grants",
+      "sector_regime": {
+        "sector_name": "Semiconductors/EMS",
+        "rs_20d": -0.022338,
+        "adx_14": 12.48,
+        "momentum_status": "LAGGING"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "KAYNES",
+      "company_name": "Kaynes Technology India Ltd.",
+      "us_theme": "Semiconductors/EMS",
+      "horizon_label": "INTRADAY",
+      "direction": "BULLISH",
+      "confidence": 0.3943,
+      "pred_low": 2671.5,
+      "pred_high": 2746.97,
+      "urgency_days": 2,
+      "catalyst_id": "414606c3-2e32-56e7-91c8-a90810ebf4e6",
+      "catalyst_headline": "US CHIPS office approves new semiconductor packaging and EMS supply chain expansion grants",
+      "sector_regime": {
+        "sector_name": "Semiconductors/EMS",
+        "rs_20d": -0.022338,
+        "adx_14": 12.48,
+        "momentum_status": "LAGGING"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "SYRMA",
+      "company_name": "Syrma SGS Technology Ltd.",
+      "us_theme": "Semiconductors/EMS",
+      "horizon_label": "INTRADAY",
+      "direction": "BULLISH",
+      "confidence": 0.3826,
+      "pred_low": 1634.72,
+      "pred_high": 1682.75,
+      "urgency_days": 2,
+      "catalyst_id": "414606c3-2e32-56e7-91c8-a90810ebf4e6",
+      "catalyst_headline": "US CHIPS office approves new semiconductor packaging and EMS supply chain expansion grants",
+      "sector_regime": {
+        "sector_name": "Semiconductors/EMS",
+        "rs_20d": -0.022338,
+        "adx_14": 12.48,
+        "momentum_status": "LAGGING"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "KALYANKJIL",
+      "company_name": "Kalyan Jewellers India Ltd.",
+      "us_theme": "Gold/Safe-Haven",
+      "horizon_label": "INTRADAY",
+      "direction": "BEARISH",
+      "confidence": 0.3499,
+      "pred_low": 697.64,
+      "pred_high": 718.2,
+      "urgency_days": 2,
+      "catalyst_id": "75e37086-cc0d-5779-913c-bd4d3633c28b",
+      "catalyst_headline": "Spot gold surges to record high as Treasury yields slip ahead of Federal Reserve policy minutes",
+      "sector_regime": {
+        "sector_name": "Gold/Safe-Haven",
+        "rs_20d": -0.081155,
+        "adx_14": 17.1,
+        "momentum_status": "LAGGING"
+      }
+    }
+  ],
+  "long_term_picks": [
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "PERSISTENT",
+      "company_name": "Persistent Systems Ltd.",
+      "us_theme": "Enterprise AI/Cloud IT",
+      "horizon_label": "LONG_TERM",
+      "direction": "BULLISH",
+      "confidence": 0.8056,
+      "pred_low": 6454.41,
+      "pred_high": 6608.04,
+      "urgency_days": 2,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Enterprise AI/Cloud IT",
+        "rs_20d": 0.038719,
+        "adx_14": 29.84,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "TCS",
+      "company_name": "Tata Consultancy Services Ltd.",
+      "us_theme": "Enterprise AI/Cloud IT",
+      "horizon_label": "LONG_TERM",
+      "direction": "BULLISH",
+      "confidence": 0.8033,
+      "pred_low": 2692.69,
+      "pred_high": 2756.53,
+      "urgency_days": 2,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Enterprise AI/Cloud IT",
+        "rs_20d": 0.038719,
+        "adx_14": 29.84,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "INFY",
+      "company_name": "Infosys Ltd.",
+      "us_theme": "Enterprise AI/Cloud IT",
+      "horizon_label": "LONG_TERM",
+      "direction": "BULLISH",
+      "confidence": 0.6254,
+      "pred_low": 1254.49,
+      "pred_high": 1283.16,
+      "urgency_days": 2,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Enterprise AI/Cloud IT",
+        "rs_20d": 0.038719,
+        "adx_14": 29.84,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "COFORGE",
+      "company_name": "Coforge Ltd.",
+      "us_theme": "Enterprise AI/Cloud IT",
+      "horizon_label": "LONG_TERM",
+      "direction": "BULLISH",
+      "confidence": 0.6188,
+      "pred_low": 2280.68,
+      "pred_high": 2332.87,
+      "urgency_days": 2,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Enterprise AI/Cloud IT",
+        "rs_20d": 0.038719,
+        "adx_14": 29.84,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "WIPRO",
+      "company_name": "Wipro Ltd.",
+      "us_theme": "Enterprise AI/Cloud IT",
+      "horizon_label": "LONG_TERM",
+      "direction": "BULLISH",
+      "confidence": 0.6159,
+      "pred_low": 204.47,
+      "pred_high": 209.04,
+      "urgency_days": 2,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Enterprise AI/Cloud IT",
+        "rs_20d": 0.038719,
+        "adx_14": 29.84,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "LTTS",
+      "company_name": "L&T Technology Services Ltd.",
+      "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+      "horizon_label": "LONG_TERM",
+      "direction": "BULLISH",
+      "confidence": 0.5878,
+      "pred_low": 4569.09,
+      "pred_high": 4662.71,
+      "urgency_days": 2,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Post-Quantum Cryptography & Cybersecurity",
+        "rs_20d": 0.119704,
+        "adx_14": 48.23,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "TATACOMM",
+      "company_name": "Tata Communications Ltd.",
+      "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+      "horizon_label": "LONG_TERM",
+      "direction": "BULLISH",
+      "confidence": 0.5407,
+      "pred_low": 1768.12,
+      "pred_high": 1804.15,
+      "urgency_days": 2,
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Post-Quantum Cryptography & Cybersecurity",
+        "rs_20d": 0.119704,
+        "adx_14": 48.23,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "CGPOWER",
+      "company_name": "CG Power and Industrial Solutions Ltd.",
+      "us_theme": "Semiconductors/EMS",
+      "horizon_label": "LONG_TERM",
+      "direction": "BULLISH",
+      "confidence": 0.3519,
+      "pred_low": 800.58,
+      "pred_high": 815.46,
+      "urgency_days": 2,
+      "catalyst_id": "414606c3-2e32-56e7-91c8-a90810ebf4e6",
+      "catalyst_headline": "US CHIPS office approves new semiconductor packaging and EMS supply chain expansion grants",
+      "sector_regime": {
+        "sector_name": "Semiconductors/EMS",
+        "rs_20d": -0.022338,
+        "adx_14": 12.48,
+        "momentum_status": "LAGGING"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "DRREDDY",
+      "company_name": "Dr. Reddy's Laboratories Ltd.",
+      "us_theme": "US Pharma/FDA",
+      "horizon_label": "LONG_TERM",
+      "direction": "BEARISH",
+      "confidence": 0.2956,
+      "pred_low": 1429.19,
+      "pred_high": 1454.85,
+      "urgency_days": 1,
+      "catalyst_id": "d352051a-108a-566a-9eca-38f031a27526",
+      "catalyst_headline": "US FDA issues Form 483 inspection observations on sterile injectable export facility",
+      "sector_regime": {
+        "sector_name": "US Pharma/FDA",
+        "rs_20d": 0.002483,
+        "adx_14": 42.57,
+        "momentum_status": "IMPROVING"
+      }
+    }
+  ],
+  "swing_picks": [
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "MUTHOOTFIN",
+      "company_name": "Muthoot Finance Ltd.",
+      "us_theme": "Gold/Safe-Haven",
+      "horizon_label": "SWING",
+      "direction": "BULLISH",
+      "confidence": 0.4672,
+      "pred_low": 2587.18,
+      "pred_high": 2644.89,
+      "urgency_days": 2,
+      "catalyst_id": "75e37086-cc0d-5779-913c-bd4d3633c28b",
+      "catalyst_headline": "Spot gold surges to record high as Treasury yields slip ahead of Federal Reserve policy minutes",
+      "sector_regime": {
+        "sector_name": "Gold/Safe-Haven",
+        "rs_20d": -0.081155,
+        "adx_14": 17.1,
+        "momentum_status": "LAGGING"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "MANAPPURAM",
+      "company_name": "Manappuram Finance Ltd.",
+      "us_theme": "Gold/Safe-Haven",
+      "horizon_label": "SWING",
+      "direction": "NEUTRAL",
+      "confidence": 0.433,
+      "pred_low": 267.75,
+      "pred_high": 274.49,
+      "urgency_days": 2,
+      "catalyst_id": "75e37086-cc0d-5779-913c-bd4d3633c28b",
+      "catalyst_headline": "Spot gold surges to record high as Treasury yields slip ahead of Federal Reserve policy minutes",
+      "sector_regime": {
+        "sector_name": "Gold/Safe-Haven",
+        "rs_20d": -0.081155,
+        "adx_14": 17.1,
+        "momentum_status": "LAGGING"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "AUROPHARMA",
+      "company_name": "Aurobindo Pharma Ltd.",
+      "us_theme": "US Pharma/FDA",
+      "horizon_label": "SWING",
+      "direction": "BEARISH",
+      "confidence": 0.4215,
+      "pred_low": 1879.31,
+      "pred_high": 1916.21,
+      "urgency_days": 1,
+      "catalyst_id": "d352051a-108a-566a-9eca-38f031a27526",
+      "catalyst_headline": "US FDA issues Form 483 inspection observations on sterile injectable export facility",
+      "sector_regime": {
+        "sector_name": "US Pharma/FDA",
+        "rs_20d": 0.002483,
+        "adx_14": 42.57,
+        "momentum_status": "IMPROVING"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "TITAN",
+      "company_name": "Titan Company Ltd.",
+      "us_theme": "Gold/Safe-Haven",
+      "horizon_label": "SWING",
+      "direction": "NEUTRAL",
+      "confidence": 0.3763,
+      "pred_low": 4712.47,
+      "pred_high": 4808.73,
+      "urgency_days": 2,
+      "catalyst_id": "75e37086-cc0d-5779-913c-bd4d3633c28b",
+      "catalyst_headline": "Spot gold surges to record high as Treasury yields slip ahead of Federal Reserve policy minutes",
+      "sector_regime": {
+        "sector_name": "Gold/Safe-Haven",
+        "rs_20d": -0.081155,
+        "adx_14": 17.1,
+        "momentum_status": "LAGGING"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "SENCO",
+      "company_name": "Senco Gold Ltd.",
+      "us_theme": "Gold/Safe-Haven",
+      "horizon_label": "SWING",
+      "direction": "BEARISH",
+      "confidence": 0.3083,
+      "pred_low": 294.38,
+      "pred_high": 300.39,
+      "urgency_days": 2,
+      "catalyst_id": "75e37086-cc0d-5779-913c-bd4d3633c28b",
+      "catalyst_headline": "Spot gold surges to record high as Treasury yields slip ahead of Federal Reserve policy minutes",
+      "sector_regime": {
+        "sector_name": "Gold/Safe-Haven",
+        "rs_20d": -0.081155,
+        "adx_14": 17.1,
+        "momentum_status": "LAGGING"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "CIPLA",
+      "company_name": "Cipla Ltd.",
+      "us_theme": "US Pharma/FDA",
+      "horizon_label": "SWING",
+      "direction": "BEARISH",
+      "confidence": 0.2862,
+      "pred_low": 1472.44,
+      "pred_high": 1498.97,
+      "urgency_days": 1,
+      "catalyst_id": "d352051a-108a-566a-9eca-38f031a27526",
+      "catalyst_headline": "US FDA issues Form 483 inspection observations on sterile injectable export facility",
+      "sector_regime": {
+        "sector_name": "US Pharma/FDA",
+        "rs_20d": 0.002483,
+        "adx_14": 42.57,
+        "momentum_status": "IMPROVING"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "LUPIN",
+      "company_name": "Lupin Ltd.",
+      "us_theme": "US Pharma/FDA",
+      "horizon_label": "SWING",
+      "direction": "BEARISH",
+      "confidence": 0.2712,
+      "pred_low": 2105.3,
+      "pred_high": 2139.68,
+      "urgency_days": 1,
+      "catalyst_id": "d352051a-108a-566a-9eca-38f031a27526",
+      "catalyst_headline": "US FDA issues Form 483 inspection observations on sterile injectable export facility",
+      "sector_regime": {
+        "sector_name": "US Pharma/FDA",
+        "rs_20d": 0.002483,
+        "adx_14": 42.57,
+        "momentum_status": "IMPROVING"
+      }
+    },
+    {
+      "trade_date": "2026-12-10",
+      "nse_ticker": "SUNPHARMA",
+      "company_name": "Sun Pharmaceutical Industries Ltd.",
+      "us_theme": "US Pharma/FDA",
+      "horizon_label": "SWING",
+      "direction": "BEARISH",
+      "confidence": 0.2681,
+      "pred_low": 1919.53,
+      "pred_high": 1951.72,
+      "urgency_days": 1,
+      "catalyst_id": "d352051a-108a-566a-9eca-38f031a27526",
+      "catalyst_headline": "US FDA issues Form 483 inspection observations on sterile injectable export facility",
+      "sector_regime": {
+        "sector_name": "US Pharma/FDA",
+        "rs_20d": 0.002483,
+        "adx_14": 42.57,
+        "momentum_status": "IMPROVING"
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "trade_date": "2026-12-10",
+  "feature_cutoff_utc": "2026-12-10T03:15:00Z",
+  "market_session_tag": "IST_PRE_OPEN",
+  "model_version": "lgbm-wf-v1.0",
+  "items": [
+    {
+      "top_gainer_rank": 1,
+      "nse_ticker": "QUICKHEAL",
+      "company_name": "Quick Heal Technologies Ltd.",
+      "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+      "direction": "BULLISH",
+      "confidence": 0.8407,
+      "pred_low": 221.1,
+      "pred_high": 231.6,
+      "horizon_label": "INTRADAY",
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Post-Quantum Cryptography & Cybersecurity",
+        "rs_20d": 0.119704,
+        "adx_14": 48.23,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "top_gainer_rank": 2,
+      "nse_ticker": "PERSISTENT",
+      "company_name": "Persistent Systems Ltd.",
+      "us_theme": "Enterprise AI/Cloud IT",
+      "direction": "BULLISH",
+      "confidence": 0.8056,
+      "pred_low": 6454.41,
+      "pred_high": 6608.04,
+      "horizon_label": "LONG_TERM",
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Enterprise AI/Cloud IT",
+        "rs_20d": 0.038719,
+        "adx_14": 29.84,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "top_gainer_rank": 3,
+      "nse_ticker": "TCS",
+      "company_name": "Tata Consultancy Services Ltd.",
+      "us_theme": "Enterprise AI/Cloud IT",
+      "direction": "BULLISH",
+      "confidence": 0.8033,
+      "pred_low": 2692.69,
+      "pred_high": 2756.53,
+      "horizon_label": "LONG_TERM",
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Enterprise AI/Cloud IT",
+        "rs_20d": 0.038719,
+        "adx_14": 29.84,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "top_gainer_rank": 4,
+      "nse_ticker": "INFY",
+      "company_name": "Infosys Ltd.",
+      "us_theme": "Enterprise AI/Cloud IT",
+      "direction": "BULLISH",
+      "confidence": 0.6254,
+      "pred_low": 1254.49,
+      "pred_high": 1283.16,
+      "horizon_label": "LONG_TERM",
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Enterprise AI/Cloud IT",
+        "rs_20d": 0.038719,
+        "adx_14": 29.84,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "top_gainer_rank": 5,
+      "nse_ticker": "COFORGE",
+      "company_name": "Coforge Ltd.",
+      "us_theme": "Enterprise AI/Cloud IT",
+      "direction": "BULLISH",
+      "confidence": 0.6188,
+      "pred_low": 2280.68,
+      "pred_high": 2332.87,
+      "horizon_label": "LONG_TERM",
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Enterprise AI/Cloud IT",
+        "rs_20d": 0.038719,
+        "adx_14": 29.84,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "top_gainer_rank": 6,
+      "nse_ticker": "WIPRO",
+      "company_name": "Wipro Ltd.",
+      "us_theme": "Enterprise AI/Cloud IT",
+      "direction": "BULLISH",
+      "confidence": 0.6159,
+      "pred_low": 204.47,
+      "pred_high": 209.04,
+      "horizon_label": "LONG_TERM",
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Enterprise AI/Cloud IT",
+        "rs_20d": 0.038719,
+        "adx_14": 29.84,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "top_gainer_rank": 7,
+      "nse_ticker": "DIXON",
+      "company_name": "Dixon Technologies (India) Ltd.",
+      "us_theme": "Semiconductors/EMS",
+      "direction": "BULLISH",
+      "confidence": 0.6147,
+      "pred_low": 12713.69,
+      "pred_high": 13091.97,
+      "horizon_label": "INTRADAY",
+      "catalyst_id": "414606c3-2e32-56e7-91c8-a90810ebf4e6",
+      "catalyst_headline": "US CHIPS office approves new semiconductor packaging and EMS supply chain expansion grants",
+      "sector_regime": {
+        "sector_name": "Semiconductors/EMS",
+        "rs_20d": -0.022338,
+        "adx_14": 12.48,
+        "momentum_status": "LAGGING"
+      }
+    },
+    {
+      "top_gainer_rank": 8,
+      "nse_ticker": "TECHM",
+      "company_name": "Tech Mahindra Ltd.",
+      "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+      "direction": "BULLISH",
+      "confidence": 0.6084,
+      "pred_low": 963.96,
+      "pred_high": 988.55,
+      "horizon_label": "INTRADAY",
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Post-Quantum Cryptography & Cybersecurity",
+        "rs_20d": 0.119704,
+        "adx_14": 48.23,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "top_gainer_rank": 9,
+      "nse_ticker": "LTTS",
+      "company_name": "L&T Technology Services Ltd.",
+      "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+      "direction": "BULLISH",
+      "confidence": 0.5878,
+      "pred_low": 4569.09,
+      "pred_high": 4662.71,
+      "horizon_label": "LONG_TERM",
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Post-Quantum Cryptography & Cybersecurity",
+        "rs_20d": 0.119704,
+        "adx_14": 48.23,
+        "momentum_status": "ACTIVE"
+      }
+    },
+    {
+      "top_gainer_rank": 10,
+      "nse_ticker": "HCLTECH",
+      "company_name": "HCL Technologies Ltd.",
+      "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+      "direction": "BULLISH",
+      "confidence": 0.5859,
+      "pred_low": 1608.47,
+      "pred_high": 1651.54,
+      "horizon_label": "INTRADAY",
+      "catalyst_id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
+      "catalyst_headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
+      "sector_regime": {
+        "sector_name": "Post-Quantum Cryptography & Cybersecurity",
+        "rs_20d": 0.119704,
+        "adx_14": 48.23,
+        "momentum_status": "ACTIVE"
+      }
+    }
+  ]
+}
