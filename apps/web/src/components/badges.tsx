@@ -1,10 +1,14 @@
 "use client";
 
-import type {
-  CatalystPolarity,
-  HorizonLabel,
-  MomentumStatus,
-  PredictionDirection,
+import { Eye, Shield, ShieldAlert } from "lucide-react";
+import {
+  isActionableTechUnder500,
+  type CatalystPolarity,
+  type HorizonLabel,
+  type MomentumStatus,
+  type PredictionDirection,
+  type TechTier,
+  type TradeSuggestion,
 } from "@/lib/api";
 
 export function MomentumBadge({ status }: { status: MomentumStatus }) {
@@ -79,6 +83,83 @@ export function HorizonBadge({ horizon }: { horizon: HorizonLabel }) {
       className={`inline-flex items-center rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-medium tracking-wider uppercase whitespace-nowrap ${styles[horizon]}`}
     >
       {horizon.replace("_", "-")}
+    </span>
+  );
+}
+
+export function TechTierBadge({ tier }: { tier: TechTier }) {
+  if (tier === "CORE_CYBERSECURITY") {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-md border border-cyan-400/45 bg-cyan-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-cyan-200 uppercase whitespace-nowrap">
+        <ShieldAlert className="h-2.5 w-2.5 text-cyan-300" />
+        Core Cyber
+      </span>
+    );
+  }
+  if (tier === "HYBRID_IT_CYBER") {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-md border border-indigo-400/40 bg-indigo-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-indigo-200 uppercase whitespace-nowrap">
+        <Shield className="h-2.5 w-2.5 text-indigo-300" />
+        Hybrid IT+Cyber
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] font-medium tracking-wider text-slate-500 uppercase whitespace-nowrap">
+      Non-Tech
+    </span>
+  );
+}
+
+export function TradeSuggestionBadge({
+  suggestion,
+  techTier,
+  lastPrice,
+  isActionable,
+}: {
+  suggestion: TradeSuggestion;
+  techTier: TechTier;
+  lastPrice: number;
+  isActionable: boolean;
+}) {
+  // Defense-in-depth UI guardrail: BUY/SELL may ONLY render for Tech < ₹500
+  const allowed = isActionableTechUnder500({
+    tech_tier: techTier,
+    last_price: lastPrice,
+    is_actionable_under_500: isActionable,
+  });
+
+  if (allowed && suggestion === "BUY") {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-md border border-emerald-400/55 bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-emerald-200 uppercase shadow-[0_0_12px_rgba(16,185,129,0.2)] whitespace-nowrap">
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+        BUY
+      </span>
+    );
+  }
+
+  if (allowed && suggestion === "SELL") {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-md border border-rose-400/55 bg-rose-500/20 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-rose-200 uppercase shadow-[0_0_12px_rgba(244,63,94,0.2)] whitespace-nowrap">
+        <span className="h-1.5 w-1.5 rounded-full bg-rose-300" />
+        SELL
+      </span>
+    );
+  }
+
+  return (
+    <span
+      title={
+        allowed
+          ? "Neutral signal — monitor only"
+          : techTier === "NON_TECH"
+            ? "Non-Tech stock — Monitor Only under Phase 8 policy"
+            : "Price ≥ ₹500 — Monitor Only under Phase 8 policy"
+      }
+      className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] font-normal tracking-wide text-slate-400 whitespace-nowrap"
+    >
+      <Eye className="h-2.5 w-2.5 text-slate-500" />
+      Monitor Only
     </span>
   );
 }

@@ -35,11 +35,54 @@ export type MomentumStatus =
   | "LAGGING"
   | "NEUTRAL";
 
+export type TechTier = "CORE_CYBERSECURITY" | "HYBRID_IT_CYBER" | "NON_TECH";
+
+export type TradeSuggestion = "BUY" | "SELL" | "MONITOR_ONLY";
+
+export type TierFilter = "ALL_TECH" | "CORE_CYBERSECURITY" | "HYBRID_IT_CYBER";
+
+export interface Under500TechPolicyFields {
+  tech_tier: TechTier;
+  last_price: number;
+  is_actionable_under_500: boolean;
+  trade_suggestion: TradeSuggestion;
+}
+
+export function isActionableTechUnder500(
+  item: Pick<Under500TechPolicyFields, "tech_tier" | "last_price" | "is_actionable_under_500">
+): boolean {
+  return (
+    item.is_actionable_under_500 &&
+    item.tech_tier !== "NON_TECH" &&
+    item.last_price < 500
+  );
+}
+
+export function matchesPolicyFilter(
+  item: Pick<Under500TechPolicyFields, "tech_tier" | "last_price" | "is_actionable_under_500">,
+  actionableOnly: boolean,
+  tierFilter: TierFilter
+): boolean {
+  if (actionableOnly && !isActionableTechUnder500(item)) {
+    return false;
+  }
+  if (tierFilter === "CORE_CYBERSECURITY") {
+    return item.tech_tier === "CORE_CYBERSECURITY";
+  }
+  if (tierFilter === "HYBRID_IT_CYBER") {
+    return item.tech_tier === "HYBRID_IT_CYBER";
+  }
+  // When actionableOnly is ON, ALL_TECH shows Core Cyber + Hybrid IT+Cyber (< ₹500).
+  // When actionableOnly is OFF, ALL_TECH shows all tracked equities (incl. >= ₹500 and Non-Tech as Monitor Only).
+  return true;
+}
+
 export interface AffectedTickerExposure {
   nse_ticker: string;
   company_name: string;
   us_theme: string;
   us_sector_etf: string;
+  tech_tier?: TechTier;
   us_revenue_weight: number;
   beta_to_us: number;
 }
@@ -83,7 +126,7 @@ export interface SectorRegimeResponse {
   regimes: SectorRegimeSnapshot[];
 }
 
-export interface TopGainerItem {
+export interface TopGainerItem extends Under500TechPolicyFields {
   top_gainer_rank: number;
   nse_ticker: string;
   company_name: string;
@@ -112,7 +155,7 @@ export interface QuantileBounds {
   q90: number;
 }
 
-export interface IntradayStockBoundsItem {
+export interface IntradayStockBoundsItem extends Under500TechPolicyFields {
   trade_date: string;
   nse_ticker: string;
   company_name: string;
@@ -136,7 +179,7 @@ export interface IntradayBoundsResponse {
   items: IntradayStockBoundsItem[];
 }
 
-export interface HorizonPickItem {
+export interface HorizonPickItem extends Under500TechPolicyFields {
   trade_date: string;
   nse_ticker: string;
   company_name: string;
@@ -164,7 +207,7 @@ export interface HorizonPicksResponse {
 
 export type CircuitBandPct = 5 | 10 | 20;
 
-export interface UpperCircuitWatchItem {
+export interface UpperCircuitWatchItem extends Under500TechPolicyFields {
   nse_ticker: string;
   company_name: string;
   prev_close: number;
@@ -200,11 +243,10 @@ export interface CandlePoint {
   volume: number;
 }
 
-export interface CandlestickSignalItem {
+export interface CandlestickSignalItem extends Under500TechPolicyFields {
   nse_ticker: string;
   company_name: string;
   timeframe: CandlestickTimeframe;
-  last_price: number;
   pattern_name: string;
   pattern_bias: PatternBias;
   confidence: number;

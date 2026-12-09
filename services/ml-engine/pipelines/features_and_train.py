@@ -48,8 +48,10 @@ from app.schemas import (  # noqa: E402
     PredictionDirection,
     QuantileBounds,
     SectorRegimeSnapshot,
+    TechTier,
     TopGainerItem,
     TopGainersResponse,
+    resolve_trade_suggestion,
 )
 
 MARKET_PARQUET_PATH = REPO_ROOT / "data" / "raw" / "market_prices.parquet"
@@ -513,6 +515,7 @@ def build_feature_dataset(
                 "company_name": meta["company_name"],
                 "us_theme": meta["us_theme"],
                 "us_sector_etf": meta["us_sector_etf"],
+                "tech_tier": str(meta.get("tech_tier", TechTier.NON_TECH.value)),
                 "us_revenue_weight": float(meta["us_revenue_weight"]),
                 "beta_to_us": float(meta["beta_to_us"]),
                 "prev_close": float(g.loc[last_idx, "close"]),
@@ -974,13 +977,16 @@ def run_pipeline() -> None:
     market_df = pd.read_parquet(MARKET_PARQUET_PATH)
     catalysts = load_catalysts(CATALYSTS_JSON_PATH)
 
-    # Verify all 25 NSE tickers exist in market_prices.parquet
+    # Verify all mapped NSE tickers exist in market_prices.parquet
     present_nse = set(market_df[market_df["asset_class"] == "NSE_EQUITY"]["base_ticker"].unique())
     expected_nse = set(exposure_df["nse_ticker"].unique())
     missing_nse = sorted(expected_nse - present_nse)
     if missing_nse:
         raise RuntimeError(f"Missing NSE tickers in market_prices.parquet: {missing_nse}")
-    print(f"[features_and_train] Verified all {len(expected_nse)}/25 NSE tickers present in Parquet.")
+    print(
+        f"[features_and_train] Verified all {len(expected_nse)}/{len(expected_nse)} "
+        "NSE tickers present in Parquet."
+    )
 
     panel, inf_df, latest_sec = build_feature_dataset(market_df, exposure_df, catalysts)
 
@@ -1090,14 +1096,19 @@ def run_pipeline() -> None:
     cutoff_utc_val: datetime = ranked_df["feature_cutoff_utc"].iloc[0].to_pydatetime()
     as_of_utc_val = datetime.now(timezone.utc)
 
-    # 1. TopGainersResponse
+    # 1. TopGainersResponse (full ranked universe so Actionable Tech < ₹500 filter always has authentic ranks)
     top_gainer_items: list[TopGainerItem] = []
-    for rank_idx, row in enumerate(ranked_df.head(10).itertuples(index=False), start=1):
+    for rank_idx, row in enumerate(ranked_df.itertuples(index=False), start=1):
         regime_snap = SectorRegimeSnapshot(
             sector_name=row.us_theme,
             rs_20d=round(float(row.sector_rs_20d), 6),
             adx_14=round(float(np.clip(row.sector_adx_14, 0.0, 100.0)), 2),
             momentum_status=MomentumStatus(row.sector_status),
+        )
+        tier = TechTier(row.tech_tier)
+        last_px = round(float(row.prev_close), 2)
+        is_actionable, suggestion = resolve_trade_suggestion(
+            tier, last_px, row.direction
         )
         top_gainer_items.append(
             TopGainerItem(
@@ -1105,6 +1116,10 @@ def run_pipeline() -> None:
                 nse_ticker=row.nse_ticker,
                 company_name=row.company_name,
                 us_theme=row.us_theme,
+                tech_tier=tier,
+                last_price=last_px,
+                is_actionable_under_500=is_actionable,
+                trade_suggestion=suggestion,
                 direction=row.direction,
                 confidence=round(float(row.confidence), 4),
                 pred_low=float(row.pred_low),
@@ -1127,11 +1142,20 @@ def run_pipeline() -> None:
     # 2. IntradayBoundsResponse
     intraday_bound_items: list[IntradayStockBoundsItem] = []
     for row in ranked_df.itertuples(index=False):
+        tier = TechTier(row.tech_tier)
+        last_px = round(float(row.prev_close), 2)
+        is_actionable, suggestion = resolve_trade_suggestion(
+            tier, last_px, row.direction
+        )
         intraday_bound_items.append(
             IntradayStockBoundsItem(
                 trade_date=trade_date_val,
                 nse_ticker=row.nse_ticker,
                 company_name=row.company_name,
+                tech_tier=tier,
+                last_price=last_px,
+                is_actionable_under_500=is_actionable,
+                trade_suggestion=suggestion,
                 reference_open_price=float(row.reference_open_price),
                 high_return_quantiles=QuantileBounds(
                     q10=round(float(row.hq10), 6),
@@ -1173,11 +1197,20 @@ def run_pipeline() -> None:
             adx_14=round(float(np.clip(row.sector_adx_14, 0.0, 100.0)), 2),
             momentum_status=MomentumStatus(row.sector_status),
         )
+        tier = TechTier(row.tech_tier)
+        last_px = round(float(row.prev_close), 2)
+        is_actionable, suggestion = resolve_trade_suggestion(
+            tier, last_px, row.direction
+        )
         pick = HorizonPickItem(
             trade_date=trade_date_val,
             nse_ticker=row.nse_ticker,
             company_name=row.company_name,
             us_theme=row.us_theme,
+            tech_tier=tier,
+            last_price=last_px,
+            is_actionable_under_500=is_actionable,
+            trade_suggestion=suggestion,
             horizon_label=row.horizon_label,
             direction=row.direction,
             confidence=round(float(row.confidence), 4),

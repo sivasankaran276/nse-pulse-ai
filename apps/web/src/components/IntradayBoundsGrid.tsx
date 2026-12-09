@@ -6,14 +6,19 @@ import {
   formatInr,
   formatPct,
   formatSignedPct,
+  matchesPolicyFilter,
   type IntradayBoundsResponse,
   type IntradayStockBoundsItem,
   type PredictionDirection,
+  type TierFilter,
 } from "@/lib/api";
-import { DirectionBadge } from "./badges";
+import { DirectionBadge, TechTierBadge, TradeSuggestionBadge } from "./badges";
 
 interface IntradayBoundsGridProps {
   intradayBounds: IntradayBoundsResponse;
+  actionableOnly: boolean;
+  tierFilter: TierFilter;
+  onShowAllStocks?: () => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
 }
@@ -115,6 +120,9 @@ function RangeMeter({ item }: { item: IntradayStockBoundsItem }) {
 
 export function IntradayBoundsGrid({
   intradayBounds,
+  actionableOnly,
+  tierFilter,
+  onShowAllStocks,
   searchQuery,
   onSearchChange,
 }: IntradayBoundsGridProps) {
@@ -126,6 +134,9 @@ export function IntradayBoundsGrid({
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = intradayBounds.items.filter((item) => {
+      if (!matchesPolicyFilter(item, actionableOnly, tierFilter)) {
+        return false;
+      }
       if (directionFilter !== "ALL" && item.direction !== directionFilter) {
         return false;
       }
@@ -147,7 +158,14 @@ export function IntradayBoundsGrid({
       const rangeB = b.high_return_quantiles.q50 - b.low_return_quantiles.q50;
       return rangeB - rangeA;
     });
-  }, [intradayBounds.items, searchQuery, directionFilter, sortBy]);
+  }, [
+    intradayBounds.items,
+    actionableOnly,
+    tierFilter,
+    searchQuery,
+    directionFilter,
+    sortBy,
+  ]);
 
   return (
     <section
@@ -224,9 +242,21 @@ export function IntradayBoundsGrid({
       </div>
 
       {filteredItems.length === 0 ? (
-        <div className="py-10 text-center text-xs text-slate-500">
-          No NSE stocks match &ldquo;{searchQuery}&rdquo; under the selected
-          filter.
+        <div className="flex flex-col items-center gap-2 py-10 text-center text-xs text-slate-500">
+          <p>
+            No NSE stocks match{" "}
+            {searchQuery ? <>&ldquo;{searchQuery}&rdquo; </> : null}under the
+            selected filter.
+          </p>
+          {actionableOnly && onShowAllStocks ? (
+            <button
+              type="button"
+              onClick={onShowAllStocks}
+              className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] text-slate-300 transition hover:border-white/20 hover:bg-white/[0.08]"
+            >
+              Show All Stocks (incl. &ge; ₹500 &amp; Non-Tech as Monitor Only)
+            </button>
+          ) : null}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -245,9 +275,27 @@ export function IntradayBoundsGrid({
                       <h3 className="font-mono text-sm font-semibold text-slate-100">
                         {item.nse_ticker}
                       </h3>
+                      <span
+                        className={`font-mono text-[11px] tabular-nums ${
+                          item.last_price < 500
+                            ? "text-emerald-300/90"
+                            : "text-slate-400"
+                        }`}
+                      >
+                        {formatInr(item.last_price)}
+                      </span>
+                      <TradeSuggestionBadge
+                        suggestion={item.trade_suggestion}
+                        techTier={item.tech_tier}
+                        lastPrice={item.last_price}
+                        isActionable={item.is_actionable_under_500}
+                      />
+                    </div>
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                      <TechTierBadge tier={item.tech_tier} />
                       <DirectionBadge direction={item.direction} />
                     </div>
-                    <p className="mt-0.5 truncate text-[11px] text-slate-400">
+                    <p className="mt-1 truncate text-[11px] text-slate-400">
                       {item.company_name}
                     </p>
                   </div>

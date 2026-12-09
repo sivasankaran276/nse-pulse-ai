@@ -30,9 +30,11 @@ if str(ML_ENGINE_DIR) not in sys.path:
 from app.schemas import (  # noqa: E402
     IntradayBoundsResponse,
     IntradayStockBoundsItem,
+    TechTier,
     TopGainersResponse,
     UpperCircuitResponse,
     UpperCircuitWatchItem,
+    resolve_trade_suggestion,
 )
 
 PROCESSED_DIR = REPO_ROOT / "data" / "processed"
@@ -60,6 +62,16 @@ NIFTY_LARGECAP_TICKERS: set[str] = {
 # Can be extended via NSE_CIRCUIT_BANDS_JSON env var (e.g. '{"QUICKHEAL": 5}').
 CIRCUIT_BAND_OVERRIDES: dict[str, Literal[5, 10, 20]] = {
     "QUICKHEAL": 5,
+    "SUBEXLTD": 5,
+    "TAC": 5,
+    "CYBERTECH": 10,
+    "HAPPSTMNDS": 10,
+    "FSL": 10,
+    "BSOFT": 10,
+    "SAKSOFT": 10,
+    "ONMOBILE": 10,
+    "LATENTVIEW": 10,
+    "SONATSOFTW": 10,
     "SENCO": 10,
     "SYRMA": 10,
     "KAYNES": 10,
@@ -387,10 +399,36 @@ def run_upper_circuit_analyzer(
             quote_source=quote_source,
         )
 
+        # Phase 8 Under-₹500 Tech Buy/Sell Guardrail
+        last_price = (
+            round(live_q["last_close"], 2)
+            if live_q is not None and live_q.get("last_close", 0.0) > 0
+            else round(item.last_price, 2)
+        )
+        uc_bias = (
+            "BULLISH"
+            if (
+                item.direction.value == "BULLISH"
+                or (near_upper_circuit and next_day_upside_pct > 0)
+            )
+            else (
+                "BEARISH"
+                if (item.direction.value == "BEARISH" or next_day_upside_pct < -0.5)
+                else "NEUTRAL"
+            )
+        )
+        is_actionable, suggestion = resolve_trade_suggestion(
+            TechTier(item.tech_tier), last_price, uc_bias
+        )
+
         watch_items.append(
             UpperCircuitWatchItem(
                 nse_ticker=ticker,
                 company_name=item.company_name,
+                tech_tier=item.tech_tier,
+                last_price=last_price,
+                is_actionable_under_500=is_actionable,
+                trade_suggestion=suggestion,
                 prev_close=prev_close,
                 opening_bid_price=opening_bid_price,
                 opening_bid_gap_pct=opening_bid_gap_pct,

@@ -1,283 +1,147 @@
 {
-  "as_of_utc": "2026-12-09T13:59:55.709143Z",
-  "market_session_tag": "US_PRE_MARKET",
-  "total_count": 16,
-  "bullish_catalysts": [
+  "as_of_utc": "2026-12-09T18:23:57.841515Z",
+  "market_session_tag": "US_REGULAR",
+  "total_count": 19,
+  "bullish_catalysts": [],
+  "bearish_loss_risk_catalysts": [],
+  "neutral_catalysts": [
     {
-      "id": "6cecbe32-fa00-5026-9074-4e5b85dbe546",
-      "source": "US_NSA_DIRECTIVE_SAMPLE",
-      "headline": "US NSA issues CNSA 2.0 post-quantum cryptography migration directive for enterprise cloud contractors",
-      "published_utc": "2026-12-09T10:59:53.906361Z",
-      "market_session_tag": "IST_POST_CLOSE",
-      "catalyst_type": "REGULATORY",
-      "polarity": "BULLISH",
+      "id": "df94c5fe-8aea-5989-8bb7-610f3258016c",
+      "source": "FINNHUB_CNBC",
+      "headline": "PepsiCo shakes up U.S. leadership, halts supply chain changes amid turnaround",
+      "published_utc": "2026-12-09T17:39:22Z",
+      "market_session_tag": "US_REGULAR",
+      "catalyst_type": "EARNINGS",
+      "polarity": "NEUTRAL",
       "affected_us_themes": [
-        "Post-Quantum Cryptography & Cybersecurity",
         "Enterprise AI/Cloud IT"
       ],
-      "urgency_days": 2,
-      "confidence": 0.82,
+      "urgency_days": 5,
+      "confidence": 0.65,
       "affected_tickers": [
         {
-          "nse_ticker": "HCLTECH",
-          "company_name": "HCL Technologies Ltd.",
-          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
-          "us_sector_etf": "CIBR",
-          "us_revenue_weight": 0.65,
-          "beta_to_us": 0.88
+          "nse_ticker": "TCS",
+          "company_name": "Tata Consultancy Services Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.51,
+          "beta_to_us": 0.82
         },
         {
-          "nse_ticker": "TECHM",
-          "company_name": "Tech Mahindra Ltd.",
-          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
-          "us_sector_etf": "CIBR",
-          "us_revenue_weight": 0.52,
-          "beta_to_us": 0.84
+          "nse_ticker": "INFY",
+          "company_name": "Infosys Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.6,
+          "beta_to_us": 0.95
         },
         {
-          "nse_ticker": "TATACOMM",
-          "company_name": "Tata Communications Ltd.",
-          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
-          "us_sector_etf": "CIBR",
-          "us_revenue_weight": 0.34,
-          "beta_to_us": 0.72
+          "nse_ticker": "WIPRO",
+          "company_name": "Wipro Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.61,
+          "beta_to_us": 0.91
         },
         {
-          "nse_ticker": "QUICKHEAL",
-          "company_name": "Quick Heal Technologies Ltd.",
-          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
-          "us_sector_etf": "CIBR",
-          "us_revenue_weight": 0.12,
-          "beta_to_us": 0.52
+          "nse_ticker": "COFORGE",
+          "company_name": "Coforge Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.51,
+          "beta_to_us": 0.98
         },
         {
-          "nse_ticker": "LTTS",
-          "company_name": "L&T Technology Services Ltd.",
-          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
-          "us_sector_etf": "CIBR",
-          "us_revenue_weight": 0.55,
+          "nse_ticker": "PERSISTENT",
+          "company_name": "Persistent Systems Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.8,
+          "beta_to_us": 1.15
+        },
+        {
+          "nse_ticker": "FSL",
+          "company_name": "Firstsource Solutions Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.68,
           "beta_to_us": 0.86
         },
         {
-          "nse_ticker": "TCS",
-          "company_name": "Tata Consultancy Services Ltd.",
+          "nse_ticker": "BSOFT",
+          "company_name": "Birlasoft Ltd.",
           "us_theme": "Enterprise AI/Cloud IT",
           "us_sector_etf": "IGV",
-          "us_revenue_weight": 0.51,
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.82,
+          "beta_to_us": 0.96
+        },
+        {
+          "nse_ticker": "SAKSOFT",
+          "company_name": "Saksoft Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.48,
           "beta_to_us": 0.82
         },
         {
-          "nse_ticker": "INFY",
-          "company_name": "Infosys Ltd.",
+          "nse_ticker": "ONMOBILE",
+          "company_name": "OnMobile Global Ltd.",
           "us_theme": "Enterprise AI/Cloud IT",
           "us_sector_etf": "IGV",
-          "us_revenue_weight": 0.6,
-          "beta_to_us": 0.95
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.24,
+          "beta_to_us": 0.65
         },
         {
-          "nse_ticker": "WIPRO",
-          "company_name": "Wipro Ltd.",
+          "nse_ticker": "LATENTVIEW",
+          "company_name": "Latent View Analytics Ltd.",
           "us_theme": "Enterprise AI/Cloud IT",
           "us_sector_etf": "IGV",
-          "us_revenue_weight": 0.61,
-          "beta_to_us": 0.91
-        },
-        {
-          "nse_ticker": "COFORGE",
-          "company_name": "Coforge Ltd.",
-          "us_theme": "Enterprise AI/Cloud IT",
-          "us_sector_etf": "IGV",
-          "us_revenue_weight": 0.51,
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.9,
           "beta_to_us": 0.98
         },
         {
-          "nse_ticker": "PERSISTENT",
-          "company_name": "Persistent Systems Ltd.",
+          "nse_ticker": "SONATSOFTW",
+          "company_name": "Sonata Software Ltd.",
           "us_theme": "Enterprise AI/Cloud IT",
           "us_sector_etf": "IGV",
-          "us_revenue_weight": 0.8,
-          "beta_to_us": 1.15
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.62,
+          "beta_to_us": 0.9
         }
       ],
-      "source_url": "https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/",
+      "source_url": "https://www.cnbc.com/2026/12/09/pepsico-shakes-up-north-american-leadership-halts-supply-chain-integration.html",
       "dedup_cluster_id": null
     },
     {
-      "id": "8fa341fd-d4b5-55c3-aa55-23dd473a9553",
-      "source": "FINNHUB_SAMPLE",
-      "headline": "US hyperscalers lift 2027 enterprise AI cloud infrastructure capex guidance by 18%",
-      "published_utc": "2026-12-09T08:59:53.906361Z",
-      "market_session_tag": "IST_REGULAR",
-      "catalyst_type": "GUIDANCE",
-      "polarity": "BULLISH",
-      "affected_us_themes": [
-        "Enterprise AI/Cloud IT"
-      ],
-      "urgency_days": 2,
-      "confidence": 0.82,
-      "affected_tickers": [
-        {
-          "nse_ticker": "TCS",
-          "company_name": "Tata Consultancy Services Ltd.",
-          "us_theme": "Enterprise AI/Cloud IT",
-          "us_sector_etf": "IGV",
-          "us_revenue_weight": 0.51,
-          "beta_to_us": 0.82
-        },
-        {
-          "nse_ticker": "INFY",
-          "company_name": "Infosys Ltd.",
-          "us_theme": "Enterprise AI/Cloud IT",
-          "us_sector_etf": "IGV",
-          "us_revenue_weight": 0.6,
-          "beta_to_us": 0.95
-        },
-        {
-          "nse_ticker": "WIPRO",
-          "company_name": "Wipro Ltd.",
-          "us_theme": "Enterprise AI/Cloud IT",
-          "us_sector_etf": "IGV",
-          "us_revenue_weight": 0.61,
-          "beta_to_us": 0.91
-        },
-        {
-          "nse_ticker": "COFORGE",
-          "company_name": "Coforge Ltd.",
-          "us_theme": "Enterprise AI/Cloud IT",
-          "us_sector_etf": "IGV",
-          "us_revenue_weight": 0.51,
-          "beta_to_us": 0.98
-        },
-        {
-          "nse_ticker": "PERSISTENT",
-          "company_name": "Persistent Systems Ltd.",
-          "us_theme": "Enterprise AI/Cloud IT",
-          "us_sector_etf": "IGV",
-          "us_revenue_weight": 0.8,
-          "beta_to_us": 1.15
-        }
-      ],
-      "source_url": null,
-      "dedup_cluster_id": null
-    },
-    {
-      "id": "414606c3-2e32-56e7-91c8-a90810ebf4e6",
-      "source": "FINNHUB_SAMPLE",
-      "headline": "US CHIPS office approves new semiconductor packaging and EMS supply chain expansion grants",
-      "published_utc": "2026-12-09T05:59:53.906361Z",
-      "market_session_tag": "IST_REGULAR",
+      "id": "c2679505-066a-5d95-bf2c-b8236e608f6f",
+      "source": "FINNHUB_REUTERS",
+      "headline": "Fed poised to unveil rate hike, updated policymakers' projections - Reuters",
+      "published_utc": "2026-12-09T16:59:44Z",
+      "market_session_tag": "US_REGULAR",
       "catalyst_type": "MACRO_POLICY",
-      "polarity": "BULLISH",
-      "affected_us_themes": [
-        "Enterprise AI/Cloud IT",
-        "Semiconductors/EMS"
-      ],
-      "urgency_days": 2,
-      "confidence": 0.82,
-      "affected_tickers": [
-        {
-          "nse_ticker": "TCS",
-          "company_name": "Tata Consultancy Services Ltd.",
-          "us_theme": "Enterprise AI/Cloud IT",
-          "us_sector_etf": "IGV",
-          "us_revenue_weight": 0.51,
-          "beta_to_us": 0.82
-        },
-        {
-          "nse_ticker": "INFY",
-          "company_name": "Infosys Ltd.",
-          "us_theme": "Enterprise AI/Cloud IT",
-          "us_sector_etf": "IGV",
-          "us_revenue_weight": 0.6,
-          "beta_to_us": 0.95
-        },
-        {
-          "nse_ticker": "WIPRO",
-          "company_name": "Wipro Ltd.",
-          "us_theme": "Enterprise AI/Cloud IT",
-          "us_sector_etf": "IGV",
-          "us_revenue_weight": 0.61,
-          "beta_to_us": 0.91
-        },
-        {
-          "nse_ticker": "COFORGE",
-          "company_name": "Coforge Ltd.",
-          "us_theme": "Enterprise AI/Cloud IT",
-          "us_sector_etf": "IGV",
-          "us_revenue_weight": 0.51,
-          "beta_to_us": 0.98
-        },
-        {
-          "nse_ticker": "PERSISTENT",
-          "company_name": "Persistent Systems Ltd.",
-          "us_theme": "Enterprise AI/Cloud IT",
-          "us_sector_etf": "IGV",
-          "us_revenue_weight": 0.8,
-          "beta_to_us": 1.15
-        },
-        {
-          "nse_ticker": "DIXON",
-          "company_name": "Dixon Technologies (India) Ltd.",
-          "us_theme": "Semiconductors/EMS",
-          "us_sector_etf": "SOXX",
-          "us_revenue_weight": 0.22,
-          "beta_to_us": 0.78
-        },
-        {
-          "nse_ticker": "KAYNES",
-          "company_name": "Kaynes Technology India Ltd.",
-          "us_theme": "Semiconductors/EMS",
-          "us_sector_etf": "SOXX",
-          "us_revenue_weight": 0.26,
-          "beta_to_us": 0.89
-        },
-        {
-          "nse_ticker": "SYRMA",
-          "company_name": "Syrma SGS Technology Ltd.",
-          "us_theme": "Semiconductors/EMS",
-          "us_sector_etf": "SOXX",
-          "us_revenue_weight": 0.28,
-          "beta_to_us": 0.82
-        },
-        {
-          "nse_ticker": "TATAELXSI",
-          "company_name": "Tata Elxsi Ltd.",
-          "us_theme": "Semiconductors/EMS",
-          "us_sector_etf": "SOXX",
-          "us_revenue_weight": 0.42,
-          "beta_to_us": 0.93
-        },
-        {
-          "nse_ticker": "CGPOWER",
-          "company_name": "CG Power and Industrial Solutions Ltd.",
-          "us_theme": "Semiconductors/EMS",
-          "us_sector_etf": "SOXX",
-          "us_revenue_weight": 0.18,
-          "beta_to_us": 0.74
-        }
-      ],
-      "source_url": null,
-      "dedup_cluster_id": null
-    },
-    {
-      "id": "75e37086-cc0d-5779-913c-bd4d3633c28b",
-      "source": "FINNHUB_SAMPLE",
-      "headline": "Spot gold surges to record high as Treasury yields slip ahead of Federal Reserve policy minutes",
-      "published_utc": "2026-12-09T04:59:53.906361Z",
-      "market_session_tag": "IST_REGULAR",
-      "catalyst_type": "MACRO_POLICY",
-      "polarity": "BULLISH",
+      "polarity": "NEUTRAL",
       "affected_us_themes": [
         "Gold/Safe-Haven"
       ],
-      "urgency_days": 2,
-      "confidence": 0.82,
+      "urgency_days": 5,
+      "confidence": 0.65,
       "affected_tickers": [
         {
           "nse_ticker": "TITAN",
           "company_name": "Titan Company Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.05,
           "beta_to_us": 0.45
         },
@@ -286,6 +150,7 @@
           "company_name": "Muthoot Finance Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.02,
           "beta_to_us": 0.68
         },
@@ -294,6 +159,7 @@
           "company_name": "Manappuram Finance Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.02,
           "beta_to_us": 0.64
         },
@@ -302,6 +168,7 @@
           "company_name": "Kalyan Jewellers India Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.04,
           "beta_to_us": 0.52
         },
@@ -310,75 +177,254 @@
           "company_name": "Senco Gold Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.03,
           "beta_to_us": 0.56
         }
       ],
-      "source_url": null,
+      "source_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNa0RHcS00ZkNJeWRWMlpTN1kzUnpYT1U1WHJtLWtmdDVKcEpyVXl0dk1xUllKajVtMjNhbmI1ZGlWX1RIVEpYQmppWGpVaThGaXQ1aEtKVTdnWG1ONDR0UGJfYmhick56NmZXdHd0OTBCbDFLZnU0aS1ZUDZ4OG1PMnFKUjZqMTFzR3oxdU1saU5mOFJZS1cwWnhFd2liVUhtQXBZT3EzQQ?oc=5",
       "dedup_cluster_id": null
-    }
-  ],
-  "bearish_loss_risk_catalysts": [
+    },
     {
-      "id": "d352051a-108a-566a-9eca-38f031a27526",
-      "source": "FINNHUB_SAMPLE",
-      "headline": "US FDA issues Form 483 inspection observations on sterile injectable export facility",
-      "published_utc": "2026-12-09T07:59:53.906361Z",
-      "market_session_tag": "IST_REGULAR",
-      "catalyst_type": "REGULATORY",
-      "polarity": "LOSS_RISK",
+      "id": "a402e3ea-c6fa-56ba-83ac-27e97c062651",
+      "source": "FINNHUB_REUTERS",
+      "headline": "UK-Iranian national in court charged with spying on UK Foreign Office staff - Reuters",
+      "published_utc": "2026-12-09T16:55:04Z",
+      "market_session_tag": "US_REGULAR",
+      "catalyst_type": "OTHER",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [],
+      "urgency_days": 7,
+      "confidence": 0.55,
+      "affected_tickers": [],
+      "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOWHBtenV3UlNMczBPMGdTNkN5bHVEd2JtNzdVUS12dV9mc2JzNFo2Z0trSHEwLTJTcW4wZGFTc2FrWFlVVU5vTC1rNU5aTGFXaGRENGMtT0JYaG5PTW0yLUNXRThIckFsZFduMFpCNVJNUkJ6RFktc3k1RGE3Q2VSTTIzMWEwcFBoYm1rQS1pb1dENjJxcFYxcE5DbXdDdTE1V1BueS1n?oc=5",
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "4c8b512b-a512-52bf-912a-ca4c298d1093",
+      "source": "FINNHUB_CNBC",
+      "headline": "What's behind Wednesday's chip rally — plus, a bad stock, good company debate",
+      "published_utc": "2026-12-09T16:53:48Z",
+      "market_session_tag": "US_REGULAR",
+      "catalyst_type": "OTHER",
+      "polarity": "NEUTRAL",
       "affected_us_themes": [
-        "US Pharma/FDA"
+        "Semiconductors/EMS"
       ],
-      "urgency_days": 1,
-      "confidence": 0.84,
+      "urgency_days": 5,
+      "confidence": 0.65,
       "affected_tickers": [
         {
-          "nse_ticker": "SUNPHARMA",
-          "company_name": "Sun Pharmaceutical Industries Ltd.",
-          "us_theme": "US Pharma/FDA",
-          "us_sector_etf": "PPH",
-          "us_revenue_weight": 0.32,
-          "beta_to_us": 0.68
+          "nse_ticker": "DIXON",
+          "company_name": "Dixon Technologies (India) Ltd.",
+          "us_theme": "Semiconductors/EMS",
+          "us_sector_etf": "SOXX",
+          "tech_tier": "NON_TECH",
+          "us_revenue_weight": 0.22,
+          "beta_to_us": 0.78
         },
         {
-          "nse_ticker": "DRREDDY",
-          "company_name": "Dr. Reddy's Laboratories Ltd.",
-          "us_theme": "US Pharma/FDA",
-          "us_sector_etf": "PPH",
-          "us_revenue_weight": 0.47,
-          "beta_to_us": 0.79
+          "nse_ticker": "KAYNES",
+          "company_name": "Kaynes Technology India Ltd.",
+          "us_theme": "Semiconductors/EMS",
+          "us_sector_etf": "SOXX",
+          "tech_tier": "NON_TECH",
+          "us_revenue_weight": 0.26,
+          "beta_to_us": 0.89
         },
         {
-          "nse_ticker": "CIPLA",
-          "company_name": "Cipla Ltd.",
-          "us_theme": "US Pharma/FDA",
-          "us_sector_etf": "PPH",
-          "us_revenue_weight": 0.29,
-          "beta_to_us": 0.62
+          "nse_ticker": "SYRMA",
+          "company_name": "Syrma SGS Technology Ltd.",
+          "us_theme": "Semiconductors/EMS",
+          "us_sector_etf": "SOXX",
+          "tech_tier": "NON_TECH",
+          "us_revenue_weight": 0.28,
+          "beta_to_us": 0.82
         },
         {
-          "nse_ticker": "LUPIN",
-          "company_name": "Lupin Ltd.",
-          "us_theme": "US Pharma/FDA",
-          "us_sector_etf": "PPH",
-          "us_revenue_weight": 0.37,
-          "beta_to_us": 0.76
+          "nse_ticker": "TATAELXSI",
+          "company_name": "Tata Elxsi Ltd.",
+          "us_theme": "Semiconductors/EMS",
+          "us_sector_etf": "SOXX",
+          "tech_tier": "NON_TECH",
+          "us_revenue_weight": 0.42,
+          "beta_to_us": 0.93
         },
         {
-          "nse_ticker": "AUROPHARMA",
-          "company_name": "Aurobindo Pharma Ltd.",
-          "us_theme": "US Pharma/FDA",
-          "us_sector_etf": "PPH",
-          "us_revenue_weight": 0.48,
-          "beta_to_us": 0.84
+          "nse_ticker": "CGPOWER",
+          "company_name": "CG Power and Industrial Solutions Ltd.",
+          "us_theme": "Semiconductors/EMS",
+          "us_sector_etf": "SOXX",
+          "tech_tier": "NON_TECH",
+          "us_revenue_weight": 0.18,
+          "beta_to_us": 0.74
         }
       ],
-      "source_url": null,
+      "source_url": "https://www.cnbc.com/investingclub/2026/12/09/whats-behind-wednesdays-chip-rally-plus-a-bad-stock-good-company-debate.html",
       "dedup_cluster_id": null
-    }
-  ],
-  "neutral_catalysts": [
+    },
+    {
+      "id": "b975e11f-07c0-5c67-a67f-c0435291546f",
+      "source": "FINNHUB_REUTERS",
+      "headline": "Beirut road closures widen as Hezbollah supporters keep up pressure - Reuters",
+      "published_utc": "2026-12-09T16:03:52Z",
+      "market_session_tag": "US_REGULAR",
+      "catalyst_type": "OTHER",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [],
+      "urgency_days": 7,
+      "confidence": 0.55,
+      "affected_tickers": [],
+      "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQU0cxV2loSEl0QnBDcE1kRm9sZVFycWZYUldDcXdtZGMyRWdhcENRUHdqV09zWUUxaV9BS2doZHgzU1UtS1hMUzBMY0dhNlpyVjNNbmdjamlIRktIckNiSV9tTXBvcHFMcHBtWHBHTjhsY01GS1ZXMzVVb1RmY0x1elltYjZwQUVvS0lWTXRmRDJWSEJXQTNTV20temJEeEdnbUoxZHNOcUR6SHNPSUUxMF9xejZBSXJUSFE?oc=5",
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "4c2e0605-8d74-5b9f-8241-da25eb95dec1",
+      "source": "FINNHUB_REUTERS",
+      "headline": "Saudi Kingdom Tower damaged, 13 wounded in latest Houthi attack on a Riyadh landmark - Reuters",
+      "published_utc": "2026-12-09T15:24:41Z",
+      "market_session_tag": "US_REGULAR",
+      "catalyst_type": "OTHER",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [],
+      "urgency_days": 7,
+      "confidence": 0.55,
+      "affected_tickers": [],
+      "source_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWEV1aXA3TU5DQUFzbmVsbXQtejd2ejZESEwzalVwN24ycWR2Qmx5YldPQ0hPYzJHbm01MkdsWFhKcHBPVllqUEhVT1VNcFpnQW9ZNmFoX3RwT0J1VllhVl9MdWMyTTU4cjhWbHpJZnBKQ1AxV0t5NFNhQlNUanV1M2hHOVEwTnFBYnp5eXpEc0ZCdmYwY3RhOWJYU1NCZkZSU2ZkWEhCSzZsV3ZzckJKdjN5cFB6SFgzNVVLbmZDbkxZb3NfSW5SU0h2VnB6UQ?oc=5",
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "a004145a-8587-5d28-90ef-76fd5dec105a",
+      "source": "FINNHUB_CNBC",
+      "headline": "Southwest Airlines to build largest airport lounge in the U.S. in Denver",
+      "published_utc": "2026-12-09T15:11:34Z",
+      "market_session_tag": "US_REGULAR",
+      "catalyst_type": "OTHER",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [
+        "Enterprise AI/Cloud IT"
+      ],
+      "urgency_days": 5,
+      "confidence": 0.65,
+      "affected_tickers": [
+        {
+          "nse_ticker": "TCS",
+          "company_name": "Tata Consultancy Services Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.51,
+          "beta_to_us": 0.82
+        },
+        {
+          "nse_ticker": "INFY",
+          "company_name": "Infosys Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.6,
+          "beta_to_us": 0.95
+        },
+        {
+          "nse_ticker": "WIPRO",
+          "company_name": "Wipro Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.61,
+          "beta_to_us": 0.91
+        },
+        {
+          "nse_ticker": "COFORGE",
+          "company_name": "Coforge Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.51,
+          "beta_to_us": 0.98
+        },
+        {
+          "nse_ticker": "PERSISTENT",
+          "company_name": "Persistent Systems Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.8,
+          "beta_to_us": 1.15
+        },
+        {
+          "nse_ticker": "FSL",
+          "company_name": "Firstsource Solutions Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.68,
+          "beta_to_us": 0.86
+        },
+        {
+          "nse_ticker": "BSOFT",
+          "company_name": "Birlasoft Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.82,
+          "beta_to_us": 0.96
+        },
+        {
+          "nse_ticker": "SAKSOFT",
+          "company_name": "Saksoft Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.48,
+          "beta_to_us": 0.82
+        },
+        {
+          "nse_ticker": "ONMOBILE",
+          "company_name": "OnMobile Global Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.24,
+          "beta_to_us": 0.65
+        },
+        {
+          "nse_ticker": "LATENTVIEW",
+          "company_name": "Latent View Analytics Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.9,
+          "beta_to_us": 0.98
+        },
+        {
+          "nse_ticker": "SONATSOFTW",
+          "company_name": "Sonata Software Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.62,
+          "beta_to_us": 0.9
+        }
+      ],
+      "source_url": "https://www.cnbc.com/2026/12/09/southwest-airlines-denver-lounge.html",
+      "dedup_cluster_id": null
+    },
+    {
+      "id": "b7e0f663-fc0b-507e-8cfb-a814f132fba8",
+      "source": "FINNHUB_CNBC",
+      "headline": "November home sales plunge nearly 15%, even as prices finally fall",
+      "published_utc": "2026-12-09T15:02:52Z",
+      "market_session_tag": "US_REGULAR",
+      "catalyst_type": "OTHER",
+      "polarity": "NEUTRAL",
+      "affected_us_themes": [],
+      "urgency_days": 7,
+      "confidence": 0.55,
+      "affected_tickers": [],
+      "source_url": "https://www.cnbc.com/2026/12/09/november-home-sales-plunge-even-as-prices-finally-fall.html",
+      "dedup_cluster_id": null
+    },
     {
       "id": "b0f42f2d-4cb7-553a-9690-6c3213b287d8",
       "source": "CISA_ADVISORY",
@@ -398,6 +444,7 @@
           "company_name": "HCL Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.65,
           "beta_to_us": 0.88
         },
@@ -406,6 +453,7 @@
           "company_name": "Tech Mahindra Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.52,
           "beta_to_us": 0.84
         },
@@ -414,6 +462,7 @@
           "company_name": "Tata Communications Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.34,
           "beta_to_us": 0.72
         },
@@ -422,6 +471,7 @@
           "company_name": "Quick Heal Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
           "us_revenue_weight": 0.12,
           "beta_to_us": 0.52
         },
@@ -430,8 +480,45 @@
           "company_name": "L&T Technology Services Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.55,
           "beta_to_us": 0.86
+        },
+        {
+          "nse_ticker": "SUBEXLTD",
+          "company_name": "Subex Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.25,
+          "beta_to_us": 0.62
+        },
+        {
+          "nse_ticker": "TAC",
+          "company_name": "TAC InfoSec Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.42,
+          "beta_to_us": 0.74
+        },
+        {
+          "nse_ticker": "CYBERTECH",
+          "company_name": "CyberTech Systems and Software Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.68,
+          "beta_to_us": 0.78
+        },
+        {
+          "nse_ticker": "HAPPSTMNDS",
+          "company_name": "Happiest Minds Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.7,
+          "beta_to_us": 0.92
         }
       ],
       "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-08",
@@ -456,6 +543,7 @@
           "company_name": "HCL Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.65,
           "beta_to_us": 0.88
         },
@@ -464,6 +552,7 @@
           "company_name": "Tech Mahindra Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.52,
           "beta_to_us": 0.84
         },
@@ -472,6 +561,7 @@
           "company_name": "Tata Communications Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.34,
           "beta_to_us": 0.72
         },
@@ -480,6 +570,7 @@
           "company_name": "Quick Heal Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
           "us_revenue_weight": 0.12,
           "beta_to_us": 0.52
         },
@@ -488,8 +579,45 @@
           "company_name": "L&T Technology Services Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.55,
           "beta_to_us": 0.86
+        },
+        {
+          "nse_ticker": "SUBEXLTD",
+          "company_name": "Subex Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.25,
+          "beta_to_us": 0.62
+        },
+        {
+          "nse_ticker": "TAC",
+          "company_name": "TAC InfoSec Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.42,
+          "beta_to_us": 0.74
+        },
+        {
+          "nse_ticker": "CYBERTECH",
+          "company_name": "CyberTech Systems and Software Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.68,
+          "beta_to_us": 0.78
+        },
+        {
+          "nse_ticker": "HAPPSTMNDS",
+          "company_name": "Happiest Minds Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.7,
+          "beta_to_us": 0.92
         }
       ],
       "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-02",
@@ -514,6 +642,7 @@
           "company_name": "HCL Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.65,
           "beta_to_us": 0.88
         },
@@ -522,6 +651,7 @@
           "company_name": "Tech Mahindra Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.52,
           "beta_to_us": 0.84
         },
@@ -530,6 +660,7 @@
           "company_name": "Tata Communications Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.34,
           "beta_to_us": 0.72
         },
@@ -538,6 +669,7 @@
           "company_name": "Quick Heal Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
           "us_revenue_weight": 0.12,
           "beta_to_us": 0.52
         },
@@ -546,8 +678,45 @@
           "company_name": "L&T Technology Services Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.55,
           "beta_to_us": 0.86
+        },
+        {
+          "nse_ticker": "SUBEXLTD",
+          "company_name": "Subex Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.25,
+          "beta_to_us": 0.62
+        },
+        {
+          "nse_ticker": "TAC",
+          "company_name": "TAC InfoSec Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.42,
+          "beta_to_us": 0.74
+        },
+        {
+          "nse_ticker": "CYBERTECH",
+          "company_name": "CyberTech Systems and Software Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.68,
+          "beta_to_us": 0.78
+        },
+        {
+          "nse_ticker": "HAPPSTMNDS",
+          "company_name": "Happiest Minds Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.7,
+          "beta_to_us": 0.92
         }
       ],
       "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-03",
@@ -572,6 +741,7 @@
           "company_name": "HCL Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.65,
           "beta_to_us": 0.88
         },
@@ -580,6 +750,7 @@
           "company_name": "Tech Mahindra Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.52,
           "beta_to_us": 0.84
         },
@@ -588,6 +759,7 @@
           "company_name": "Tata Communications Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.34,
           "beta_to_us": 0.72
         },
@@ -596,6 +768,7 @@
           "company_name": "Quick Heal Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
           "us_revenue_weight": 0.12,
           "beta_to_us": 0.52
         },
@@ -604,8 +777,45 @@
           "company_name": "L&T Technology Services Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.55,
           "beta_to_us": 0.86
+        },
+        {
+          "nse_ticker": "SUBEXLTD",
+          "company_name": "Subex Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.25,
+          "beta_to_us": 0.62
+        },
+        {
+          "nse_ticker": "TAC",
+          "company_name": "TAC InfoSec Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.42,
+          "beta_to_us": 0.74
+        },
+        {
+          "nse_ticker": "CYBERTECH",
+          "company_name": "CyberTech Systems and Software Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.68,
+          "beta_to_us": 0.78
+        },
+        {
+          "nse_ticker": "HAPPSTMNDS",
+          "company_name": "Happiest Minds Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.7,
+          "beta_to_us": 0.92
         }
       ],
       "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-05",
@@ -630,6 +840,7 @@
           "company_name": "HCL Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.65,
           "beta_to_us": 0.88
         },
@@ -638,6 +849,7 @@
           "company_name": "Tech Mahindra Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.52,
           "beta_to_us": 0.84
         },
@@ -646,6 +858,7 @@
           "company_name": "Tata Communications Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.34,
           "beta_to_us": 0.72
         },
@@ -654,6 +867,7 @@
           "company_name": "Quick Heal Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
           "us_revenue_weight": 0.12,
           "beta_to_us": 0.52
         },
@@ -662,8 +876,45 @@
           "company_name": "L&T Technology Services Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.55,
           "beta_to_us": 0.86
+        },
+        {
+          "nse_ticker": "SUBEXLTD",
+          "company_name": "Subex Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.25,
+          "beta_to_us": 0.62
+        },
+        {
+          "nse_ticker": "TAC",
+          "company_name": "TAC InfoSec Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.42,
+          "beta_to_us": 0.74
+        },
+        {
+          "nse_ticker": "CYBERTECH",
+          "company_name": "CyberTech Systems and Software Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.68,
+          "beta_to_us": 0.78
+        },
+        {
+          "nse_ticker": "HAPPSTMNDS",
+          "company_name": "Happiest Minds Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.7,
+          "beta_to_us": 0.92
         }
       ],
       "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-01",
@@ -688,6 +939,7 @@
           "company_name": "HCL Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.65,
           "beta_to_us": 0.88
         },
@@ -696,6 +948,7 @@
           "company_name": "Tech Mahindra Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.52,
           "beta_to_us": 0.84
         },
@@ -704,6 +957,7 @@
           "company_name": "Tata Communications Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.34,
           "beta_to_us": 0.72
         },
@@ -712,6 +966,7 @@
           "company_name": "Quick Heal Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
           "us_revenue_weight": 0.12,
           "beta_to_us": 0.52
         },
@@ -720,8 +975,45 @@
           "company_name": "L&T Technology Services Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.55,
           "beta_to_us": 0.86
+        },
+        {
+          "nse_ticker": "SUBEXLTD",
+          "company_name": "Subex Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.25,
+          "beta_to_us": 0.62
+        },
+        {
+          "nse_ticker": "TAC",
+          "company_name": "TAC InfoSec Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.42,
+          "beta_to_us": 0.74
+        },
+        {
+          "nse_ticker": "CYBERTECH",
+          "company_name": "CyberTech Systems and Software Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.68,
+          "beta_to_us": 0.78
+        },
+        {
+          "nse_ticker": "HAPPSTMNDS",
+          "company_name": "Happiest Minds Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.7,
+          "beta_to_us": 0.92
         }
       ],
       "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-07",
@@ -746,6 +1038,7 @@
           "company_name": "HCL Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.65,
           "beta_to_us": 0.88
         },
@@ -754,6 +1047,7 @@
           "company_name": "Tech Mahindra Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.52,
           "beta_to_us": 0.84
         },
@@ -762,6 +1056,7 @@
           "company_name": "Tata Communications Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.34,
           "beta_to_us": 0.72
         },
@@ -770,6 +1065,7 @@
           "company_name": "Quick Heal Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
           "us_revenue_weight": 0.12,
           "beta_to_us": 0.52
         },
@@ -778,8 +1074,45 @@
           "company_name": "L&T Technology Services Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.55,
           "beta_to_us": 0.86
+        },
+        {
+          "nse_ticker": "SUBEXLTD",
+          "company_name": "Subex Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.25,
+          "beta_to_us": 0.62
+        },
+        {
+          "nse_ticker": "TAC",
+          "company_name": "TAC InfoSec Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.42,
+          "beta_to_us": 0.74
+        },
+        {
+          "nse_ticker": "CYBERTECH",
+          "company_name": "CyberTech Systems and Software Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.68,
+          "beta_to_us": 0.78
+        },
+        {
+          "nse_ticker": "HAPPSTMNDS",
+          "company_name": "Happiest Minds Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.7,
+          "beta_to_us": 0.92
         }
       ],
       "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-04",
@@ -804,6 +1137,7 @@
           "company_name": "HCL Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.65,
           "beta_to_us": 0.88
         },
@@ -812,6 +1146,7 @@
           "company_name": "Tech Mahindra Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.52,
           "beta_to_us": 0.84
         },
@@ -820,6 +1155,7 @@
           "company_name": "Tata Communications Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.34,
           "beta_to_us": 0.72
         },
@@ -828,6 +1164,7 @@
           "company_name": "Quick Heal Technologies Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
           "us_revenue_weight": 0.12,
           "beta_to_us": 0.52
         },
@@ -836,8 +1173,45 @@
           "company_name": "L&T Technology Services Ltd.",
           "us_theme": "Post-Quantum Cryptography & Cybersecurity",
           "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.55,
           "beta_to_us": 0.86
+        },
+        {
+          "nse_ticker": "SUBEXLTD",
+          "company_name": "Subex Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.25,
+          "beta_to_us": 0.62
+        },
+        {
+          "nse_ticker": "TAC",
+          "company_name": "TAC InfoSec Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.42,
+          "beta_to_us": 0.74
+        },
+        {
+          "nse_ticker": "CYBERTECH",
+          "company_name": "CyberTech Systems and Software Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "CORE_CYBERSECURITY",
+          "us_revenue_weight": 0.68,
+          "beta_to_us": 0.78
+        },
+        {
+          "nse_ticker": "HAPPSTMNDS",
+          "company_name": "Happiest Minds Technologies Ltd.",
+          "us_theme": "Post-Quantum Cryptography & Cybersecurity",
+          "us_sector_etf": "CIBR",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.7,
+          "beta_to_us": 0.92
         }
       ],
       "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-09",
@@ -862,6 +1236,7 @@
           "company_name": "Titan Company Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.05,
           "beta_to_us": 0.45
         },
@@ -870,6 +1245,7 @@
           "company_name": "Muthoot Finance Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.02,
           "beta_to_us": 0.68
         },
@@ -878,6 +1254,7 @@
           "company_name": "Manappuram Finance Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.02,
           "beta_to_us": 0.64
         },
@@ -886,6 +1263,7 @@
           "company_name": "Kalyan Jewellers India Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.04,
           "beta_to_us": 0.52
         },
@@ -894,6 +1272,7 @@
           "company_name": "Senco Gold Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.03,
           "beta_to_us": 0.56
         }
@@ -921,6 +1300,7 @@
           "company_name": "Tata Consultancy Services Ltd.",
           "us_theme": "Enterprise AI/Cloud IT",
           "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.51,
           "beta_to_us": 0.82
         },
@@ -929,6 +1309,7 @@
           "company_name": "Infosys Ltd.",
           "us_theme": "Enterprise AI/Cloud IT",
           "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.6,
           "beta_to_us": 0.95
         },
@@ -937,6 +1318,7 @@
           "company_name": "Wipro Ltd.",
           "us_theme": "Enterprise AI/Cloud IT",
           "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.61,
           "beta_to_us": 0.91
         },
@@ -945,6 +1327,7 @@
           "company_name": "Coforge Ltd.",
           "us_theme": "Enterprise AI/Cloud IT",
           "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.51,
           "beta_to_us": 0.98
         },
@@ -953,14 +1336,70 @@
           "company_name": "Persistent Systems Ltd.",
           "us_theme": "Enterprise AI/Cloud IT",
           "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.8,
           "beta_to_us": 1.15
+        },
+        {
+          "nse_ticker": "FSL",
+          "company_name": "Firstsource Solutions Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.68,
+          "beta_to_us": 0.86
+        },
+        {
+          "nse_ticker": "BSOFT",
+          "company_name": "Birlasoft Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.82,
+          "beta_to_us": 0.96
+        },
+        {
+          "nse_ticker": "SAKSOFT",
+          "company_name": "Saksoft Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.48,
+          "beta_to_us": 0.82
+        },
+        {
+          "nse_ticker": "ONMOBILE",
+          "company_name": "OnMobile Global Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.24,
+          "beta_to_us": 0.65
+        },
+        {
+          "nse_ticker": "LATENTVIEW",
+          "company_name": "Latent View Analytics Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.9,
+          "beta_to_us": 0.98
+        },
+        {
+          "nse_ticker": "SONATSOFTW",
+          "company_name": "Sonata Software Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.62,
+          "beta_to_us": 0.9
         },
         {
           "nse_ticker": "TITAN",
           "company_name": "Titan Company Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.05,
           "beta_to_us": 0.45
         },
@@ -969,6 +1408,7 @@
           "company_name": "Muthoot Finance Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.02,
           "beta_to_us": 0.68
         },
@@ -977,6 +1417,7 @@
           "company_name": "Manappuram Finance Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.02,
           "beta_to_us": 0.64
         },
@@ -985,6 +1426,7 @@
           "company_name": "Kalyan Jewellers India Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.04,
           "beta_to_us": 0.52
         },
@@ -993,6 +1435,7 @@
           "company_name": "Senco Gold Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.03,
           "beta_to_us": 0.56
         }
@@ -1020,6 +1463,7 @@
           "company_name": "Tata Consultancy Services Ltd.",
           "us_theme": "Enterprise AI/Cloud IT",
           "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.51,
           "beta_to_us": 0.82
         },
@@ -1028,6 +1472,7 @@
           "company_name": "Infosys Ltd.",
           "us_theme": "Enterprise AI/Cloud IT",
           "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.6,
           "beta_to_us": 0.95
         },
@@ -1036,6 +1481,7 @@
           "company_name": "Wipro Ltd.",
           "us_theme": "Enterprise AI/Cloud IT",
           "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.61,
           "beta_to_us": 0.91
         },
@@ -1044,6 +1490,7 @@
           "company_name": "Coforge Ltd.",
           "us_theme": "Enterprise AI/Cloud IT",
           "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.51,
           "beta_to_us": 0.98
         },
@@ -1052,14 +1499,70 @@
           "company_name": "Persistent Systems Ltd.",
           "us_theme": "Enterprise AI/Cloud IT",
           "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
           "us_revenue_weight": 0.8,
           "beta_to_us": 1.15
+        },
+        {
+          "nse_ticker": "FSL",
+          "company_name": "Firstsource Solutions Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.68,
+          "beta_to_us": 0.86
+        },
+        {
+          "nse_ticker": "BSOFT",
+          "company_name": "Birlasoft Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.82,
+          "beta_to_us": 0.96
+        },
+        {
+          "nse_ticker": "SAKSOFT",
+          "company_name": "Saksoft Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.48,
+          "beta_to_us": 0.82
+        },
+        {
+          "nse_ticker": "ONMOBILE",
+          "company_name": "OnMobile Global Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.24,
+          "beta_to_us": 0.65
+        },
+        {
+          "nse_ticker": "LATENTVIEW",
+          "company_name": "Latent View Analytics Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.9,
+          "beta_to_us": 0.98
+        },
+        {
+          "nse_ticker": "SONATSOFTW",
+          "company_name": "Sonata Software Ltd.",
+          "us_theme": "Enterprise AI/Cloud IT",
+          "us_sector_etf": "IGV",
+          "tech_tier": "HYBRID_IT_CYBER",
+          "us_revenue_weight": 0.62,
+          "beta_to_us": 0.9
         },
         {
           "nse_ticker": "TITAN",
           "company_name": "Titan Company Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.05,
           "beta_to_us": 0.45
         },
@@ -1068,6 +1571,7 @@
           "company_name": "Muthoot Finance Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.02,
           "beta_to_us": 0.68
         },
@@ -1076,6 +1580,7 @@
           "company_name": "Manappuram Finance Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.02,
           "beta_to_us": 0.64
         },
@@ -1084,6 +1589,7 @@
           "company_name": "Kalyan Jewellers India Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.04,
           "beta_to_us": 0.52
         },
@@ -1092,6 +1598,7 @@
           "company_name": "Senco Gold Ltd.",
           "us_theme": "Gold/Safe-Haven",
           "us_sector_etf": "GLD",
+          "tech_tier": "NON_TECH",
           "us_revenue_weight": 0.03,
           "beta_to_us": 0.56
         }

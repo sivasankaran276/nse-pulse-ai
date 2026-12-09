@@ -1,17 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Compass, Layers, Zap } from "lucide-react";
 import {
   formatInr,
   formatPct,
+  matchesPolicyFilter,
   type HorizonPickItem,
   type HorizonPicksResponse,
+  type TierFilter,
 } from "@/lib/api";
-import { DirectionBadge, HorizonBadge, MomentumBadge } from "./badges";
+import {
+  DirectionBadge,
+  HorizonBadge,
+  MomentumBadge,
+  TechTierBadge,
+  TradeSuggestionBadge,
+} from "./badges";
 
 interface HorizonSplitPanelProps {
   horizonPicks: HorizonPicksResponse;
+  actionableOnly: boolean;
+  tierFilter: TierFilter;
   onSelectTicker: (ticker: string) => void;
 }
 
@@ -40,6 +50,20 @@ function PickRow({
             <span className="font-mono text-sm font-semibold text-slate-100 hover:text-sky-300">
               {item.nse_ticker}
             </span>
+            <span
+              className={`font-mono text-[11px] tabular-nums ${
+                item.last_price < 500 ? "text-emerald-300/90" : "text-slate-400"
+              }`}
+            >
+              {formatInr(item.last_price)}
+            </span>
+            <TradeSuggestionBadge
+              suggestion={item.trade_suggestion}
+              techTier={item.tech_tier}
+              lastPrice={item.last_price}
+              isActionable={item.is_actionable_under_500}
+            />
+            <TechTierBadge tier={item.tech_tier} />
             <DirectionBadge direction={item.direction} />
             <HorizonBadge horizon={item.horizon_label} />
             {item.sector_regime ? (
@@ -89,10 +113,34 @@ function PickRow({
 
 export function HorizonSplitPanel({
   horizonPicks,
+  actionableOnly,
+  tierFilter,
   onSelectTicker,
 }: HorizonSplitPanelProps) {
   const [desktopMode, setDesktopMode] = useState<DesktopMode>("SPLIT");
   const [mobileTab, setMobileTab] = useState<MobileTab>("INTRADAY");
+
+  const intradayItems = useMemo(
+    () =>
+      horizonPicks.intraday_picks.filter((i) =>
+        matchesPolicyFilter(i, actionableOnly, tierFilter)
+      ),
+    [horizonPicks.intraday_picks, actionableOnly, tierFilter]
+  );
+  const longTermItems = useMemo(
+    () =>
+      horizonPicks.long_term_picks.filter((i) =>
+        matchesPolicyFilter(i, actionableOnly, tierFilter)
+      ),
+    [horizonPicks.long_term_picks, actionableOnly, tierFilter]
+  );
+  const swingItems = useMemo(
+    () =>
+      horizonPicks.swing_picks.filter((i) =>
+        matchesPolicyFilter(i, actionableOnly, tierFilter)
+      ),
+    [horizonPicks.swing_picks, actionableOnly, tierFilter]
+  );
 
   const showDesktopIntraday =
     desktopMode === "SPLIT" || desktopMode === "INTRADAY";
@@ -124,12 +172,9 @@ export function HorizonSplitPanel({
           {(
             [
               ["SPLIT", "Split View"],
-              ["INTRADAY", `Intraday (${horizonPicks.intraday_picks.length})`],
-              [
-                "LONG_TERM",
-                `Long-Term (${horizonPicks.long_term_picks.length})`,
-              ],
-              ["SWING", `Swing (${horizonPicks.swing_picks.length})`],
+              ["INTRADAY", `Intraday (${intradayItems.length})`],
+              ["LONG_TERM", `Long-Term (${longTermItems.length})`],
+              ["SWING", `Swing (${swingItems.length})`],
             ] as const
           ).map(([key, label]) => (
             <button
@@ -152,9 +197,9 @@ export function HorizonSplitPanel({
       <div className="mb-3.5 grid grid-cols-3 gap-1 rounded-xl border border-white/10 bg-[#0c1220] p-1 font-mono text-[11px] tabular-nums lg:hidden">
         {(
           [
-            ["INTRADAY", "Intraday", horizonPicks.intraday_picks.length],
-            ["LONG_TERM", "Long-Term", horizonPicks.long_term_picks.length],
-            ["SWING", "Swing", horizonPicks.swing_picks.length],
+            ["INTRADAY", "Intraday", intradayItems.length],
+            ["LONG_TERM", "Long-Term", longTermItems.length],
+            ["SWING", "Swing", swingItems.length],
           ] as const
         ).map(([key, label, count]) => (
           <button
@@ -177,12 +222,12 @@ export function HorizonSplitPanel({
       <div className="lg:hidden">
         {mobileTab === "INTRADAY" ? (
           <div className="space-y-2.5 rounded-xl border border-amber-400/20 bg-amber-500/[0.04] p-3">
-            {horizonPicks.intraday_picks.length === 0 ? (
+            {intradayItems.length === 0 ? (
               <p className="py-6 text-center text-xs text-slate-500">
-                No intraday picks qualified for this session.
+                No intraday picks match the active filter.
               </p>
             ) : (
-              horizonPicks.intraday_picks.map((item) => (
+              intradayItems.map((item) => (
                 <PickRow
                   key={item.nse_ticker}
                   item={item}
@@ -195,12 +240,12 @@ export function HorizonSplitPanel({
 
         {mobileTab === "LONG_TERM" ? (
           <div className="space-y-2.5 rounded-xl border border-sky-400/20 bg-sky-500/[0.04] p-3">
-            {horizonPicks.long_term_picks.length === 0 ? (
+            {longTermItems.length === 0 ? (
               <p className="py-6 text-center text-xs text-slate-500">
-                No long-term picks qualified for this session.
+                No long-term picks match the active filter.
               </p>
             ) : (
-              horizonPicks.long_term_picks.map((item) => (
+              longTermItems.map((item) => (
                 <PickRow
                   key={item.nse_ticker}
                   item={item}
@@ -213,12 +258,12 @@ export function HorizonSplitPanel({
 
         {mobileTab === "SWING" ? (
           <div className="space-y-2.5 rounded-xl border border-violet-400/20 bg-violet-500/[0.04] p-3">
-            {horizonPicks.swing_picks.length === 0 ? (
+            {swingItems.length === 0 ? (
               <p className="py-6 text-center text-xs text-slate-500">
-                No swing picks qualified for this session.
+                No swing picks match the active filter.
               </p>
             ) : (
-              horizonPicks.swing_picks.map((item) => (
+              swingItems.map((item) => (
                 <PickRow
                   key={item.nse_ticker}
                   item={item}
@@ -239,18 +284,24 @@ export function HorizonSplitPanel({
                 Swing Picks (Multi-Day Mean-Reversion / Transition)
               </span>
               <span className="rounded-full bg-violet-500/15 px-2.5 py-0.5 font-mono text-[11px] text-violet-300 tabular-nums">
-                {horizonPicks.swing_picks.length}
+                {swingItems.length}
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              {horizonPicks.swing_picks.map((item) => (
-                <PickRow
-                  key={item.nse_ticker}
-                  item={item}
-                  onSelectTicker={onSelectTicker}
-                />
-              ))}
-            </div>
+            {swingItems.length === 0 ? (
+              <p className="py-6 text-center text-xs text-slate-500">
+                No swing picks match the active filter.
+              </p>
+            ) : (
+              <div className="grid grid-cols-2 gap-3">
+                {swingItems.map((item) => (
+                  <PickRow
+                    key={item.nse_ticker}
+                    item={item}
+                    onSelectTicker={onSelectTicker}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         ) : (
           <div
@@ -269,16 +320,16 @@ export function HorizonSplitPanel({
                   </div>
                   <span className="font-mono text-[10px] text-amber-300/80 tabular-nums">
                     Range &ge; 2.5% or RVOL &ge; 1.8x &middot;{" "}
-                    {horizonPicks.intraday_picks.length}
+                    {intradayItems.length}
                   </span>
                 </div>
                 <div className="space-y-2.5">
-                  {horizonPicks.intraday_picks.length === 0 ? (
+                  {intradayItems.length === 0 ? (
                     <p className="py-6 text-center text-xs text-slate-500">
-                      No intraday picks qualified for this session.
+                      No intraday picks match the active filter.
                     </p>
                   ) : (
-                    horizonPicks.intraday_picks.map((item) => (
+                    intradayItems.map((item) => (
                       <PickRow
                         key={item.nse_ticker}
                         item={item}
@@ -301,16 +352,16 @@ export function HorizonSplitPanel({
                   </div>
                   <span className="font-mono text-[10px] text-sky-300/80 tabular-nums">
                     Structural US Catalyst + 60d RS &middot;{" "}
-                    {horizonPicks.long_term_picks.length}
+                    {longTermItems.length}
                   </span>
                 </div>
                 <div className="space-y-2.5">
-                  {horizonPicks.long_term_picks.length === 0 ? (
+                  {longTermItems.length === 0 ? (
                     <p className="py-6 text-center text-xs text-slate-500">
-                      No long-term picks qualified for this session.
+                      No long-term picks match the active filter.
                     </p>
                   ) : (
-                    horizonPicks.long_term_picks.map((item) => (
+                    longTermItems.map((item) => (
                       <PickRow
                         key={item.nse_ticker}
                         item={item}

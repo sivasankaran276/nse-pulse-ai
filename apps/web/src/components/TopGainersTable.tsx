@@ -5,13 +5,23 @@ import { ArrowDown, ArrowUp, ArrowUpDown, ArrowUpRight, Flame, Link2 } from "luc
 import {
   formatInr,
   formatPct,
+  matchesPolicyFilter,
+  type TierFilter,
   type TopGainerItem,
   type TopGainersResponse,
 } from "@/lib/api";
-import { DirectionBadge, HorizonBadge, MomentumBadge } from "./badges";
+import {
+  DirectionBadge,
+  HorizonBadge,
+  MomentumBadge,
+  TechTierBadge,
+  TradeSuggestionBadge,
+} from "./badges";
 
 interface TopGainersTableProps {
   topGainers: TopGainersResponse;
+  actionableOnly: boolean;
+  tierFilter: TierFilter;
   onSelectCatalyst: (catalystId: string) => void;
   onSelectTicker: (ticker: string) => void;
 }
@@ -44,11 +54,14 @@ function SortIcon({
 
 export function TopGainersTable({
   topGainers,
+  actionableOnly,
+  tierFilter,
   onSelectCatalyst,
   onSelectTicker,
 }: TopGainersTableProps) {
   const [sortField, setSortField] = useState<SortField>("rank");
   const [sortDir, setSortDir] = useState<SortDir>("asc");
+  const [showAllRanked, setShowAllRanked] = useState(false);
 
   const handleSort = (field: SortField) => {
     if (sortField === field) {
@@ -61,16 +74,21 @@ export function TopGainersTable({
 
   const sortedItems = useMemo(() => {
     const mult = sortDir === "asc" ? 1 : -1;
-    return [...topGainers.items].sort((a, b) => {
-      if (sortField === "confidence") {
-        return (a.confidence - b.confidence) * mult;
-      }
-      if (sortField === "span") {
-        return (spanRatio(a) - spanRatio(b)) * mult;
-      }
-      return (a.top_gainer_rank - b.top_gainer_rank) * mult;
-    });
-  }, [topGainers.items, sortField, sortDir]);
+    return topGainers.items
+      .filter((item) => matchesPolicyFilter(item, actionableOnly, tierFilter))
+      .sort((a, b) => {
+        if (sortField === "confidence") {
+          return (a.confidence - b.confidence) * mult;
+        }
+        if (sortField === "span") {
+          return (spanRatio(a) - spanRatio(b)) * mult;
+        }
+        return (a.top_gainer_rank - b.top_gainer_rank) * mult;
+      });
+  }, [topGainers.items, actionableOnly, tierFilter, sortField, sortDir]);
+
+  const displayedItems =
+    actionableOnly || showAllRanked ? sortedItems : sortedItems.slice(0, 12);
 
   return (
     <section
@@ -94,13 +112,19 @@ export function TopGainersTable({
           </div>
         </div>
         <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-slate-300 tabular-nums">
-          Top {topGainers.items.length} Ranked
+          {sortedItems.length} of {topGainers.items.length} Shown
         </span>
       </div>
 
+      {displayedItems.length === 0 ? (
+        <div className="py-10 text-center text-xs text-slate-500">
+          No ranked equities match the active Tech &lt; ₹500 / Tier filter.
+        </div>
+      ) : null}
+
       {/* Mobile Stacked Cards (< md) — Zero horizontal scrolling */}
       <div className="space-y-2.5 md:hidden">
-        {sortedItems.map((item) => {
+        {displayedItems.map((item) => {
           const isTopThree = item.top_gainer_rank <= 3;
           const confPct = Math.round(item.confidence * 100);
 
@@ -129,6 +153,16 @@ export function TopGainersTable({
                       <span className="font-mono text-sm font-semibold text-slate-100">
                         {item.nse_ticker}
                       </span>
+                      <span className="font-mono text-[11px] text-slate-300 tabular-nums">
+                        {formatInr(item.last_price)}
+                      </span>
+                      <TechTierBadge tier={item.tech_tier} />
+                      <TradeSuggestionBadge
+                        suggestion={item.trade_suggestion}
+                        techTier={item.tech_tier}
+                        lastPrice={item.last_price}
+                        isActionable={item.is_actionable_under_500}
+                      />
                       <DirectionBadge direction={item.direction} />
                     </div>
                     <p className="mt-0.5 truncate text-[11px] text-slate-400">
@@ -230,7 +264,8 @@ export function TopGainersTable({
                   />
                 </button>
               </th>
-              <th className="px-3 py-2.5">NSE Ticker</th>
+              <th className="px-3 py-2.5">NSE Ticker / Tier</th>
+              <th className="px-3 py-2.5">Signal / LTP</th>
               <th className="px-3 py-2.5">Sector Momentum</th>
               <th className="px-3 py-2.5">
                 <button
@@ -265,7 +300,7 @@ export function TopGainersTable({
             </tr>
           </thead>
           <tbody className="divide-y divide-white/[0.06]">
-            {sortedItems.map((item) => {
+            {displayedItems.map((item) => {
               const isTopThree = item.top_gainer_rank <= 3;
               const confPct = Math.round(item.confidence * 100);
 
@@ -292,10 +327,11 @@ export function TopGainersTable({
                       onClick={() => onSelectTicker(item.nse_ticker)}
                       className="group text-left"
                     >
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <span className="font-mono text-sm font-semibold text-slate-100 group-hover:text-sky-300">
                           {item.nse_ticker}
                         </span>
+                        <TechTierBadge tier={item.tech_tier} />
                         <DirectionBadge direction={item.direction} />
                         <ArrowUpRight className="h-3 w-3 text-slate-600 opacity-0 transition group-hover:text-sky-300 group-hover:opacity-100" />
                       </div>
@@ -303,6 +339,26 @@ export function TopGainersTable({
                         {item.company_name}
                       </p>
                     </button>
+                  </td>
+
+                  <td className="px-3 py-2.5">
+                    <div className="flex flex-col items-start gap-1">
+                      <TradeSuggestionBadge
+                        suggestion={item.trade_suggestion}
+                        techTier={item.tech_tier}
+                        lastPrice={item.last_price}
+                        isActionable={item.is_actionable_under_500}
+                      />
+                      <span
+                        className={`font-mono text-[11px] tabular-nums ${
+                          item.last_price < 500
+                            ? "text-emerald-300/90"
+                            : "text-slate-400"
+                        }`}
+                      >
+                        {formatInr(item.last_price)}
+                      </span>
+                    </div>
                   </td>
 
                   <td className="px-3 py-2.5">
@@ -379,6 +435,20 @@ export function TopGainersTable({
           </tbody>
         </table>
       </div>
+
+      {!actionableOnly && sortedItems.length > 12 ? (
+        <div className="mt-4 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAllRanked((prev) => !prev)}
+            className="min-h-[38px] rounded-xl border border-white/10 bg-white/[0.04] px-4 py-1.5 font-mono text-xs text-slate-300 transition hover:border-white/20 hover:bg-white/[0.08]"
+          >
+            {showAllRanked
+              ? "Show Top 12 Ranked"
+              : `Show All ${sortedItems.length} Ranked Equities`}
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }

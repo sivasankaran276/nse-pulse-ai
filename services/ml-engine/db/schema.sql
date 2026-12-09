@@ -15,12 +15,18 @@ CREATE TABLE IF NOT EXISTS us_india_exposure_map (
     us_sector_etf TEXT NOT NULL,
     nse_ticker TEXT NOT NULL,
     company_name TEXT NOT NULL,
+    tech_tier TEXT NOT NULL DEFAULT 'NON_TECH' CHECK (
+        tech_tier IN ('CORE_CYBERSECURITY', 'HYBRID_IT_CYBER', 'NON_TECH')
+    ),
     us_revenue_weight NUMERIC(5, 4) NOT NULL CHECK (us_revenue_weight >= 0 AND us_revenue_weight <= 1),
     beta_to_us NUMERIC(6, 4) NOT NULL,
     created_utc TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_utc TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     PRIMARY KEY (us_theme, nse_ticker)
 );
+
+ALTER TABLE us_india_exposure_map
+    ADD COLUMN IF NOT EXISTS tech_tier TEXT NOT NULL DEFAULT 'NON_TECH';
 
 CREATE INDEX IF NOT EXISTS idx_exposure_nse_ticker
     ON us_india_exposure_map (nse_ticker);
@@ -205,11 +211,19 @@ CREATE TABLE IF NOT EXISTS api_snapshots (
 CREATE INDEX IF NOT EXISTS idx_api_snapshots_trade_date
     ON api_snapshots (trade_date DESC);
 
--- 6. Upper Circuit & Pre-Open Bid Watchlist (Phase 7)
+-- 6. Upper Circuit & Pre-Open Bid Watchlist (Phase 7 + Phase 8 Policy)
 CREATE TABLE IF NOT EXISTS upper_circuit_watch (
     trade_date DATE NOT NULL,
     nse_ticker TEXT NOT NULL,
     company_name TEXT NOT NULL,
+    tech_tier TEXT NOT NULL DEFAULT 'NON_TECH' CHECK (
+        tech_tier IN ('CORE_CYBERSECURITY', 'HYBRID_IT_CYBER', 'NON_TECH')
+    ),
+    last_price NUMERIC(12, 4) NOT NULL DEFAULT 1.0 CHECK (last_price > 0),
+    is_actionable_under_500 BOOLEAN NOT NULL DEFAULT FALSE,
+    trade_suggestion TEXT NOT NULL DEFAULT 'MONITOR_ONLY' CHECK (
+        trade_suggestion IN ('BUY', 'SELL', 'MONITOR_ONLY')
+    ),
     prev_close NUMERIC(12, 4) NOT NULL CHECK (prev_close > 0),
     opening_bid_price NUMERIC(12, 4) NOT NULL CHECK (opening_bid_price > 0),
     opening_bid_gap_pct NUMERIC(8, 4) NOT NULL,
@@ -247,12 +261,25 @@ CREATE TABLE IF NOT EXISTS upper_circuit_watch (
 CREATE INDEX IF NOT EXISTS idx_upper_circuit_watch_near
     ON upper_circuit_watch (trade_date DESC, near_upper_circuit DESC, distance_to_upper_circuit_pct ASC);
 
--- 7. Live Intraday Candlestick Pattern Signals (Phase 7)
+ALTER TABLE upper_circuit_watch
+    ADD COLUMN IF NOT EXISTS tech_tier TEXT NOT NULL DEFAULT 'NON_TECH',
+    ADD COLUMN IF NOT EXISTS last_price NUMERIC(12, 4) NOT NULL DEFAULT 1.0,
+    ADD COLUMN IF NOT EXISTS is_actionable_under_500 BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS trade_suggestion TEXT NOT NULL DEFAULT 'MONITOR_ONLY';
+
+-- 7. Live Intraday Candlestick Pattern Signals (Phase 7 + Phase 8 Policy)
 CREATE TABLE IF NOT EXISTS candlestick_signals (
     nse_ticker TEXT NOT NULL,
     company_name TEXT NOT NULL,
+    tech_tier TEXT NOT NULL DEFAULT 'NON_TECH' CHECK (
+        tech_tier IN ('CORE_CYBERSECURITY', 'HYBRID_IT_CYBER', 'NON_TECH')
+    ),
     timeframe TEXT NOT NULL CHECK (timeframe IN ('5m', '15m')),
     last_price NUMERIC(12, 4) NOT NULL CHECK (last_price > 0),
+    is_actionable_under_500 BOOLEAN NOT NULL DEFAULT FALSE,
+    trade_suggestion TEXT NOT NULL DEFAULT 'MONITOR_ONLY' CHECK (
+        trade_suggestion IN ('BUY', 'SELL', 'MONITOR_ONLY')
+    ),
     pattern_name TEXT NOT NULL,
     pattern_bias TEXT NOT NULL CHECK (pattern_bias IN ('BULLISH', 'BEARISH', 'NEUTRAL')),
     confidence NUMERIC(5, 4) NOT NULL CHECK (confidence >= 0 AND confidence <= 1),
@@ -261,6 +288,11 @@ CREATE TABLE IF NOT EXISTS candlestick_signals (
     generated_utc TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     PRIMARY KEY (nse_ticker, timeframe, pattern_name, detected_at_utc)
 );
+
+ALTER TABLE candlestick_signals
+    ADD COLUMN IF NOT EXISTS tech_tier TEXT NOT NULL DEFAULT 'NON_TECH',
+    ADD COLUMN IF NOT EXISTS is_actionable_under_500 BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS trade_suggestion TEXT NOT NULL DEFAULT 'MONITOR_ONLY';
 
 CREATE INDEX IF NOT EXISTS idx_candlestick_signals_detected
     ON candlestick_signals (timeframe, detected_at_utc DESC, confidence DESC);

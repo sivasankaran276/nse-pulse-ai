@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity,
   AlertCircle,
   Clock,
+  Filter,
   RefreshCw,
   ShieldCheck,
 } from "lucide-react";
@@ -12,7 +13,9 @@ import {
   fetchDashboardData,
   formatCutoffLabel,
   getApiBaseUrl,
+  isActionableTechUnder500,
   type DashboardPayload,
+  type TierFilter,
 } from "@/lib/api";
 import { CatalystSplitPanel } from "./CatalystSplitPanel";
 import { HorizonSplitPanel } from "./HorizonSplitPanel";
@@ -106,6 +109,8 @@ export function TerminalDashboard() {
   >(null);
   const [activeSection, setActiveSection] =
     useState<SectionId>("section-overview");
+  const [actionableOnly, setActionableOnly] = useState(true);
+  const [tierFilter, setTierFilter] = useState<TierFilter>("ALL_TECH");
 
   const refreshData = useCallback(async () => {
     setRefreshing(true);
@@ -205,6 +210,28 @@ export function TerminalDashboard() {
       el.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }, []);
+
+  const tierCounts = useMemo(() => {
+    const items = data?.intradayBounds.items ?? [];
+    const total = items.length;
+    const actionable = items.filter((i) => isActionableTechUnder500(i)).length;
+    const scoped = actionableOnly
+      ? items.filter((i) => isActionableTechUnder500(i))
+      : items;
+    const coreCyber = scoped.filter(
+      (i) => i.tech_tier === "CORE_CYBERSECURITY"
+    ).length;
+    const hybridIt = scoped.filter(
+      (i) => i.tech_tier === "HYBRID_IT_CYBER"
+    ).length;
+    return {
+      total,
+      actionable,
+      allScoped: scoped.length,
+      coreCyber,
+      hybridIt,
+    };
+  }, [data, actionableOnly]);
 
   if (loading && !data) {
     return <DashboardSkeleton />;
@@ -309,6 +336,100 @@ export function TerminalDashboard() {
           </div>
         </div>
 
+        {/* Phase 8 Sticky Guardrail Bar: Actionable Tech < ₹500 Toggle + Tier Filter */}
+        <div className="border-t border-white/[0.08] bg-[#0b1120]/95">
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-3.5 py-2 sm:px-6">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={actionableOnly}
+                onClick={() => setActionableOnly((prev) => !prev)}
+                className={`inline-flex min-h-[36px] items-center gap-2 rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold transition tabular-nums ${
+                  actionableOnly
+                    ? "border-emerald-400/50 bg-emerald-500/18 text-emerald-200 shadow-[0_0_16px_rgba(16,185,129,0.16)]"
+                    : "border-amber-400/35 bg-amber-500/10 text-amber-200 hover:bg-amber-500/15"
+                }`}
+              >
+                <span
+                  className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors ${
+                    actionableOnly ? "bg-emerald-400" : "bg-slate-600"
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-3 w-3 transform rounded-full bg-[#090d16] transition-transform ${
+                      actionableOnly ? "translate-x-3.5" : "translate-x-0.5"
+                    }`}
+                  />
+                </span>
+                <span>Actionable Only: Tech &lt; ₹500</span>
+                <span className="rounded bg-black/30 px-1.5 py-0.5 text-[10px]">
+                  {actionableOnly
+                    ? `${tierCounts.actionable}/${tierCounts.total}`
+                    : `All ${tierCounts.total}`}
+                </span>
+              </button>
+
+              {!actionableOnly ? (
+                <span className="hidden font-mono text-[10px] text-slate-400 xl:inline">
+                  &ge; ₹500 &amp; Non-Tech shown as Monitor Only (0 BUY/SELL CTA)
+                </span>
+              ) : null}
+            </div>
+
+            {/* Tier Filter Segmented Control */}
+            <div className="flex items-center gap-1.5">
+              <Filter className="hidden h-3.5 w-3.5 text-slate-500 sm:inline" />
+              <div
+                role="group"
+                aria-label="Tech tier filter"
+                className="inline-flex rounded-xl border border-white/10 bg-[#090d16] p-0.5 font-mono text-[11px] tabular-nums"
+              >
+                {(
+                  [
+                    [
+                      "ALL_TECH",
+                      actionableOnly ? "All Tech" : "All Stocks",
+                      tierCounts.allScoped,
+                    ],
+                    [
+                      "CORE_CYBERSECURITY",
+                      "Core Cyber",
+                      tierCounts.coreCyber,
+                    ],
+                    [
+                      "HYBRID_IT_CYBER",
+                      "Hybrid IT+Cyber",
+                      tierCounts.hybridIt,
+                    ],
+                  ] as const
+                ).map(([key, label, count]) => {
+                  const active = tierFilter === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setTierFilter(key)}
+                      className={`min-h-[32px] rounded-lg px-2.5 py-1 transition whitespace-nowrap ${
+                        active
+                          ? key === "CORE_CYBERSECURITY"
+                            ? "bg-cyan-500/20 font-semibold text-cyan-200 ring-1 ring-cyan-400/40"
+                            : key === "HYBRID_IT_CYBER"
+                              ? "bg-indigo-500/20 font-semibold text-indigo-200 ring-1 ring-indigo-400/40"
+                              : "bg-white/12 font-semibold text-slate-100"
+                          : "text-slate-400 hover:text-slate-200"
+                      }`}
+                    >
+                      {label}{" "}
+                      <span className="text-[10px] opacity-75">({count})</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Mobile Sticky Section Switcher (< lg, 44px+ touch targets) */}
         <nav
           aria-label="Dashboard sections"
@@ -363,6 +484,8 @@ export function TerminalDashboard() {
         {/* Panel 2: Next Trading Day Top Gainers Watchlist */}
         <TopGainersTable
           topGainers={data.topGainers}
+          actionableOnly={actionableOnly}
+          tierFilter={tierFilter}
           onSelectCatalyst={handleSelectCatalyst}
           onSelectTicker={handleSelectTicker}
         />
@@ -370,6 +493,12 @@ export function TerminalDashboard() {
         {/* Panel 3: Intraday Range Stock Cards */}
         <IntradayBoundsGrid
           intradayBounds={data.intradayBounds}
+          actionableOnly={actionableOnly}
+          tierFilter={tierFilter}
+          onShowAllStocks={() => {
+            setActionableOnly(false);
+            setTierFilter("ALL_TECH");
+          }}
           searchQuery={tickerSearch}
           onSearchChange={setTickerSearch}
         />
@@ -377,18 +506,24 @@ export function TerminalDashboard() {
         {/* Panel 4: Trading Horizon Split View */}
         <HorizonSplitPanel
           horizonPicks={data.horizonPicks}
+          actionableOnly={actionableOnly}
+          tierFilter={tierFilter}
           onSelectTicker={handleSelectTicker}
         />
 
         {/* Panel 5: Upper Circuit & Pre-Open Bid Analyzer */}
         <UpperCircuitPanel
           upperCircuit={data.upperCircuit}
+          actionableOnly={actionableOnly}
+          tierFilter={tierFilter}
           onSelectTicker={handleSelectTicker}
         />
 
         {/* Panel 6: Live Intraday Candlestick Pattern Scanner */}
         <LiveCandlestickPanel
           initialData={data.liveCandlesticks}
+          actionableOnly={actionableOnly}
+          tierFilter={tierFilter}
           onSelectTicker={handleSelectTicker}
         />
 

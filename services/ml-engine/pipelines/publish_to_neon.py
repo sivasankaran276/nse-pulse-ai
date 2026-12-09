@@ -50,15 +50,17 @@ INSERT INTO us_india_exposure_map (
     us_sector_etf,
     nse_ticker,
     company_name,
+    tech_tier,
     us_revenue_weight,
     beta_to_us,
     updated_utc
 )
 VALUES (%(us_theme)s, %(us_sector_etf)s, %(nse_ticker)s, %(company_name)s,
-        %(us_revenue_weight)s, %(beta_to_us)s, NOW())
+        %(tech_tier)s, %(us_revenue_weight)s, %(beta_to_us)s, NOW())
 ON CONFLICT (us_theme, nse_ticker) DO UPDATE SET
     us_sector_etf = EXCLUDED.us_sector_etf,
     company_name = EXCLUDED.company_name,
+    tech_tier = EXCLUDED.tech_tier,
     us_revenue_weight = EXCLUDED.us_revenue_weight,
     beta_to_us = EXCLUDED.beta_to_us,
     updated_utc = NOW();
@@ -158,6 +160,10 @@ INSERT INTO upper_circuit_watch (
     trade_date,
     nse_ticker,
     company_name,
+    tech_tier,
+    last_price,
+    is_actionable_under_500,
+    trade_suggestion,
     prev_close,
     opening_bid_price,
     opening_bid_gap_pct,
@@ -178,6 +184,10 @@ VALUES (
     %(trade_date)s,
     %(nse_ticker)s,
     %(company_name)s,
+    %(tech_tier)s,
+    %(last_price)s,
+    %(is_actionable_under_500)s,
+    %(trade_suggestion)s,
     %(prev_close)s,
     %(opening_bid_price)s,
     %(opening_bid_gap_pct)s,
@@ -196,6 +206,10 @@ VALUES (
 )
 ON CONFLICT (trade_date, nse_ticker) DO UPDATE SET
     company_name = EXCLUDED.company_name,
+    tech_tier = EXCLUDED.tech_tier,
+    last_price = EXCLUDED.last_price,
+    is_actionable_under_500 = EXCLUDED.is_actionable_under_500,
+    trade_suggestion = EXCLUDED.trade_suggestion,
     prev_close = EXCLUDED.prev_close,
     opening_bid_price = EXCLUDED.opening_bid_price,
     opening_bid_gap_pct = EXCLUDED.opening_bid_gap_pct,
@@ -217,8 +231,11 @@ UPSERT_CANDLESTICK_SIGNAL_SQL = """
 INSERT INTO candlestick_signals (
     nse_ticker,
     company_name,
+    tech_tier,
     timeframe,
     last_price,
+    is_actionable_under_500,
+    trade_suggestion,
     pattern_name,
     pattern_bias,
     confidence,
@@ -229,8 +246,11 @@ INSERT INTO candlestick_signals (
 VALUES (
     %(nse_ticker)s,
     %(company_name)s,
+    %(tech_tier)s,
     %(timeframe)s,
     %(last_price)s,
+    %(is_actionable_under_500)s,
+    %(trade_suggestion)s,
     %(pattern_name)s,
     %(pattern_bias)s,
     %(confidence)s,
@@ -240,7 +260,10 @@ VALUES (
 )
 ON CONFLICT (nse_ticker, timeframe, pattern_name, detected_at_utc) DO UPDATE SET
     company_name = EXCLUDED.company_name,
+    tech_tier = EXCLUDED.tech_tier,
     last_price = EXCLUDED.last_price,
+    is_actionable_under_500 = EXCLUDED.is_actionable_under_500,
+    trade_suggestion = EXCLUDED.trade_suggestion,
     pattern_bias = EXCLUDED.pattern_bias,
     confidence = EXCLUDED.confidence,
     recent_candles = EXCLUDED.recent_candles,
@@ -261,6 +284,7 @@ def prepare_payloads() -> dict[str, Any]:
             "us_sector_etf": str(row["us_sector_etf"]),
             "nse_ticker": str(row["nse_ticker"]),
             "company_name": str(row["company_name"]),
+            "tech_tier": str(row.get("tech_tier", "NON_TECH")),
             "us_revenue_weight": float(row["us_revenue_weight"]),
             "beta_to_us": float(row["beta_to_us"]),
         }
@@ -329,6 +353,10 @@ def prepare_payloads() -> dict[str, Any]:
             "trade_date": upper_circuit.trade_date,
             "nse_ticker": item.nse_ticker,
             "company_name": item.company_name,
+            "tech_tier": item.tech_tier.value,
+            "last_price": item.last_price,
+            "is_actionable_under_500": item.is_actionable_under_500,
+            "trade_suggestion": item.trade_suggestion.value,
             "prev_close": item.prev_close,
             "opening_bid_price": item.opening_bid_price,
             "opening_bid_gap_pct": item.opening_bid_gap_pct,
@@ -351,8 +379,11 @@ def prepare_payloads() -> dict[str, Any]:
         {
             "nse_ticker": sig.nse_ticker,
             "company_name": sig.company_name,
+            "tech_tier": sig.tech_tier.value,
             "timeframe": sig.timeframe,
             "last_price": sig.last_price,
+            "is_actionable_under_500": sig.is_actionable_under_500,
+            "trade_suggestion": sig.trade_suggestion.value,
             "pattern_name": sig.pattern_name,
             "pattern_bias": sig.pattern_bias,
             "confidence": sig.confidence,

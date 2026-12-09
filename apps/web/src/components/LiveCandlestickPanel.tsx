@@ -16,15 +16,20 @@ import {
   formatIstTime,
   formatPct,
   formatShortUtc,
+  matchesPolicyFilter,
   type CandlePoint,
   type CandlestickSignalItem,
   type CandlestickTimeframe,
   type LiveCandlesticksResponse,
   type PatternBias,
+  type TierFilter,
 } from "@/lib/api";
+import { TechTierBadge, TradeSuggestionBadge } from "./badges";
 
 interface LiveCandlestickPanelProps {
   initialData: LiveCandlesticksResponse;
+  actionableOnly: boolean;
+  tierFilter: TierFilter;
   onSelectTicker: (ticker: string) => void;
 }
 
@@ -320,6 +325,8 @@ function MiniCandlestickChart({
 
 export function LiveCandlestickPanel({
   initialData,
+  actionableOnly,
+  tierFilter,
   onSelectTicker,
 }: LiveCandlestickPanelProps) {
   const [liveOverride, setLiveOverride] = useState<{
@@ -375,19 +382,27 @@ export function LiveCandlestickPanel({
     return () => window.clearInterval(timer);
   }, [autoRefresh, runLiveRefresh]);
 
+  const policySignals = useMemo(
+    () =>
+      data.signals.filter((s) =>
+        matchesPolicyFilter(s, actionableOnly, tierFilter)
+      ),
+    [data.signals, actionableOnly, tierFilter]
+  );
+
   const countsByTimeframe = useMemo(() => {
     let c5 = 0;
     let c15 = 0;
-    for (const s of data.signals) {
+    for (const s of policySignals) {
       if (s.timeframe === "5m") c5 += 1;
       else if (s.timeframe === "15m") c15 += 1;
     }
     return { "5m": c5, "15m": c15 };
-  }, [data.signals]);
+  }, [policySignals]);
 
   const timeframeSignals = useMemo(
-    () => data.signals.filter((s) => s.timeframe === timeframe),
-    [data.signals, timeframe]
+    () => policySignals.filter((s) => s.timeframe === timeframe),
+    [policySignals, timeframe]
   );
 
   const visibleSignals = useMemo(
@@ -436,7 +451,7 @@ export function LiveCandlestickPanel({
               </span>
             </div>
             <p className="text-xs text-slate-400">
-              OHLC body/wick engine across 25 NSE equities &middot; Updated{" "}
+              OHLC body/wick engine across tracked NSE equities &middot; Updated{" "}
               <span className="font-mono text-slate-300 tabular-nums">
                 {formatShortUtc(data.generated_utc)}
               </span>
@@ -572,6 +587,13 @@ export function LiveCandlestickPanel({
                         {sig.nse_ticker}
                         <ArrowUpRight className="h-3 w-3 text-slate-500" />
                       </button>
+                      <TradeSuggestionBadge
+                        suggestion={sig.trade_suggestion}
+                        techTier={sig.tech_tier}
+                        lastPrice={sig.last_price}
+                        isActionable={sig.is_actionable_under_500}
+                      />
+                      <TechTierBadge tier={sig.tech_tier} />
                       <span className="rounded border border-white/10 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
                         {sig.timeframe}
                       </span>

@@ -32,6 +32,8 @@ from app.schemas import (  # noqa: E402
     CandlePoint,
     CandlestickSignalItem,
     LiveCandlesticksResponse,
+    TechTier,
+    resolve_trade_suggestion,
 )
 
 EXPOSURE_PATH = ML_ENGINE_DIR / "data" / "us_india_exposure.json"
@@ -312,6 +314,7 @@ def _load_ticker_metadata(exposure_path: Path) -> list[dict[str, str]]:
                 {
                     "nse_ticker": t,
                     "company_name": str(row["company_name"]).strip(),
+                    "tech_tier": str(row.get("tech_tier", TechTier.NON_TECH.value)).strip(),
                     "yf_symbol": f"{t}.NS",
                 }
             )
@@ -600,14 +603,21 @@ def run_candlestick_engine(
             spec, confidence, detected_idx = match
             candle_points = [CandlePoint(**row) for row in candles[-RECENT_CANDLE_WINDOW:]]
             detected_ts = candles[detected_idx]["timestamp_utc"]
-            last_price = float(candles[-1]["close"])
+            last_price = round(float(candles[-1]["close"]), 2)
+            tier = TechTier(meta["tech_tier"])
+            is_actionable, suggestion = resolve_trade_suggestion(
+                tier, last_price, spec.bias
+            )
 
             all_signals.append(
                 CandlestickSignalItem(
                     nse_ticker=ticker,
                     company_name=meta["company_name"],
+                    tech_tier=tier,
+                    last_price=last_price,
+                    is_actionable_under_500=is_actionable,
+                    trade_suggestion=suggestion,
                     timeframe=tf,
-                    last_price=round(last_price, 2),
                     pattern_name=spec.name,
                     pattern_bias=spec.bias,
                     confidence=confidence,

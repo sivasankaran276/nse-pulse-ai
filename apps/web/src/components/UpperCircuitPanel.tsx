@@ -12,12 +12,17 @@ import {
 import {
   formatInr,
   formatSignedPctPoints,
+  matchesPolicyFilter,
+  type TierFilter,
   type UpperCircuitResponse,
   type UpperCircuitWatchItem,
 } from "@/lib/api";
+import { TechTierBadge, TradeSuggestionBadge } from "./badges";
 
 interface UpperCircuitPanelProps {
   upperCircuit: UpperCircuitResponse;
+  actionableOnly: boolean;
+  tierFilter: TierFilter;
   onSelectTicker: (ticker: string) => void;
 }
 
@@ -120,6 +125,8 @@ function CircuitProximityMeter({ item }: { item: UpperCircuitWatchItem }) {
 
 export function UpperCircuitPanel({
   upperCircuit,
+  actionableOnly,
+  tierFilter,
   onSelectTicker,
 }: UpperCircuitPanelProps) {
   const [filterMode, setFilterMode] = useState<CircuitFilter>("ALL");
@@ -127,14 +134,22 @@ export function UpperCircuitPanel({
   const [query, setQuery] = useState("");
   const [showAllRows, setShowAllRows] = useState(false);
 
+  const policyItems = useMemo(
+    () =>
+      upperCircuit.items.filter((i) =>
+        matchesPolicyFilter(i, actionableOnly, tierFilter)
+      ),
+    [upperCircuit.items, actionableOnly, tierFilter]
+  );
+
   const nearCount = useMemo(
-    () => upperCircuit.items.filter((i) => i.near_upper_circuit).length,
-    [upperCircuit.items]
+    () => policyItems.filter((i) => i.near_upper_circuit).length,
+    [policyItems]
   );
 
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = upperCircuit.items.filter((item) => {
+    const list = policyItems.filter((item) => {
       if (filterMode === "NEAR_UC" && !item.near_upper_circuit) {
         return false;
       }
@@ -157,7 +172,7 @@ export function UpperCircuitPanel({
       }
       return a.distance_to_upper_circuit_pct - b.distance_to_upper_circuit_pct;
     });
-  }, [upperCircuit.items, filterMode, sortBy, query]);
+  }, [policyItems, filterMode, sortBy, query]);
 
   const displayedItems =
     showAllRows || query.trim() || filterMode === "NEAR_UC"
@@ -227,7 +242,7 @@ export function UpperCircuitPanel({
                     : "text-slate-400 hover:text-slate-200"
                 }`}
               >
-                All ({upperCircuit.items.length})
+                All ({policyItems.length})
               </button>
               <button
                 type="button"
@@ -288,6 +303,24 @@ export function UpperCircuitPanel({
                           {item.nse_ticker}
                           <ArrowUpRight className="h-3 w-3 text-slate-500" />
                         </button>
+                        <span
+                          className={`font-mono text-[11px] tabular-nums ${
+                            item.last_price < 500
+                              ? "text-emerald-300/90"
+                              : "text-slate-400"
+                          }`}
+                        >
+                          {formatInr(item.last_price)}
+                        </span>
+                        <TradeSuggestionBadge
+                          suggestion={item.trade_suggestion}
+                          techTier={item.tech_tier}
+                          lastPrice={item.last_price}
+                          isActionable={item.is_actionable_under_500}
+                        />
+                      </div>
+                      <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                        <TechTierBadge tier={item.tech_tier} />
                         <span className="rounded border border-white/10 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-slate-300 tabular-nums">
                           {item.circuit_band_pct}% Band
                         </span>

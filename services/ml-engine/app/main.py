@@ -125,7 +125,7 @@ def get_top_gainers() -> TopGainersResponse:
 
 @app.get("/api/intraday-bounds", response_model=IntradayBoundsResponse)
 def get_intraday_bounds() -> IntradayBoundsResponse:
-    """Return calibrated intraday q10/q50/q90 High/Low bounds for all 25 NSE stocks."""
+    """Return calibrated intraday q10/q50/q90 High/Low bounds for all tracked NSE stocks."""
     return _load_validated_snapshot("intraday_bounds.json", IntradayBoundsResponse)
 
 

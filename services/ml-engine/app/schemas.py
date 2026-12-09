@@ -127,6 +127,84 @@ class MomentumStatus(str, Enum):
     NEUTRAL = "NEUTRAL"
 
 
+class TechTier(str, Enum):
+    """Tech & Cybersecurity classification tier for NSE equities (Phase 8)."""
+
+    CORE_CYBERSECURITY = "CORE_CYBERSECURITY"
+    HYBRID_IT_CYBER = "HYBRID_IT_CYBER"
+    NON_TECH = "NON_TECH"
+
+
+class TradeSuggestion(str, Enum):
+    """Actionable trade suggestion strictly gated by Under-₹500 Tech policy."""
+
+    BUY = "BUY"
+    SELL = "SELL"
+    MONITOR_ONLY = "MONITOR_ONLY"
+
+
+ACTIONABLE_TECH_TIERS: frozenset[TechTier] = frozenset(
+    {TechTier.CORE_CYBERSECURITY, TechTier.HYBRID_IT_CYBER}
+)
+ACTIONABLE_MAX_PRICE_INR: float = 500.0
+
+
+def is_tech_under_500(tech_tier: TechTier, last_price: float) -> bool:
+    """Return True strictly when stock is Core Cyber / Hybrid IT+Cyber and < ₹500."""
+    return tech_tier in ACTIONABLE_TECH_TIERS and last_price < ACTIONABLE_MAX_PRICE_INR
+
+
+def resolve_trade_suggestion(
+    tech_tier: TechTier,
+    last_price: float,
+    directional_bias: str | Enum,
+) -> tuple[bool, TradeSuggestion]:
+    """Compute (is_actionable_under_500, trade_suggestion) under Phase 8 policy."""
+    actionable = is_tech_under_500(tech_tier, last_price)
+    if not actionable:
+        return False, TradeSuggestion.MONITOR_ONLY
+    raw_bias = (
+        directional_bias.value
+        if isinstance(directional_bias, Enum)
+        else str(directional_bias)
+    )
+    normalized_bias = raw_bias.strip().upper()
+    if normalized_bias == "BULLISH":
+        return True, TradeSuggestion.BUY
+    if normalized_bias == "BEARISH":
+        return True, TradeSuggestion.SELL
+    return True, TradeSuggestion.MONITOR_ONLY
+
+
+class Under500TechPolicyMixin(BaseSchema):
+    """Strict Phase 8 guardrail: BUY/SELL permitted ONLY for Tech < ₹500."""
+
+    tech_tier: TechTier
+    last_price: float = Field(..., gt=0.0)
+    is_actionable_under_500: bool
+    trade_suggestion: TradeSuggestion
+
+    @model_validator(mode="after")
+    def validate_under_500_tech_policy(self) -> Under500TechPolicyMixin:
+        expected_actionable = is_tech_under_500(self.tech_tier, self.last_price)
+        if self.is_actionable_under_500 != expected_actionable:
+            raise ValueError(
+                f"is_actionable_under_500 ({self.is_actionable_under_500}) does not match "
+                f"policy for tech_tier={self.tech_tier.value}, last_price={self.last_price:.2f} "
+                f"(expected {expected_actionable})."
+            )
+        if not expected_actionable and self.trade_suggestion in (
+            TradeSuggestion.BUY,
+            TradeSuggestion.SELL,
+        ):
+            raise ValueError(
+                f"Under-₹500 Tech Guardrail violation: tech_tier={self.tech_tier.value}, "
+                f"last_price={self.last_price:.2f} cannot emit trade_suggestion="
+                f"{self.trade_suggestion.value}; must be MONITOR_ONLY."
+            )
+        return self
+
+
 # ---------------------------------------------------------------------------
 # /api/catalysts
 # ---------------------------------------------------------------------------
@@ -139,6 +217,7 @@ class AffectedTickerExposure(BaseSchema):
     company_name: str = Field(..., min_length=1)
     us_theme: str = Field(..., min_length=1)
     us_sector_etf: str = Field(..., min_length=1)
+    tech_tier: TechTier = TechTier.NON_TECH
     us_revenue_weight: float = Field(..., ge=0.0, le=1.0)
     beta_to_us: float
 
@@ -234,7 +313,7 @@ class SectorRegimeResponse(BaseSchema):
         return self
 
 
-class TopGainerItem(BaseSchema):
+class TopGainerItem(Under500TechPolicyMixin):
     """Single ranked candidate in the Next-Day Top Gainers Watchlist."""
 
     top_gainer_rank: int = Field(..., ge=1)
@@ -300,7 +379,7 @@ class QuantileBounds(BaseSchema):
         return self
 
 
-class IntradayStockBoundsItem(BaseSchema):
+class IntradayStockBoundsItem(Under500TechPolicyMixin):
     """Intraday High/Low quantile and price-band predictions for an NSE stock."""
 
     trade_date: date
@@ -361,7 +440,7 @@ class IntradayBoundsResponse(BaseSchema):
 # ---------------------------------------------------------------------------
 
 
-class HorizonPickItem(BaseSchema):
+class HorizonPickItem(Under500TechPolicyMixin):
     """Single stock pick scoped to an investment horizon."""
 
     trade_date: date
@@ -418,7 +497,7 @@ class HorizonPicksResponse(BaseSchema):
 # ---------------------------------------------------------------------------
 
 
-class UpperCircuitWatchItem(BaseSchema):
+class UpperCircuitWatchItem(Under500TechPolicyMixin):
     """Upper circuit proximity, pre-open bid gap, and intraday peak/low outlook."""
 
     nse_ticker: str = Field(..., min_length=1)
@@ -487,13 +566,12 @@ class CandlePoint(BaseSchema):
         return self
 
 
-class CandlestickSignalItem(BaseSchema):
+class CandlestickSignalItem(Under500TechPolicyMixin):
     """Detected live intraday candlestick pattern signal with recent OHLCV history."""
 
     nse_ticker: str = Field(..., min_length=1)
     company_name: str = Field(..., min_length=1)
     timeframe: Literal["5m", "15m"]
-    last_price: float = Field(..., gt=0.0)
     pattern_name: str = Field(..., min_length=1)
     pattern_bias: Literal["BULLISH", "BEARISH", "NEUTRAL"]
     confidence: float = Field(..., ge=0.0, le=1.0)
