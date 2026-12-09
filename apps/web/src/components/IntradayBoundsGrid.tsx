@@ -33,69 +33,79 @@ function RangeMeter({ item }: { item: IntradayStockBoundsItem }) {
   const highQ50Pos = toPercent(item.pred_high);
 
   return (
-    <div className="mt-3">
-      {/* Horizontal Range Meter */}
-      <div className="relative h-3 w-full rounded-full bg-slate-800/90 ring-1 ring-slate-700/70">
-        {/* Outer calibrated [q10, q90] tail band (full track tint) */}
-        <div className="absolute inset-0 rounded-full bg-gradient-to-r from-rose-500/20 via-slate-700/20 to-emerald-500/20" />
+    <div className="mt-3.5">
+      {/* Refined Horizontal High/Low Range Meter */}
+      <div className="relative h-3 w-full rounded-full bg-slate-800/90 ring-1 ring-white/10">
+        {/* Calibrated 80% [q10, q90] outer interval */}
+        <div className="absolute inset-0 rounded-full bg-gradient-to-r from-rose-500/20 via-slate-700/15 to-emerald-500/20" />
 
-        {/* Inner [q50 Low -> Open] bearish median band */}
+        {/* Median [q50 Low -> Open] band */}
         <div
-          className="absolute top-0.5 bottom-0.5 rounded-l-full bg-rose-500/70"
+          className="absolute top-0.5 bottom-0.5 rounded-l-full bg-gradient-to-r from-rose-500/80 to-rose-400/65"
           style={{
             left: `${lowQ50Pos}%`,
             width: `${Math.max(0, openPos - lowQ50Pos)}%`,
           }}
         />
 
-        {/* Inner [Open -> q50 High] bullish median band */}
+        {/* Median [Open -> q50 High] band */}
         <div
-          className="absolute top-0.5 bottom-0.5 rounded-r-full bg-emerald-500/75"
+          className="absolute top-0.5 bottom-0.5 rounded-r-full bg-gradient-to-r from-emerald-400/70 to-emerald-500/85"
           style={{
             left: `${openPos}%`,
             width: `${Math.max(0, highQ50Pos - openPos)}%`,
           }}
         />
 
-        {/* Reference Open anchor tick */}
+        {/* Reference Open anchor pin */}
         <div
-          className="absolute -top-1 -bottom-1 w-0.5 rounded-full bg-white shadow shadow-black"
+          className="absolute -top-1 -bottom-1 w-0.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.85)]"
           style={{ left: `${openPos}%` }}
           title={`Reference Open: ${formatInr(item.reference_open_price)}`}
         />
       </div>
 
-      {/* Numeric Readout */}
-      <div className="mt-2.5 grid grid-cols-3 gap-1.5 font-mono text-[10px] tabular-nums">
-        <div>
-          <span className="text-slate-500">LOW (q50 / q10)</span>
-          <div className="mt-0.5 text-xs font-semibold text-rose-300">
+      {/* Crisp Low / Open / High Numeric Callouts */}
+      <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-2 font-mono text-[10px] tabular-nums">
+        <div className="min-w-0">
+          <span className="block text-[9px] tracking-wider text-slate-500 uppercase">
+            Low q50
+          </span>
+          <div className="mt-0.5 truncate text-xs font-semibold text-rose-300">
             {formatInr(item.pred_low)}
           </div>
-          <div className="text-slate-500">
-            q10 {formatInr(item.pred_low_q10)} (
-            {formatSignedPct(item.low_return_quantiles.q50, 1)})
+          <div className="truncate text-[10px] text-slate-500">
+            q10 {formatInr(item.pred_low_q10)}
+          </div>
+          <div className="text-[10px] text-rose-400/80">
+            {formatSignedPct(item.low_return_quantiles.q50, 1)}
           </div>
         </div>
 
-        <div className="text-center">
-          <span className="text-slate-500">REF OPEN</span>
-          <div className="mt-0.5 text-xs font-semibold text-slate-100">
+        <div className="min-w-0 border-x border-white/[0.06] px-1 text-center">
+          <span className="block text-[9px] tracking-wider text-slate-500 uppercase">
+            Ref Open
+          </span>
+          <div className="mt-0.5 truncate text-xs font-semibold text-slate-100">
             {formatInr(item.reference_open_price)}
           </div>
-          <div className="text-slate-500">
+          <div className="mt-0.5 text-[10px] text-slate-400">
             Conf {formatPct(item.confidence, 0)}
           </div>
         </div>
 
-        <div className="text-right">
-          <span className="text-slate-500">HIGH (q50 / q90)</span>
-          <div className="mt-0.5 text-xs font-semibold text-emerald-300">
+        <div className="min-w-0 text-right">
+          <span className="block text-[9px] tracking-wider text-slate-500 uppercase">
+            High q50
+          </span>
+          <div className="mt-0.5 truncate text-xs font-semibold text-emerald-300">
             {formatInr(item.pred_high)}
           </div>
-          <div className="text-slate-500">
-            q90 {formatInr(item.pred_high_q90)} (
-            {formatSignedPct(item.high_return_quantiles.q50, 1)})
+          <div className="truncate text-[10px] text-slate-500">
+            q90 {formatInr(item.pred_high_q90)}
+          </div>
+          <div className="text-[10px] text-emerald-400/80">
+            {formatSignedPct(item.high_return_quantiles.q50, 1)}
           </div>
         </div>
       </div>
@@ -141,74 +151,75 @@ export function IntradayBoundsGrid({
 
   return (
     <section
-      id="intraday-bounds-panel"
-      className="rounded-xl border border-slate-800/90 bg-slate-900/70 p-4 shadow-lg shadow-black/20"
+      id="section-ranges"
+      className="scroll-mt-32 rounded-2xl border border-white/10 bg-slate-900/55 p-4 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md sm:p-5"
     >
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-3">
+      <div className="mb-4 flex flex-col gap-3 border-b border-white/10 pb-3.5 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-2">
-          <BarChart3 className="h-4 w-4 text-sky-400" />
+          <BarChart3 className="h-4 w-4 shrink-0 text-sky-400" />
           <div>
-            <h2 className="text-sm font-semibold tracking-tight text-slate-100">
-              Panel 3 &mdash; Intraday Range Stock Cards (Calibrated q10 / q50 /
-              q90)
+            <h2 className="text-sm font-semibold tracking-tight text-slate-100 sm:text-[15px]">
+              Panel 3 &mdash; Intraday Range Stock Cards (q10 / q50 / q90)
             </h2>
             <p className="text-xs text-slate-400">
-              Outer track: 80% conformal interval [q10, q90] &middot; Inner bar:
-              median [q50 Low, q50 High] &middot; White tick: Reference Open
+              Outer track: 80% interval [q10, q90] &middot; Inner bar: median
+              [q50] &middot; White pin: Reference Open
             </p>
           </div>
         </div>
 
-        {/* Search & Filter Controls */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+        {/* Mobile-friendly Search, Filter & Sort Toolbar */}
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="relative flex-1 sm:flex-initial">
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search ticker or company..."
-              className="w-48 rounded-md border border-slate-700/90 bg-slate-950 py-1 pr-7 pl-8 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500/60 focus:outline-none sm:w-56"
+              className="min-h-[42px] w-full rounded-xl border border-white/10 bg-[#0c1220] py-1.5 pr-8 pl-9 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-400/60 focus:outline-none sm:min-h-[36px] sm:w-52"
             />
             {searchQuery ? (
               <button
                 type="button"
                 onClick={() => onSearchChange("")}
                 aria-label="Clear ticker search"
-                className="absolute top-1/2 right-2 -translate-y-1/2 text-slate-500 hover:text-slate-200"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-100"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             ) : null}
           </div>
 
-          <div className="inline-flex rounded-md border border-slate-800 bg-slate-950 p-0.5 font-mono text-[10px]">
-            {(["ALL", "BULLISH", "NEUTRAL", "BEARISH"] as const).map((dir) => (
-              <button
-                key={dir}
-                type="button"
-                onClick={() => setDirectionFilter(dir)}
-                className={`rounded px-2 py-1 transition ${
-                  directionFilter === dir
-                    ? "bg-slate-800 text-slate-100"
-                    : "text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                {dir}
-              </button>
-            ))}
-          </div>
+          <div className="flex items-center gap-2">
+            <div className="grid flex-1 grid-cols-4 rounded-xl border border-white/10 bg-[#0c1220] p-0.5 font-mono text-[10px] sm:inline-flex sm:flex-initial">
+              {(["ALL", "BULLISH", "NEUTRAL", "BEARISH"] as const).map((dir) => (
+                <button
+                  key={dir}
+                  type="button"
+                  onClick={() => setDirectionFilter(dir)}
+                  className={`min-h-[38px] rounded-lg px-2 py-1 transition sm:min-h-[30px] ${
+                    directionFilter === dir
+                      ? "bg-white/10 font-semibold text-slate-100"
+                      : "text-slate-400 hover:text-slate-200"
+                  }`}
+                >
+                  {dir}
+                </button>
+              ))}
+            </div>
 
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as SortKey)}
-            aria-label="Sort stock cards"
-            className="rounded-md border border-slate-700/90 bg-slate-950 px-2 py-1 font-mono text-xs text-slate-200 focus:border-sky-500/60 focus:outline-none"
-          >
-            <option value="range">Sort: Expected Range %</option>
-            <option value="confidence">Sort: Confidence</option>
-            <option value="ticker">Sort: Ticker A-Z</option>
-          </select>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as SortKey)}
+              aria-label="Sort stock cards"
+              className="min-h-[42px] rounded-xl border border-white/10 bg-[#0c1220] px-2.5 py-1.5 font-mono text-xs text-slate-200 focus:border-sky-400/60 focus:outline-none sm:min-h-[36px]"
+            >
+              <option value="range">Range %</option>
+              <option value="confidence">Confidence</option>
+              <option value="ticker">Ticker A-Z</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -218,7 +229,7 @@ export function IntradayBoundsGrid({
           filter.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {filteredItems.map((item) => {
             const expectedRangePct =
               item.high_return_quantiles.q50 - item.low_return_quantiles.q50;
@@ -226,11 +237,11 @@ export function IntradayBoundsGrid({
             return (
               <article
                 key={item.nse_ticker}
-                className="rounded-lg border border-slate-800/90 bg-slate-950/75 p-3.5 transition hover:border-slate-700"
+                className="rounded-xl border border-white/10 bg-[#0c1220]/90 p-3.5 transition hover:border-white/20"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <h3 className="font-mono text-sm font-semibold text-slate-100">
                         {item.nse_ticker}
                       </h3>
@@ -241,8 +252,8 @@ export function IntradayBoundsGrid({
                     </p>
                   </div>
 
-                  <div className="shrink-0 rounded border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-right font-mono tabular-nums">
-                    <div className="text-[9px] text-sky-300/80 uppercase">
+                  <div className="shrink-0 rounded-lg border border-sky-400/30 bg-sky-500/12 px-2 py-1 text-right font-mono tabular-nums">
+                    <div className="text-[9px] tracking-wider text-sky-300/80 uppercase">
                       Exp Range
                     </div>
                     <div className="text-xs font-semibold text-sky-200">

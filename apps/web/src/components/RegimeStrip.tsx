@@ -1,6 +1,7 @@
 "use client";
 
-import { Activity, Clock, RefreshCw, ShieldCheck } from "lucide-react";
+import { useSyncExternalStore } from "react";
+import { Radio } from "lucide-react";
 import {
   Bar,
   BarChart,
@@ -13,7 +14,6 @@ import {
   YAxis,
 } from "recharts";
 import {
-  formatCutoffLabel,
   formatSignedPct,
   type MomentumStatus,
   type SectorRegimeResponse,
@@ -22,9 +22,20 @@ import { MomentumBadge } from "./badges";
 
 interface RegimeStripProps {
   regime: SectorRegimeResponse;
-  modelVersion: string;
-  onRefresh: () => void;
-  refreshing: boolean;
+}
+
+function subscribeCompactViewport(callback: () => void): () => void {
+  const mql = window.matchMedia("(max-width: 639px)");
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
+function getCompactSnapshot(): boolean {
+  return window.matchMedia("(max-width: 639px)").matches;
+}
+
+function getCompactServerSnapshot(): boolean {
+  return false;
 }
 
 function getBarColor(status: MomentumStatus): string {
@@ -34,27 +45,37 @@ function getBarColor(status: MomentumStatus): string {
   return "#64748b";
 }
 
-function shortSectorLabel(name: string): string {
-  const map: Record<string, string> = {
+function shortSectorLabel(name: string, compact: boolean): string {
+  const desktopMap: Record<string, string> = {
     "Post-Quantum Cryptography & Cybersecurity": "PQC & Cyber",
     "Enterprise AI/Cloud IT": "Enterprise AI/IT",
     "US Pharma/FDA": "US Pharma/FDA",
     "Semiconductors/EMS": "Semi / EMS",
-    "Gold/Safe-Haven": "Gold / Safe-Haven",
+    "Gold/Safe-Haven": "Gold / Haven",
   };
-  return map[name] ?? name;
+  const mobileMap: Record<string, string> = {
+    "Post-Quantum Cryptography & Cybersecurity": "PQC Cyber",
+    "Enterprise AI/Cloud IT": "AI / Cloud",
+    "US Pharma/FDA": "Pharma/FDA",
+    "Semiconductors/EMS": "Semi/EMS",
+    "Gold/Safe-Haven": "Gold",
+  };
+  return (compact ? mobileMap[name] : desktopMap[name]) ?? name;
 }
 
-export function RegimeStrip({
-  regime,
-  modelVersion,
-  onRefresh,
-  refreshing,
-}: RegimeStripProps) {
-  const { utcLabel, istLabel } = formatCutoffLabel(regime.feature_cutoff_utc);
+export function RegimeStrip({ regime }: RegimeStripProps) {
+  const isCompact = useSyncExternalStore(
+    subscribeCompactViewport,
+    getCompactSnapshot,
+    getCompactServerSnapshot
+  );
+
+  const activeCount = regime.regimes.filter(
+    (r) => r.momentum_status === "ACTIVE" || r.momentum_status === "LEADING"
+  ).length;
 
   const chartData = regime.regimes.map((item) => ({
-    name: shortSectorLabel(item.sector_name),
+    name: shortSectorLabel(item.sector_name, isCompact),
     fullName: item.sector_name,
     rs20dPct: Number((item.rs_20d * 100).toFixed(2)),
     adx14: item.adx_14,
@@ -62,70 +83,37 @@ export function RegimeStrip({
   }));
 
   return (
-    <section className="rounded-xl border border-slate-800/90 bg-slate-900/70 p-4 shadow-lg shadow-black/20">
-      {/* Top Meta Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-3.5">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
-            <Activity className="h-5 w-5" />
-          </div>
+    <section
+      id="section-overview"
+      className="scroll-mt-32 rounded-2xl border border-white/10 bg-slate-900/55 p-4 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md sm:p-5"
+    >
+      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <div className="flex items-center gap-2">
+          <Radio className="h-4 w-4 text-emerald-400" />
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-base font-semibold tracking-tight text-slate-100">
-                NSE-Pulse AI
-              </h1>
-              <span className="rounded border border-slate-700 bg-slate-800/90 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
-                {modelVersion}
-              </span>
-            </div>
+            <h2 className="text-sm font-semibold tracking-tight text-slate-100 sm:text-[15px]">
+              Sector Momentum Regime
+            </h2>
             <p className="text-xs text-slate-400">
-              Cross-Market US-to-India Catalyst &amp; Intraday Quantile Terminal
+              20-day Relative Strength vs. NIFTY 50 &amp; 14-day Wilder ADX
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-950/40 px-2.5 py-1 font-mono text-xs text-emerald-300">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-            <span>Cutoff {istLabel}</span>
-            <span className="text-emerald-400/60">({utcLabel})</span>
-          </div>
-          <div className="flex items-center gap-1.5 rounded-md border border-slate-700/80 bg-slate-950/70 px-2.5 py-1 font-mono text-xs text-slate-300">
-            <Clock className="h-3.5 w-3.5 text-slate-400" />
-            <span>Session {regime.trade_date}</span>
-            <span className="text-slate-600">|</span>
-            <span className="text-sky-300">
-              {regime.market_session_tag.replaceAll("_", " ")}
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={onRefresh}
-            disabled={refreshing}
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-xs text-slate-200 transition hover:border-slate-600 hover:bg-slate-800 disabled:opacity-50"
-          >
-            <RefreshCw
-              className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
-            />
-            Refresh
-          </button>
+        <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums">
+          <span className="rounded-md border border-emerald-400/30 bg-emerald-500/12 px-2 py-0.5 text-emerald-300">
+            {activeCount} ACTIVE
+          </span>
+          <span className="hidden text-slate-500 sm:inline">
+            Swipe pills on mobile &middot; Zero look-ahead
+          </span>
         </div>
       </div>
 
-      {/* Sector Pills + Horizontal RS_20d Chart */}
-      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {/* Sector Momentum Pills */}
-        <div className="flex flex-col justify-between gap-2 lg:col-span-7">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
-              Sector Momentum Regime (20d RS vs NIFTY 50 &amp; ADX-14)
-            </span>
-            <span className="font-mono text-[10px] text-slate-500">
-              Zero look-ahead (&le; 08:45 IST)
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        {/* Mobile: horizontal snap-scroll pills | Desktop: clean 2-col grid */}
+        <div className="lg:col-span-7">
+          <div className="no-scrollbar -mx-1 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-1 pb-1.5 lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-2.5 lg:overflow-visible lg:px-0 lg:pb-0">
             {regime.regimes.map((sec) => {
               const isActive =
                 sec.momentum_status === "ACTIVE" ||
@@ -137,12 +125,12 @@ export function RegimeStrip({
               return (
                 <div
                   key={sec.sector_name}
-                  className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 transition ${
+                  className={`flex min-w-[250px] shrink-0 snap-start items-center justify-between gap-2.5 rounded-xl border px-3.5 py-2.5 transition sm:min-w-[270px] lg:min-w-0 ${
                     isActive
-                      ? "border-emerald-500/35 bg-emerald-950/25"
+                      ? "border-emerald-400/35 bg-emerald-500/[0.08] shadow-[inset_0_1px_0_rgba(52,211,153,0.12)]"
                       : isMuted
-                        ? "border-slate-800/80 bg-slate-950/50 opacity-75"
-                        : "border-slate-800 bg-slate-950/70"
+                        ? "border-white/[0.07] bg-white/[0.02] opacity-75"
+                        : "border-white/10 bg-white/[0.03]"
                   }`}
                 >
                   <div className="min-w-0">
@@ -158,12 +146,12 @@ export function RegimeStrip({
                     >
                       {sec.sector_name}
                     </p>
-                    <div className="mt-1 flex items-center gap-2 font-mono text-[11px] tabular-nums">
+                    <div className="mt-1.5 flex items-center gap-2 font-mono text-[11px] tabular-nums">
                       <span
                         className={
                           sec.rs_20d >= 0
-                            ? "text-emerald-400"
-                            : "text-rose-400/90"
+                            ? "font-semibold text-emerald-400"
+                            : "font-semibold text-rose-400/90"
                         }
                       >
                         RS {formatSignedPct(sec.rs_20d)}
@@ -183,50 +171,59 @@ export function RegimeStrip({
           </div>
         </div>
 
-        {/* Recharts Horizontal RS_20d Bar Chart */}
-        <div className="rounded-lg border border-slate-800/80 bg-slate-950/60 p-3 lg:col-span-5">
-          <div className="mb-1 flex items-center justify-between">
-            <span className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
-              20D Relative Strength vs ^NSEI (%)
+        {/* Responsive Recharts Horizontal RS_20d Bar Chart */}
+        <div className="rounded-xl border border-white/10 bg-[#0c1220]/90 p-3 lg:col-span-5">
+          <div className="mb-1.5 flex items-center justify-between">
+            <span className="font-mono text-[10px] font-medium tracking-wider text-slate-400 uppercase sm:text-[11px]">
+              RS 20D vs ^NSEI (%)
             </span>
-            <span className="font-mono text-[10px] text-emerald-400/80">
-              ACTIVE vs Muted
+            <span className="font-mono text-[10px] text-emerald-400/85">
+              Active vs Muted
             </span>
           </div>
-          <div className="h-[195px] w-full">
+          <div className="h-[190px] w-full sm:h-[210px]">
             <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <BarChart
                 data={chartData}
                 layout="vertical"
-                margin={{ top: 6, right: 18, left: 6, bottom: 2 }}
+                margin={{
+                  top: 4,
+                  right: isCompact ? 12 : 18,
+                  left: 2,
+                  bottom: 2,
+                }}
               >
                 <CartesianGrid
                   strokeDasharray="3 3"
-                  stroke="#1e293b"
+                  stroke="rgba(148, 163, 184, 0.14)"
                   horizontal={false}
                 />
                 <XAxis
                   type="number"
-                  tick={{ fill: "#94a3b8", fontSize: 10 }}
-                  axisLine={{ stroke: "#334155" }}
+                  tick={{ fill: "#94a3b8", fontSize: isCompact ? 10 : 11 }}
+                  axisLine={{ stroke: "rgba(148, 163, 184, 0.25)" }}
                   tickLine={false}
                   tickFormatter={(v: number) => `${v > 0 ? "+" : ""}${v}%`}
                 />
                 <YAxis
                   type="category"
                   dataKey="name"
-                  width={110}
-                  tick={{ fill: "#cbd5e1", fontSize: 11 }}
+                  width={isCompact ? 78 : 114}
+                  tick={{ fill: "#cbd5e1", fontSize: isCompact ? 10 : 11 }}
                   axisLine={false}
                   tickLine={false}
                 />
-                <ReferenceLine x={0} stroke="#475569" strokeWidth={1.2} />
+                <ReferenceLine
+                  x={0}
+                  stroke="rgba(148, 163, 184, 0.45)"
+                  strokeWidth={1.2}
+                />
                 <Tooltip
-                  cursor={{ fill: "rgba(30, 41, 59, 0.45)" }}
+                  cursor={{ fill: "rgba(255, 255, 255, 0.04)" }}
                   contentStyle={{
                     backgroundColor: "#0f172a",
-                    borderColor: "#334155",
-                    borderRadius: "8px",
+                    borderColor: "rgba(255, 255, 255, 0.14)",
+                    borderRadius: "10px",
                     fontSize: "12px",
                     color: "#f1f5f9",
                   }}
@@ -246,7 +243,11 @@ export function RegimeStrip({
                     return full ?? String(_label);
                   }}
                 />
-                <Bar dataKey="rs20dPct" radius={[0, 4, 4, 0]} barSize={18}>
+                <Bar
+                  dataKey="rs20dPct"
+                  radius={[0, 4, 4, 0]}
+                  barSize={isCompact ? 14 : 18}
+                >
                   {chartData.map((entry) => (
                     <Cell
                       key={entry.fullName}

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #020617;
+  --background: #090d16;
   --foreground: #f1f5f9;
 }
 
@@ -12,13 +12,33 @@
   --font-mono: var(--font-geist-mono);
 }
 
-html,
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background-color: #090d16;
+  color: #f1f5f9;
+}
+
 body {
-  background-color: #020617;
+  overflow-x: hidden;
+  background-color: #090d16;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(16, 185, 129, 0.08), transparent 65%),
+    radial-gradient(ellipse 60% 35% at 85% 0%, rgba(56, 189, 248, 0.06), transparent 60%);
+  background-attachment: fixed;
   color: #f1f5f9;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #334155 #020617;
+  scrollbar-color: #263247 #090d16;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
