@@ -1,4 +1,4 @@
-"""FastAPI backend serving validated Phase 2/3 NSE-Pulse AI snapshots.
+"""FastAPI backend serving validated NSE-Pulse AI snapshots (Phases 1–7).
 
 Endpoints:
   - GET /health
@@ -7,6 +7,8 @@ Endpoints:
   - GET /api/top-gainers
   - GET /api/intraday-bounds
   - GET /api/horizon-picks
+  - GET /api/upper-circuit
+  - GET /api/live-candlesticks
 """
 
 from __future__ import annotations
@@ -14,9 +16,9 @@ from __future__ import annotations
 import os
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import TypeVar
+from typing import Literal, Optional, TypeVar
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ValidationError
 
@@ -24,8 +26,10 @@ from app.schemas import (
     CatalystsResponse,
     HorizonPicksResponse,
     IntradayBoundsResponse,
+    LiveCandlesticksResponse,
     SectorRegimeResponse,
     TopGainersResponse,
+    UpperCircuitResponse,
 )
 
 ML_ENGINE_DIR = Path(__file__).resolve().parents[1]
@@ -38,6 +42,8 @@ SNAPSHOT_FILES = (
     "intraday_bounds.json",
     "horizon_picks.json",
     "sector_regimes.json",
+    "upper_circuit.json",
+    "live_candlesticks.json",
 )
 
 TModel = TypeVar("TModel", bound=BaseModel)
@@ -127,3 +133,28 @@ def get_intraday_bounds() -> IntradayBoundsResponse:
 def get_horizon_picks() -> HorizonPicksResponse:
     """Return Intraday vs. Long-Term (and Swing) stock picks split view."""
     return _load_validated_snapshot("horizon_picks.json", HorizonPicksResponse)
+
+
+@app.get("/api/upper-circuit", response_model=UpperCircuitResponse)
+def get_upper_circuit() -> UpperCircuitResponse:
+    """Return Upper Circuit proximity, pre-open bid gap, and intraday peak/low outlook."""
+    return _load_validated_snapshot("upper_circuit.json", UpperCircuitResponse)
+
+
+@app.get("/api/live-candlesticks", response_model=LiveCandlesticksResponse)
+def get_live_candlesticks(
+    timeframe: Optional[Literal["5m", "15m"]] = Query(
+        default=None,
+        description="Optional timeframe filter ('5m' or '15m'). Omit to return all detected signals.",
+    ),
+) -> LiveCandlesticksResponse:
+    """Return live intraday candlestick reversal/continuation signals."""
+    snapshot = _load_validated_snapshot("live_candlesticks.json", LiveCandlesticksResponse)
+    if timeframe is None:
+        return snapshot
+    return LiveCandlesticksResponse(
+        generated_utc=snapshot.generated_utc,
+        timeframe=timeframe,
+        supported_patterns=snapshot.supported_patterns,
+        signals=[sig for sig in snapshot.signals if sig.timeframe == timeframe],
+    )

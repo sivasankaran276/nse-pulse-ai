@@ -204,3 +204,63 @@ CREATE TABLE IF NOT EXISTS api_snapshots (
 
 CREATE INDEX IF NOT EXISTS idx_api_snapshots_trade_date
     ON api_snapshots (trade_date DESC);
+
+-- 6. Upper Circuit & Pre-Open Bid Watchlist (Phase 7)
+CREATE TABLE IF NOT EXISTS upper_circuit_watch (
+    trade_date DATE NOT NULL,
+    nse_ticker TEXT NOT NULL,
+    company_name TEXT NOT NULL,
+    prev_close NUMERIC(12, 4) NOT NULL CHECK (prev_close > 0),
+    opening_bid_price NUMERIC(12, 4) NOT NULL CHECK (opening_bid_price > 0),
+    opening_bid_gap_pct NUMERIC(8, 4) NOT NULL,
+    circuit_band_pct INTEGER NOT NULL CHECK (circuit_band_pct IN (5, 10, 20)),
+    upper_circuit_price NUMERIC(12, 4) NOT NULL CHECK (upper_circuit_price > 0),
+    lower_circuit_price NUMERIC(12, 4) NOT NULL CHECK (lower_circuit_price > 0),
+    distance_to_upper_circuit_pct NUMERIC(8, 4) NOT NULL,
+    near_upper_circuit BOOLEAN NOT NULL DEFAULT FALSE,
+    predicted_peak_price NUMERIC(12, 4) NOT NULL CHECK (predicted_peak_price > 0),
+    predicted_low_price NUMERIC(12, 4) NOT NULL CHECK (predicted_low_price > 0),
+    next_day_upside_pct NUMERIC(8, 4) NOT NULL,
+    signal_note TEXT NOT NULL,
+    feature_cutoff_utc TIMESTAMPTZ NOT NULL,
+    market_session_tag TEXT NOT NULL DEFAULT 'IST_PRE_OPEN' CHECK (
+        market_session_tag IN (
+            'US_PRE_MARKET',
+            'US_REGULAR',
+            'US_AFTER_HOURS',
+            'IST_PRE_OPEN',
+            'IST_REGULAR',
+            'IST_POST_CLOSE',
+            'WEEKEND_HOLIDAY'
+        )
+    ),
+    updated_utc TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (trade_date, nse_ticker),
+    CONSTRAINT chk_uc_band_order CHECK (lower_circuit_price < upper_circuit_price),
+    CONSTRAINT chk_uc_pred_order CHECK (predicted_low_price <= predicted_peak_price),
+    CONSTRAINT chk_uc_cutoff_0845_ist CHECK (
+        (feature_cutoff_utc - TIMESTAMPTZ '1970-01-01 00:00:00+00')
+        <= ((trade_date - DATE '1970-01-01') * INTERVAL '1 day' + INTERVAL '3 hours 15 minutes')
+    )
+);
+
+CREATE INDEX IF NOT EXISTS idx_upper_circuit_watch_near
+    ON upper_circuit_watch (trade_date DESC, near_upper_circuit DESC, distance_to_upper_circuit_pct ASC);
+
+-- 7. Live Intraday Candlestick Pattern Signals (Phase 7)
+CREATE TABLE IF NOT EXISTS candlestick_signals (
+    nse_ticker TEXT NOT NULL,
+    company_name TEXT NOT NULL,
+    timeframe TEXT NOT NULL CHECK (timeframe IN ('5m', '15m')),
+    last_price NUMERIC(12, 4) NOT NULL CHECK (last_price > 0),
+    pattern_name TEXT NOT NULL,
+    pattern_bias TEXT NOT NULL CHECK (pattern_bias IN ('BULLISH', 'BEARISH', 'NEUTRAL')),
+    confidence NUMERIC(5, 4) NOT NULL CHECK (confidence >= 0 AND confidence <= 1),
+    detected_at_utc TIMESTAMPTZ NOT NULL,
+    recent_candles JSONB NOT NULL,
+    generated_utc TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (nse_ticker, timeframe, pattern_name, detected_at_utc)
+);
+
+CREATE INDEX IF NOT EXISTS idx_candlestick_signals_detected
+    ON candlestick_signals (timeframe, detected_at_utc DESC, confidence DESC);

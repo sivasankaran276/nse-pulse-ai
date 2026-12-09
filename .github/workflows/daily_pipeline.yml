@@ -51,7 +51,13 @@ jobs:
       - name: Step 3 — Feature engineering, walk-forward training & inference
         run: python services/ml-engine/pipelines/features_and_train.py
 
-      - name: Step 4 — Publish validated snapshots to Neon PostgreSQL
+      - name: Step 4 — Upper Circuit & Pre-Open Bid Analyzer
+        run: python services/ml-engine/pipelines/upper_circuit_analyzer.py
+
+      - name: Step 5 — Live Intraday Candlestick Pattern Engine
+        run: python services/ml-engine/pipelines/candlestick_engine.py
+
+      - name: Step 6 — Publish validated snapshots to Neon PostgreSQL
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             python services/ml-engine/pipelines/publish_to_neon.py --dry-run

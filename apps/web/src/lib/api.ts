@@ -162,6 +162,63 @@ export interface HorizonPicksResponse {
   swing_picks: HorizonPickItem[];
 }
 
+export type CircuitBandPct = 5 | 10 | 20;
+
+export interface UpperCircuitWatchItem {
+  nse_ticker: string;
+  company_name: string;
+  prev_close: number;
+  opening_bid_price: number;
+  opening_bid_gap_pct: number;
+  circuit_band_pct: CircuitBandPct;
+  upper_circuit_price: number;
+  lower_circuit_price: number;
+  distance_to_upper_circuit_pct: number;
+  near_upper_circuit: boolean;
+  predicted_peak_price: number;
+  predicted_low_price: number;
+  next_day_upside_pct: number;
+  signal_note: string;
+}
+
+export interface UpperCircuitResponse {
+  trade_date: string;
+  feature_cutoff_utc: string;
+  market_session_tag: MarketSessionTag;
+  items: UpperCircuitWatchItem[];
+}
+
+export type CandlestickTimeframe = "5m" | "15m";
+export type PatternBias = "BULLISH" | "BEARISH" | "NEUTRAL";
+
+export interface CandlePoint {
+  timestamp_utc: string;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  volume: number;
+}
+
+export interface CandlestickSignalItem {
+  nse_ticker: string;
+  company_name: string;
+  timeframe: CandlestickTimeframe;
+  last_price: number;
+  pattern_name: string;
+  pattern_bias: PatternBias;
+  confidence: number;
+  detected_at_utc: string;
+  recent_candles: CandlePoint[];
+}
+
+export interface LiveCandlesticksResponse {
+  generated_utc: string;
+  timeframe: CandlestickTimeframe;
+  supported_patterns: string[];
+  signals: CandlestickSignalItem[];
+}
+
 export interface HealthResponse {
   status: "ok" | "degraded";
   server_utc: string;
@@ -175,6 +232,8 @@ export interface DashboardPayload {
   topGainers: TopGainersResponse;
   intradayBounds: IntradayBoundsResponse;
   horizonPicks: HorizonPicksResponse;
+  upperCircuit: UpperCircuitResponse;
+  liveCandlesticks: LiveCandlesticksResponse;
 }
 
 export function getApiBaseUrl(): string {
@@ -227,16 +286,44 @@ export function fetchHorizonPicks(): Promise<HorizonPicksResponse> {
   return fetchJson<HorizonPicksResponse>("/api/horizon-picks");
 }
 
+export function fetchUpperCircuit(): Promise<UpperCircuitResponse> {
+  return fetchJson<UpperCircuitResponse>("/api/upper-circuit");
+}
+
+export function fetchLiveCandlesticks(
+  timeframe?: CandlestickTimeframe
+): Promise<LiveCandlesticksResponse> {
+  const qs = timeframe ? `?timeframe=${timeframe}` : "";
+  return fetchJson<LiveCandlesticksResponse>(`/api/live-candlesticks${qs}`);
+}
+
 export async function fetchDashboardData(): Promise<DashboardPayload> {
-  const [regime, catalysts, topGainers, intradayBounds, horizonPicks] =
-    await Promise.all([
-      fetchRegime(),
-      fetchCatalysts(),
-      fetchTopGainers(),
-      fetchIntradayBounds(),
-      fetchHorizonPicks(),
-    ]);
-  return { regime, catalysts, topGainers, intradayBounds, horizonPicks };
+  const [
+    regime,
+    catalysts,
+    topGainers,
+    intradayBounds,
+    horizonPicks,
+    upperCircuit,
+    liveCandlesticks,
+  ] = await Promise.all([
+    fetchRegime(),
+    fetchCatalysts(),
+    fetchTopGainers(),
+    fetchIntradayBounds(),
+    fetchHorizonPicks(),
+    fetchUpperCircuit(),
+    fetchLiveCandlesticks(),
+  ]);
+  return {
+    regime,
+    catalysts,
+    topGainers,
+    intradayBounds,
+    horizonPicks,
+    upperCircuit,
+    liveCandlesticks,
+  };
 }
 
 export function formatInr(value: number): string {
@@ -254,6 +341,26 @@ export function formatSignedPct(decimalValue: number, digits = 2): string {
 
 export function formatPct(decimalValue: number, digits = 1): string {
   return `${(decimalValue * 100).toFixed(digits)}%`;
+}
+
+export function formatSignedPctPoints(pctPoints: number, digits = 2): string {
+  const sign = pctPoints > 0 ? "+" : "";
+  return `${sign}${pctPoints.toFixed(digits)}%`;
+}
+
+export function formatIstTime(isoUtc: string): string {
+  const dt = new Date(isoUtc);
+  if (Number.isNaN(dt.getTime())) return isoUtc;
+  return (
+    dt.toLocaleString("en-GB", {
+      timeZone: "Asia/Kolkata",
+      month: "short",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }) + " IST"
+  );
 }
 
 export function formatCutoffLabel(isoUtc: string): {

@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, timezone
 from enum import Enum
-from typing import Annotated, Optional
+from typing import Annotated, Literal, Optional
 from uuid import UUID
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
@@ -411,3 +411,100 @@ class HorizonPicksResponse(BaseSchema):
                         f"items, got {item.horizon_label.value}."
                     )
         return self
+
+
+# ---------------------------------------------------------------------------
+# /api/upper-circuit (Phase 7)
+# ---------------------------------------------------------------------------
+
+
+class UpperCircuitWatchItem(BaseSchema):
+    """Upper circuit proximity, pre-open bid gap, and intraday peak/low outlook."""
+
+    nse_ticker: str = Field(..., min_length=1)
+    company_name: str = Field(..., min_length=1)
+    prev_close: float = Field(..., gt=0.0)
+    opening_bid_price: float = Field(..., gt=0.0)
+    opening_bid_gap_pct: float
+    circuit_band_pct: Literal[5, 10, 20]
+    upper_circuit_price: float = Field(..., gt=0.0)
+    lower_circuit_price: float = Field(..., gt=0.0)
+    distance_to_upper_circuit_pct: float
+    near_upper_circuit: bool
+    predicted_peak_price: float = Field(..., gt=0.0)
+    predicted_low_price: float = Field(..., gt=0.0)
+    next_day_upside_pct: float
+    signal_note: str = Field(..., min_length=1)
+
+    @model_validator(mode="after")
+    def validate_circuit_and_predicted_bounds(self) -> UpperCircuitWatchItem:
+        if self.lower_circuit_price >= self.upper_circuit_price:
+            raise ValueError(
+                f"lower_circuit_price ({self.lower_circuit_price}) must be < "
+                f"upper_circuit_price ({self.upper_circuit_price})."
+            )
+        _validate_price_bounds(self.predicted_low_price, self.predicted_peak_price)
+        return self
+
+
+class UpperCircuitResponse(BaseSchema):
+    """Response contract for /api/upper-circuit enforcing strict 08:45 IST cutoff."""
+
+    trade_date: date
+    feature_cutoff_utc: UtcDatetime
+    market_session_tag: MarketSessionTag
+    items: list[UpperCircuitWatchItem]
+
+    @model_validator(mode="after")
+    def validate_cutoff(self) -> UpperCircuitResponse:
+        validate_feature_cutoff_ist(self.trade_date, self.feature_cutoff_utc)
+        return self
+
+
+# ---------------------------------------------------------------------------
+# /api/live-candlesticks (Phase 7)
+# ---------------------------------------------------------------------------
+
+
+class CandlePoint(BaseSchema):
+    """Single intraday OHLCV candle normalized to UTC."""
+
+    timestamp_utc: UtcDatetime
+    open: float = Field(..., gt=0.0)
+    high: float = Field(..., gt=0.0)
+    low: float = Field(..., gt=0.0)
+    close: float = Field(..., gt=0.0)
+    volume: float = Field(..., ge=0.0)
+
+    @model_validator(mode="after")
+    def validate_ohlc(self) -> CandlePoint:
+        if self.low > self.high:
+            raise ValueError(f"Candle low ({self.low}) must be <= high ({self.high}).")
+        if self.low > self.open or self.low > self.close:
+            raise ValueError("Candle low must be <= open and close.")
+        if self.high < self.open or self.high < self.close:
+            raise ValueError("Candle high must be >= open and close.")
+        return self
+
+
+class CandlestickSignalItem(BaseSchema):
+    """Detected live intraday candlestick pattern signal with recent OHLCV history."""
+
+    nse_ticker: str = Field(..., min_length=1)
+    company_name: str = Field(..., min_length=1)
+    timeframe: Literal["5m", "15m"]
+    last_price: float = Field(..., gt=0.0)
+    pattern_name: str = Field(..., min_length=1)
+    pattern_bias: Literal["BULLISH", "BEARISH", "NEUTRAL"]
+    confidence: float = Field(..., ge=0.0, le=1.0)
+    detected_at_utc: UtcDatetime
+    recent_candles: list[CandlePoint] = Field(..., min_length=1, max_length=20)
+
+
+class LiveCandlesticksResponse(BaseSchema):
+    """Response contract for /api/live-candlesticks."""
+
+    generated_utc: UtcDatetime
+    timeframe: Literal["5m", "15m"]
+    supported_patterns: list[str]
+    signals: list[CandlestickSignalItem]

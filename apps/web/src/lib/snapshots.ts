@@ -9,7 +9,9 @@ export type SnapshotEndpoint =
   | "catalysts"
   | "top-gainers"
   | "intraday-bounds"
-  | "horizon-picks";
+  | "horizon-picks"
+  | "upper-circuit"
+  | "live-candlesticks";
 
 const SNAPSHOT_FILE_MAP: Record<SnapshotEndpoint, string> = {
   regime: "sector_regimes.json",
@@ -17,10 +19,16 @@ const SNAPSHOT_FILE_MAP: Record<SnapshotEndpoint, string> = {
   "top-gainers": "top_gainers.json",
   "intraday-bounds": "intraday_bounds.json",
   "horizon-picks": "horizon_picks.json",
+  "upper-circuit": "upper_circuit.json",
+  "live-candlesticks": "live_candlesticks.json",
 };
 
 const CACHE_HEADERS = {
   "Cache-Control": "public, s-maxage=300, stale-while-revalidate=60",
+};
+
+const LIVE_CACHE_HEADERS = {
+  "Cache-Control": "public, s-maxage=60, stale-while-revalidate=30",
 };
 
 async function fetchNeonSnapshotCached(
@@ -65,17 +73,21 @@ async function readLocalSnapshot(endpoint: SnapshotEndpoint): Promise<unknown> {
 }
 
 export async function serveSnapshot(
-  endpoint: SnapshotEndpoint
+  endpoint: SnapshotEndpoint,
+  transform?: (payload: unknown) => unknown
 ): Promise<NextResponse> {
   const databaseUrl = process.env.DATABASE_URL?.trim();
+  const headers =
+    endpoint === "live-candlesticks" ? LIVE_CACHE_HEADERS : CACHE_HEADERS;
 
   if (databaseUrl) {
     try {
       const payload = await fetchNeonSnapshotCached(endpoint, databaseUrl);
       if (payload !== null) {
-        return NextResponse.json(payload, {
+        const body = transform ? transform(payload) : payload;
+        return NextResponse.json(body, {
           status: 200,
-          headers: CACHE_HEADERS,
+          headers,
         });
       }
 
@@ -100,9 +112,10 @@ export async function serveSnapshot(
   // Local fallback when DATABASE_URL is unset
   const localPayload = await readLocalSnapshot(endpoint);
   if (localPayload !== null) {
-    return NextResponse.json(localPayload, {
+    const body = transform ? transform(localPayload) : localPayload;
+    return NextResponse.json(body, {
       status: 200,
-      headers: CACHE_HEADERS,
+      headers,
     });
   }
 

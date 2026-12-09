@@ -4,8 +4,11 @@ Applies services/ml-engine/db/schema.sql idempotently and upserts:
   1. services/ml-engine/data/us_india_exposure.json -> us_india_exposure_map
   2. data/processed/latest_catalysts.json           -> catalysts
   3. data/processed/sector_regimes.json             -> sector_regimes
-  4. All 5 validated API JSON snapshots             -> api_snapshots
-     (regime, catalysts, top-gainers, intraday-bounds, horizon-picks)
+  4. data/processed/upper_circuit.json              -> upper_circuit_watch
+  5. data/processed/live_candlesticks.json          -> candlestick_signals
+  6. All 7 validated API JSON snapshots             -> api_snapshots
+     (regime, catalysts, top-gainers, intraday-bounds, horizon-picks,
+      upper-circuit, live-candlesticks)
 
 Supports --dry-run to validate all schemas and inspect prepared SQL row counts
 without requiring DATABASE_URL.
@@ -31,8 +34,10 @@ from app.schemas import (  # noqa: E402
     CatalystsResponse,
     HorizonPicksResponse,
     IntradayBoundsResponse,
+    LiveCandlesticksResponse,
     SectorRegimeResponse,
     TopGainersResponse,
+    UpperCircuitResponse,
 )
 
 SCHEMA_SQL_PATH = ML_ENGINE_DIR / "db" / "schema.sql"
@@ -148,6 +153,100 @@ ON CONFLICT (endpoint) DO UPDATE SET
     updated_utc = NOW();
 """
 
+UPSERT_UPPER_CIRCUIT_SQL = """
+INSERT INTO upper_circuit_watch (
+    trade_date,
+    nse_ticker,
+    company_name,
+    prev_close,
+    opening_bid_price,
+    opening_bid_gap_pct,
+    circuit_band_pct,
+    upper_circuit_price,
+    lower_circuit_price,
+    distance_to_upper_circuit_pct,
+    near_upper_circuit,
+    predicted_peak_price,
+    predicted_low_price,
+    next_day_upside_pct,
+    signal_note,
+    feature_cutoff_utc,
+    market_session_tag,
+    updated_utc
+)
+VALUES (
+    %(trade_date)s,
+    %(nse_ticker)s,
+    %(company_name)s,
+    %(prev_close)s,
+    %(opening_bid_price)s,
+    %(opening_bid_gap_pct)s,
+    %(circuit_band_pct)s,
+    %(upper_circuit_price)s,
+    %(lower_circuit_price)s,
+    %(distance_to_upper_circuit_pct)s,
+    %(near_upper_circuit)s,
+    %(predicted_peak_price)s,
+    %(predicted_low_price)s,
+    %(next_day_upside_pct)s,
+    %(signal_note)s,
+    %(feature_cutoff_utc)s,
+    %(market_session_tag)s,
+    NOW()
+)
+ON CONFLICT (trade_date, nse_ticker) DO UPDATE SET
+    company_name = EXCLUDED.company_name,
+    prev_close = EXCLUDED.prev_close,
+    opening_bid_price = EXCLUDED.opening_bid_price,
+    opening_bid_gap_pct = EXCLUDED.opening_bid_gap_pct,
+    circuit_band_pct = EXCLUDED.circuit_band_pct,
+    upper_circuit_price = EXCLUDED.upper_circuit_price,
+    lower_circuit_price = EXCLUDED.lower_circuit_price,
+    distance_to_upper_circuit_pct = EXCLUDED.distance_to_upper_circuit_pct,
+    near_upper_circuit = EXCLUDED.near_upper_circuit,
+    predicted_peak_price = EXCLUDED.predicted_peak_price,
+    predicted_low_price = EXCLUDED.predicted_low_price,
+    next_day_upside_pct = EXCLUDED.next_day_upside_pct,
+    signal_note = EXCLUDED.signal_note,
+    feature_cutoff_utc = EXCLUDED.feature_cutoff_utc,
+    market_session_tag = EXCLUDED.market_session_tag,
+    updated_utc = NOW();
+"""
+
+UPSERT_CANDLESTICK_SIGNAL_SQL = """
+INSERT INTO candlestick_signals (
+    nse_ticker,
+    company_name,
+    timeframe,
+    last_price,
+    pattern_name,
+    pattern_bias,
+    confidence,
+    detected_at_utc,
+    recent_candles,
+    generated_utc
+)
+VALUES (
+    %(nse_ticker)s,
+    %(company_name)s,
+    %(timeframe)s,
+    %(last_price)s,
+    %(pattern_name)s,
+    %(pattern_bias)s,
+    %(confidence)s,
+    %(detected_at_utc)s,
+    %(recent_candles)s::jsonb,
+    %(generated_utc)s
+)
+ON CONFLICT (nse_ticker, timeframe, pattern_name, detected_at_utc) DO UPDATE SET
+    company_name = EXCLUDED.company_name,
+    last_price = EXCLUDED.last_price,
+    pattern_bias = EXCLUDED.pattern_bias,
+    confidence = EXCLUDED.confidence,
+    recent_candles = EXCLUDED.recent_candles,
+    generated_utc = EXCLUDED.generated_utc;
+"""
+
 
 def prepare_payloads() -> dict[str, Any]:
     """Load, Pydantic-validate, and prepare all SQL upsert rows."""
@@ -182,6 +281,12 @@ def prepare_payloads() -> dict[str, Any]:
     )
     horizon_picks = HorizonPicksResponse.model_validate_json(
         (PROCESSED_DIR / "horizon_picks.json").read_text(encoding="utf-8")
+    )
+    upper_circuit = UpperCircuitResponse.model_validate_json(
+        (PROCESSED_DIR / "upper_circuit.json").read_text(encoding="utf-8")
+    )
+    live_candlesticks = LiveCandlesticksResponse.model_validate_json(
+        (PROCESSED_DIR / "live_candlesticks.json").read_text(encoding="utf-8")
     )
 
     all_catalyst_items = (
@@ -219,6 +324,47 @@ def prepare_payloads() -> dict[str, Any]:
         for r in regime.regimes
     ]
 
+    upper_circuit_rows = [
+        {
+            "trade_date": upper_circuit.trade_date,
+            "nse_ticker": item.nse_ticker,
+            "company_name": item.company_name,
+            "prev_close": item.prev_close,
+            "opening_bid_price": item.opening_bid_price,
+            "opening_bid_gap_pct": item.opening_bid_gap_pct,
+            "circuit_band_pct": item.circuit_band_pct,
+            "upper_circuit_price": item.upper_circuit_price,
+            "lower_circuit_price": item.lower_circuit_price,
+            "distance_to_upper_circuit_pct": item.distance_to_upper_circuit_pct,
+            "near_upper_circuit": item.near_upper_circuit,
+            "predicted_peak_price": item.predicted_peak_price,
+            "predicted_low_price": item.predicted_low_price,
+            "next_day_upside_pct": item.next_day_upside_pct,
+            "signal_note": item.signal_note,
+            "feature_cutoff_utc": upper_circuit.feature_cutoff_utc,
+            "market_session_tag": upper_circuit.market_session_tag.value,
+        }
+        for item in upper_circuit.items
+    ]
+
+    candlestick_rows = [
+        {
+            "nse_ticker": sig.nse_ticker,
+            "company_name": sig.company_name,
+            "timeframe": sig.timeframe,
+            "last_price": sig.last_price,
+            "pattern_name": sig.pattern_name,
+            "pattern_bias": sig.pattern_bias,
+            "confidence": sig.confidence,
+            "detected_at_utc": sig.detected_at_utc,
+            "recent_candles": json.dumps(
+                [c.model_dump(mode="json") for c in sig.recent_candles]
+            ),
+            "generated_utc": live_candlesticks.generated_utc,
+        }
+        for sig in live_candlesticks.signals
+    ]
+
     snapshot_rows = [
         {
             "endpoint": "regime",
@@ -250,6 +396,18 @@ def prepare_payloads() -> dict[str, Any]:
             "feature_cutoff_utc": horizon_picks.feature_cutoff_utc,
             "payload": horizon_picks.model_dump_json(),
         },
+        {
+            "endpoint": "upper-circuit",
+            "trade_date": upper_circuit.trade_date,
+            "feature_cutoff_utc": upper_circuit.feature_cutoff_utc,
+            "payload": upper_circuit.model_dump_json(),
+        },
+        {
+            "endpoint": "live-candlesticks",
+            "trade_date": regime.trade_date,
+            "feature_cutoff_utc": regime.feature_cutoff_utc,
+            "payload": live_candlesticks.model_dump_json(),
+        },
     ]
 
     return {
@@ -257,6 +415,8 @@ def prepare_payloads() -> dict[str, Any]:
         "exposure_rows": exposure_rows,
         "catalyst_rows": catalyst_rows,
         "regime_rows": regime_rows,
+        "upper_circuit_rows": upper_circuit_rows,
+        "candlestick_rows": candlestick_rows,
         "snapshot_rows": snapshot_rows,
         "trade_date": regime.trade_date,
         "feature_cutoff_utc": regime.feature_cutoff_utc,
@@ -277,6 +437,8 @@ def publish_to_neon(dry_run: bool = False) -> None:
         print(f"  us_india_exposure_map    : {len(prepared['exposure_rows'])} rows ready")
         print(f"  catalysts                : {len(prepared['catalyst_rows'])} rows ready")
         print(f"  sector_regimes           : {len(prepared['regime_rows'])} rows ready")
+        print(f"  upper_circuit_watch      : {len(prepared['upper_circuit_rows'])} rows ready")
+        print(f"  candlestick_signals      : {len(prepared['candlestick_rows'])} rows ready")
         print(
             f"  api_snapshots            : {len(prepared['snapshot_rows'])} endpoints ready "
             f"({[r['endpoint'] for r in prepared['snapshot_rows']]})"
@@ -303,12 +465,17 @@ def publish_to_neon(dry_run: bool = False) -> None:
                 cur.executemany(UPSERT_EXPOSURE_SQL, prepared["exposure_rows"])
                 cur.executemany(UPSERT_CATALYST_SQL, prepared["catalyst_rows"])
                 cur.executemany(UPSERT_SECTOR_REGIME_SQL, prepared["regime_rows"])
+                cur.executemany(UPSERT_UPPER_CIRCUIT_SQL, prepared["upper_circuit_rows"])
+                if prepared["candlestick_rows"]:
+                    cur.executemany(UPSERT_CANDLESTICK_SIGNAL_SQL, prepared["candlestick_rows"])
                 cur.executemany(UPSERT_API_SNAPSHOT_SQL, prepared["snapshot_rows"])
 
     print("[publish_to_neon] Successfully published to Neon PostgreSQL:")
     print(f"  us_india_exposure_map : {len(prepared['exposure_rows'])} upserted")
     print(f"  catalysts             : {len(prepared['catalyst_rows'])} upserted")
     print(f"  sector_regimes        : {len(prepared['regime_rows'])} upserted")
+    print(f"  upper_circuit_watch   : {len(prepared['upper_circuit_rows'])} upserted")
+    print(f"  candlestick_signals   : {len(prepared['candlestick_rows'])} upserted")
     print(f"  api_snapshots         : {len(prepared['snapshot_rows'])} upserted")
 
 

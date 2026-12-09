@@ -17,8 +17,10 @@ import {
 import { CatalystSplitPanel } from "./CatalystSplitPanel";
 import { HorizonSplitPanel } from "./HorizonSplitPanel";
 import { IntradayBoundsGrid } from "./IntradayBoundsGrid";
+import { LiveCandlestickPanel } from "./LiveCandlestickPanel";
 import { RegimeStrip } from "./RegimeStrip";
 import { TopGainersTable } from "./TopGainersTable";
+import { UpperCircuitPanel } from "./UpperCircuitPanel";
 
 const SECTIONS = [
   { id: "section-overview", label: "Overview" },
@@ -26,6 +28,8 @@ const SECTIONS = [
   { id: "section-gainers", label: "Gainers" },
   { id: "section-ranges", label: "Ranges" },
   { id: "section-horizon", label: "Horizon" },
+  { id: "section-upper-circuit", label: "Upper Circuit" },
+  { id: "section-candlesticks", label: "Candlesticks" },
 ] as const;
 
 type SectionId = (typeof SECTIONS)[number]["id"];
@@ -373,6 +377,18 @@ export function TerminalDashboard() {
         {/* Panel 4: Trading Horizon Split View */}
         <HorizonSplitPanel
           horizonPicks={data.horizonPicks}
+          onSelectTicker={handleSelectTicker}
+        />
+
+        {/* Panel 5: Upper Circuit & Pre-Open Bid Analyzer */}
+        <UpperCircuitPanel
+          upperCircuit={data.upperCircuit}
+          onSelectTicker={handleSelectTicker}
+        />
+
+        {/* Panel 6: Live Intraday Candlestick Pattern Scanner */}
+        <LiveCandlestickPanel
+          initialData={data.liveCandlesticks}
           onSelectTicker={handleSelectTicker}
         />
 
