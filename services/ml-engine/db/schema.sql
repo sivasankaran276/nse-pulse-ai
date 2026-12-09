@@ -1,0 +1,182 @@
+-- NSE-Pulse AI — Neon PostgreSQL Schema (Phase 1)
+-- Guardrails:
+--   * All timestamps stored as UTC (TIMESTAMPTZ) with explicit IST/EST market-session tags.
+--   * pgvector extension enabled for news catalyst deduplication (vector(768)).
+--   * Strict 08:45 IST (03:15 UTC) feature cutoff enforced via immutable epoch arithmetic.
+--   * Intraday High/Low predictions track calibrated quantile bounds (q10, q50, q90)
+--     on normalized (High-Open)/Open and (Low-Open)/Open targets.
+
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+-- 1. US-to-India Thematic Exposure Mapping
+CREATE TABLE IF NOT EXISTS us_india_exposure_map (
+    us_theme TEXT NOT NULL,
+    us_sector_etf TEXT NOT NULL,
+    nse_ticker TEXT NOT NULL,
+    company_name TEXT NOT NULL,
+    us_revenue_weight NUMERIC(5, 4) NOT NULL CHECK (us_revenue_weight >= 0 AND us_revenue_weight <= 1),
+    beta_to_us NUMERIC(6, 4) NOT NULL,
+    created_utc TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_utc TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (us_theme, nse_ticker)
+);
+
+CREATE INDEX IF NOT EXISTS idx_exposure_nse_ticker
+    ON us_india_exposure_map (nse_ticker);
+
+CREATE INDEX IF NOT EXISTS idx_exposure_us_theme
+    ON us_india_exposure_map (us_theme);
+
+-- 2. News & Macro Catalysts (with 768-d pgvector deduplication embeddings)
+CREATE TABLE IF NOT EXISTS catalysts (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    source TEXT NOT NULL,
+    headline TEXT NOT NULL,
+    published_utc TIMESTAMPTZ NOT NULL,
+    catalyst_type TEXT NOT NULL CHECK (
+        catalyst_type IN (
+            'EARNINGS',
+            'REGULATORY',
+            'FDA_APPROVAL',
+            'CONTRACT_WIN',
+            'MACRO_POLICY',
+            'CYBER_INCIDENT',
+            'SUPPLY_CHAIN',
+            'COMMODITY_SHOCK',
+            'M_AND_A',
+            'GUIDANCE',
+            'OTHER'
+        )
+    ),
+    polarity TEXT NOT NULL CHECK (
+        polarity IN ('BULLISH', 'BEARISH', 'LOSS_RISK', 'NEUTRAL')
+    ),
+    affected_us_themes TEXT[] NOT NULL DEFAULT '{}',
+    urgency_days INTEGER NOT NULL CHECK (urgency_days >= 0),
+    embedding vector(768),
+    market_session_tag TEXT NOT NULL CHECK (
+        market_session_tag IN (
+            'US_PRE_MARKET',
+            'US_REGULAR',
+            'US_AFTER_HOURS',
+            'IST_PRE_OPEN',
+            'IST_REGULAR',
+            'IST_POST_CLOSE',
+            'WEEKEND_HOLIDAY'
+        )
+    ),
+    source_url TEXT,
+    dedup_cluster_id UUID,
+    ingested_utc TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_catalysts_published_utc
+    ON catalysts (published_utc DESC);
+
+CREATE INDEX IF NOT EXISTS idx_catalysts_polarity_published
+    ON catalysts (polarity, published_utc DESC);
+
+CREATE INDEX IF NOT EXISTS idx_catalysts_themes_gin
+    ON catalysts USING GIN (affected_us_themes);
+
+CREATE INDEX IF NOT EXISTS idx_catalysts_embedding_hnsw
+    ON catalysts USING hnsw (embedding vector_cosine_ops);
+
+-- 3. Daily Sector Momentum & Regime Tracking
+CREATE TABLE IF NOT EXISTS sector_regimes (
+    trade_date DATE NOT NULL,
+    sector_name TEXT NOT NULL,
+    rs_20d NUMERIC(8, 4) NOT NULL,
+    adx_14 NUMERIC(6, 2) NOT NULL CHECK (adx_14 >= 0 AND adx_14 <= 100),
+    momentum_status TEXT NOT NULL CHECK (
+        momentum_status IN ('LEADING', 'IMPROVING', 'WEAKENING', 'LAGGING', 'NEUTRAL')
+    ),
+    as_of_utc TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    market_session_tag TEXT NOT NULL DEFAULT 'IST_PRE_OPEN' CHECK (
+        market_session_tag IN (
+            'US_PRE_MARKET',
+            'US_REGULAR',
+            'US_AFTER_HOURS',
+            'IST_PRE_OPEN',
+            'IST_REGULAR',
+            'IST_POST_CLOSE',
+            'WEEKEND_HOLIDAY'
+        )
+    ),
+    PRIMARY KEY (trade_date, sector_name)
+);
+
+CREATE INDEX IF NOT EXISTS idx_sector_regimes_date
+    ON sector_regimes (trade_date DESC);
+
+-- 4. Daily Model Predictions & Calibrated Intraday Range Bounds
+CREATE TABLE IF NOT EXISTS daily_predictions (
+    trade_date DATE NOT NULL,
+    nse_ticker TEXT NOT NULL,
+    direction TEXT NOT NULL CHECK (direction IN ('BULLISH', 'BEARISH', 'NEUTRAL')),
+    confidence NUMERIC(5, 4) NOT NULL CHECK (confidence >= 0 AND confidence <= 1),
+    top_gainer_rank INTEGER CHECK (top_gainer_rank IS NULL OR top_gainer_rank >= 1),
+    pred_low NUMERIC(12, 4) NOT NULL CHECK (pred_low > 0),
+    pred_high NUMERIC(12, 4) NOT NULL CHECK (pred_high > 0),
+    horizon_label TEXT NOT NULL CHECK (
+        horizon_label IN ('INTRADAY', 'SWING', 'LONG_TERM')
+    ),
+    catalyst_id UUID REFERENCES catalysts(id) ON DELETE SET NULL,
+    feature_cutoff_utc TIMESTAMPTZ NOT NULL,
+    market_session_tag TEXT NOT NULL DEFAULT 'IST_PRE_OPEN' CHECK (
+        market_session_tag IN (
+            'US_PRE_MARKET',
+            'US_REGULAR',
+            'US_AFTER_HOURS',
+            'IST_PRE_OPEN',
+            'IST_REGULAR',
+            'IST_POST_CLOSE',
+            'WEEKEND_HOLIDAY'
+        )
+    ),
+    reference_open_price NUMERIC(12, 4) CHECK (
+        reference_open_price IS NULL OR reference_open_price > 0
+    ),
+    high_return_q10 NUMERIC(8, 6),
+    high_return_q50 NUMERIC(8, 6),
+    high_return_q90 NUMERIC(8, 6),
+    low_return_q10 NUMERIC(8, 6),
+    low_return_q50 NUMERIC(8, 6),
+    low_return_q90 NUMERIC(8, 6),
+    model_version TEXT NOT NULL DEFAULT 'v0.1',
+    created_utc TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (trade_date, nse_ticker, horizon_label),
+    CONSTRAINT chk_pred_low_le_high CHECK (pred_low <= pred_high),
+    -- 08:45 IST == 03:15 UTC (IST = UTC+05:30). Immutable epoch arithmetic required for CHECK.
+    CONSTRAINT chk_feature_cutoff_0845_ist CHECK (
+        (feature_cutoff_utc - TIMESTAMPTZ '1970-01-01 00:00:00+00')
+        <= ((trade_date - DATE '1970-01-01') * INTERVAL '1 day' + INTERVAL '3 hours 15 minutes')
+    ),
+    CONSTRAINT chk_high_quantiles_monotonic CHECK (
+        (high_return_q10 IS NULL AND high_return_q50 IS NULL AND high_return_q90 IS NULL)
+        OR (
+            high_return_q10 >= 0
+            AND high_return_q10 <= high_return_q50
+            AND high_return_q50 <= high_return_q90
+        )
+    ),
+    CONSTRAINT chk_low_quantiles_monotonic CHECK (
+        (low_return_q10 IS NULL AND low_return_q50 IS NULL AND low_return_q90 IS NULL)
+        OR (
+            low_return_q10 <= low_return_q50
+            AND low_return_q50 <= low_return_q90
+            AND low_return_q90 <= 0
+        )
+    )
+);
+
+CREATE INDEX IF NOT EXISTS idx_daily_predictions_gainers
+    ON daily_predictions (trade_date DESC, top_gainer_rank ASC)
+    WHERE top_gainer_rank IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS idx_daily_predictions_horizon
+    ON daily_predictions (trade_date DESC, horizon_label, confidence DESC);
+
+CREATE INDEX IF NOT EXISTS idx_daily_predictions_catalyst
+    ON daily_predictions (catalyst_id);

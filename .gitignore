@@ -1,0 +1,8 @@
+﻿__pycache__/
+*.py[cod]
+.venv/
+.env
+data/raw/*.parquet
+services/ml-engine/models/
+apps/web/node_modules/
+apps/web/.next/
