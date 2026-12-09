@@ -109,16 +109,16 @@ export function TerminalDashboard() {
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" />
             <div>
               <h1 className="text-base font-semibold text-slate-100">
-                FastAPI Backend Unreachable
+                API Data Source Unavailable
               </h1>
               <p className="mt-1 text-xs leading-relaxed text-slate-300">
                 {error}
               </p>
               <p className="mt-3 rounded border border-slate-800 bg-slate-950 px-3 py-2 font-mono text-[11px] text-slate-400">
-                API URL: {getApiBaseUrl()}
+                API Base: {getApiBaseUrl() || "Same-origin Next.js (/api/*)"}
                 <br />
-                Start server: uvicorn app.main:app --reload --port 8000 (in
-                services/ml-engine)
+                Configure DATABASE_URL for Neon serverless reads or set
+                NEXT_PUBLIC_API_URL=http://localhost:8000 for FastAPI.
               </p>
               <button
                 type="button"

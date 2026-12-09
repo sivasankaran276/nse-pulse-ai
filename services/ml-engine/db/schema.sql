@@ -188,3 +188,19 @@ CREATE INDEX IF NOT EXISTS idx_daily_predictions_horizon
 
 CREATE INDEX IF NOT EXISTS idx_daily_predictions_catalyst
     ON daily_predictions (catalyst_id);
+
+-- 5. Pre-Validated API Response Snapshots (Zero-Drift Serverless Next.js Reads)
+CREATE TABLE IF NOT EXISTS api_snapshots (
+    endpoint TEXT PRIMARY KEY,
+    trade_date DATE NOT NULL,
+    feature_cutoff_utc TIMESTAMPTZ NOT NULL,
+    payload JSONB NOT NULL,
+    updated_utc TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT chk_api_snapshots_cutoff_0845_ist CHECK (
+        (feature_cutoff_utc - TIMESTAMPTZ '1970-01-01 00:00:00+00')
+        <= ((trade_date - DATE '1970-01-01') * INTERVAL '1 day' + INTERVAL '3 hours 15 minutes')
+    )
+);
+
+CREATE INDEX IF NOT EXISTS idx_api_snapshots_trade_date
+    ON api_snapshots (trade_date DESC);

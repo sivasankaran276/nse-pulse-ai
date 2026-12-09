@@ -177,10 +177,8 @@ export interface DashboardPayload {
   horizonPicks: HorizonPicksResponse;
 }
 
-const DEFAULT_API_URL = "http://localhost:8000";
-
 export function getApiBaseUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_API_URL;
+  const raw = (process.env.NEXT_PUBLIC_API_URL ?? "").trim();
   return raw.replace(/\/+$/, "");
 }
 

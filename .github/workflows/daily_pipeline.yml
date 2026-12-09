@@ -1,0 +1,60 @@
+name: NSE-Pulse AI Daily Pre-Open Pipeline (08:30 IST)
+
+on:
+  schedule:
+    # 03:00 UTC == 08:30 IST (Monday-Friday), 15 minutes before the 08:45 IST feature cutoff
+    - cron: "0 3 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate payloads with publish_to_neon.py --dry-run (skip DB writes)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: nse-pulse-daily-pipeline
+  cancel-in-progress: false
+
+jobs:
+  ingest-train-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+      PYTHONPATH: services/ml-engine
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: services/ml-engine/requirements.txt
+
+      - name: Install ML engine dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r services/ml-engine/requirements.txt
+
+      - name: Step 1 — Ingest cross-market daily OHLCV
+        run: python services/ml-engine/pipelines/ingest_market.py
+
+      - name: Step 2 — Ingest & score US/global catalysts
+        run: python services/ml-engine/pipelines/ingest_catalysts.py
+
+      - name: Step 3 — Feature engineering, walk-forward training & inference
+        run: python services/ml-engine/pipelines/features_and_train.py
+
+      - name: Step 4 — Publish validated snapshots to Neon PostgreSQL
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python services/ml-engine/pipelines/publish_to_neon.py --dry-run
+          else
+            python services/ml-engine/pipelines/publish_to_neon.py
+          fi
