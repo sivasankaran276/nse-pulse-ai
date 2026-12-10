@@ -31,40 +31,39 @@ function CatalystCard({
   return (
     <article
       id={`catalyst-${item.id}`}
-      className={`rounded-xl border p-3.5 transition ${
+      className={`rounded-xl border border-l-2 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-200 ${
         highlighted
-          ? "border-amber-400/70 bg-amber-500/[0.08] ring-1 ring-amber-400/35"
+          ? "border-[#f59e0b]/50 border-l-[#f59e0b] bg-[#f59e0b]/[0.08] ring-1 ring-[#f59e0b]/35"
           : isRisk
-            ? "border-rose-400/20 bg-[#0c1220]/90 hover:border-rose-400/40"
-            : "border-emerald-400/20 bg-[#0c1220]/90 hover:border-emerald-400/40"
+            ? "border-white/[0.07] border-l-[#f43f5e] bg-[#090f1d]/90 hover:border-white/[0.15] hover:border-l-[#f43f5e]"
+            : "border-white/[0.07] border-l-[#10b981] bg-[#090f1d]/90 hover:border-white/[0.15] hover:border-l-[#10b981]"
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <PolarityBadge polarity={item.polarity} />
-          <span className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
+          <span className="rounded-md border border-white/[0.08] bg-white/[0.035] px-2 py-0.5 font-mono text-[10px] text-slate-300">
             {item.catalyst_type.replaceAll("_", " ")}
           </span>
-          <span className="rounded-md border border-white/[0.07] bg-white/[0.02] px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+          <span className="rounded-md border border-white/[0.06] bg-white/[0.02] px-2 py-0.5 font-mono text-[10px] text-slate-400">
             {item.source.replaceAll("_", " ")}
           </span>
         </div>
 
-        <div className="flex items-center gap-2 font-mono text-[11px] text-slate-400 tabular-nums">
+        <div className="flex items-center gap-1.5 font-mono text-[10px] tabular-nums">
           <span
-            className={
+            className={`rounded-md border px-1.5 py-0.5 ${
               item.urgency_days <= 2
-                ? "font-medium text-amber-300"
-                : "text-slate-400"
-            }
+                ? "border-[#f59e0b]/35 bg-[#f59e0b]/10 font-semibold text-amber-300"
+                : "border-white/[0.06] bg-white/[0.02] text-slate-400"
+            }`}
           >
             {item.urgency_days}d horizon
           </span>
           {item.confidence !== null ? (
-            <>
-              <span className="text-slate-600">&middot;</span>
-              <span>{formatPct(item.confidence, 0)} conf</span>
-            </>
+            <span className="rounded-md border border-white/[0.06] bg-white/[0.025] px-1.5 py-0.5 text-slate-300">
+              {formatPct(item.confidence, 0)} conf
+            </span>
           ) : null}
         </div>
       </div>
@@ -75,7 +74,7 @@ function CatalystCard({
             href={item.source_url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-start gap-1.5 transition hover:text-emerald-300"
+            className="inline-flex items-start gap-1.5 transition-colors duration-200 hover:text-[#38bdf8]"
           >
             <span>{item.headline}</span>
             <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" />
@@ -100,14 +99,14 @@ function CatalystCard({
       </div>
 
       {item.affected_tickers.length > 0 ? (
-        <div className="mt-3 flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-2.5">
+        <div className="mt-3 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-2.5">
           {item.affected_tickers.map((t) => (
             <button
               key={`${item.id}-${t.nse_ticker}`}
               type="button"
               onClick={() => onSelectTicker(t.nse_ticker)}
               title={`${t.company_name} (${t.us_sector_etf}) — tap to filter intraday bounds`}
-              className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-slate-200 transition hover:border-sky-400/45 hover:bg-sky-500/10 hover:text-sky-200 active:scale-[0.98]"
+              className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-slate-200 transition-all duration-200 hover:border-[#38bdf8]/50 hover:bg-[#38bdf8]/10 hover:text-sky-100 hover:shadow-[0_0_16px_rgba(56,189,248,0.18)] active:scale-[0.98]"
             >
               <span className="font-semibold">{t.nse_ticker}</span>
               <span className="text-slate-600">|</span>
@@ -143,11 +142,11 @@ export function CatalystSplitPanel({
   return (
     <section
       id="section-catalysts"
-      className="scroll-mt-32 rounded-2xl border border-white/10 bg-slate-900/55 p-4 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md sm:p-5"
+      className="scroll-mt-32 rounded-2xl border border-white/[0.07] bg-[#0d1322]/80 p-4 shadow-[0_12px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl sm:p-5"
     >
-      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3.5">
         <div>
-          <h2 className="text-sm font-semibold tracking-tight text-slate-100 sm:text-[15px]">
+          <h2 className="text-sm font-semibold tracking-tight text-slate-50 sm:text-[15px]">
             Panel 1 &mdash; Bullish vs. Bearish / Loss Risk Catalysts
           </h2>
           <p className="text-xs text-slate-400">
@@ -157,28 +156,26 @@ export function CatalystSplitPanel({
         </div>
 
         <div className="flex items-center gap-2 font-mono text-[11px] text-slate-400 tabular-nums">
-          <span className="text-emerald-400">
+          <span className="rounded-md border border-[#10b981]/30 bg-[#10b981]/10 px-2 py-0.5 text-emerald-300">
             {catalysts.bullish_catalysts.length} Bullish
           </span>
-          <span className="text-slate-600">/</span>
-          <span className="text-rose-400">
+          <span className="rounded-md border border-[#f43f5e]/30 bg-[#f43f5e]/10 px-2 py-0.5 text-rose-300">
             {catalysts.bearish_loss_risk_catalysts.length} Risk
           </span>
-          <span className="hidden text-slate-600 sm:inline">/</span>
-          <span className="hidden sm:inline">
+          <span className="hidden rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-0.5 text-slate-400 sm:inline">
             {catalysts.neutral_catalysts.length} Neutral
           </span>
         </div>
       </div>
 
       {/* Mobile Segmented Toggle (< lg) */}
-      <div className="mb-3.5 grid grid-cols-2 gap-1.5 rounded-xl border border-white/10 bg-[#0c1220] p-1 lg:hidden">
+      <div className="mb-3.5 grid grid-cols-2 gap-1.5 rounded-xl border border-white/[0.08] bg-[#070b15] p-1 lg:hidden">
         <button
           type="button"
           onClick={() => setMobileTab("BULLISH")}
-          className={`flex min-h-[44px] items-center justify-center gap-2 rounded-lg font-mono text-xs font-semibold transition tabular-nums ${
+          className={`flex min-h-[44px] items-center justify-center gap-2 rounded-lg font-mono text-xs font-semibold transition-all duration-200 tabular-nums ${
             activeMobileTab === "BULLISH"
-              ? "border border-emerald-400/35 bg-emerald-500/15 text-emerald-200"
+              ? "border border-[#10b981]/40 bg-[#10b981]/15 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.14)]"
               : "text-slate-400 hover:text-slate-200"
           }`}
         >
@@ -188,9 +185,9 @@ export function CatalystSplitPanel({
         <button
           type="button"
           onClick={() => setMobileTab("BEARISH")}
-          className={`flex min-h-[44px] items-center justify-center gap-2 rounded-lg font-mono text-xs font-semibold transition tabular-nums ${
+          className={`flex min-h-[44px] items-center justify-center gap-2 rounded-lg font-mono text-xs font-semibold transition-all duration-200 tabular-nums ${
             activeMobileTab === "BEARISH"
-              ? "border border-rose-400/35 bg-rose-500/15 text-rose-200"
+              ? "border border-[#f43f5e]/40 bg-[#f43f5e]/15 text-rose-200 shadow-[0_0_12px_rgba(244,63,94,0.14)]"
               : "text-slate-400 hover:text-slate-200"
           }`}
         >
@@ -206,16 +203,17 @@ export function CatalystSplitPanel({
         <div
           className={`${
             activeMobileTab === "BULLISH" ? "block" : "hidden"
-          } rounded-xl border border-emerald-400/20 bg-emerald-500/[0.04] p-3 lg:block sm:p-3.5`}
+          } rounded-xl border border-[#10b981]/20 bg-[#10b981]/[0.03] p-3 lg:block sm:p-3.5`}
         >
           <div className="mb-3 hidden items-center justify-between lg:flex">
-            <div className="flex items-center gap-1.5 text-emerald-300">
+            <div className="flex items-center gap-2 text-emerald-300">
+              <span className="h-2 w-2 rounded-full bg-[#10b981] shadow-[0_0_8px_rgba(16,185,129,0.9)]" />
               <TrendingUp className="h-4 w-4" />
               <span className="font-mono text-xs font-semibold tracking-wider uppercase">
                 Bullish Catalysts
               </span>
             </div>
-            <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300 tabular-nums">
+            <span className="rounded-full border border-[#10b981]/30 bg-[#10b981]/12 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300 tabular-nums">
               {catalysts.bullish_catalysts.length}
             </span>
           </div>
@@ -242,16 +240,17 @@ export function CatalystSplitPanel({
         <div
           className={`${
             activeMobileTab === "BEARISH" ? "block" : "hidden"
-          } rounded-xl border border-rose-400/20 bg-rose-500/[0.04] p-3 lg:block sm:p-3.5`}
+          } rounded-xl border border-[#f43f5e]/20 bg-[#f43f5e]/[0.03] p-3 lg:block sm:p-3.5`}
         >
           <div className="mb-3 hidden items-center justify-between lg:flex">
-            <div className="flex items-center gap-1.5 text-rose-300">
+            <div className="flex items-center gap-2 text-rose-300">
+              <span className="h-2 w-2 rounded-full bg-[#f43f5e] shadow-[0_0_8px_rgba(244,63,94,0.9)]" />
               <AlertTriangle className="h-4 w-4" />
               <span className="font-mono text-xs font-semibold tracking-wider uppercase">
                 Bearish / Loss Risk Catalysts
               </span>
             </div>
-            <span className="rounded-full bg-rose-500/15 px-2.5 py-0.5 font-mono text-[11px] text-rose-300 tabular-nums">
+            <span className="rounded-full border border-[#f43f5e]/30 bg-[#f43f5e]/12 px-2.5 py-0.5 font-mono text-[11px] text-rose-300 tabular-nums">
               {catalysts.bearish_loss_risk_catalysts.length}
             </span>
           </div>

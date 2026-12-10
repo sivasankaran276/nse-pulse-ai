@@ -38,11 +38,12 @@ function getCompactServerSnapshot(): boolean {
   return false;
 }
 
-function getBarColor(status: MomentumStatus): string {
-  if (status === "ACTIVE" || status === "LEADING") return "#10b981";
-  if (status === "IMPROVING") return "#38bdf8";
-  if (status === "FLAT_FILTERED") return "#475569";
-  return "#64748b";
+function getBarGradientUrl(status: MomentumStatus, rsPct: number): string {
+  if (status === "ACTIVE" || status === "LEADING") return "url(#rsGradActive)";
+  if (status === "IMPROVING") return "url(#rsGradImproving)";
+  if (status === "WEAKENING") return "url(#rsGradWeakening)";
+  if (rsPct < 0) return "url(#rsGradNegative)";
+  return "url(#rsGradMuted)";
 }
 
 function shortSectorLabel(name: string, compact: boolean): string {
@@ -85,13 +86,15 @@ export function RegimeStrip({ regime }: RegimeStripProps) {
   return (
     <section
       id="section-overview"
-      className="scroll-mt-32 rounded-2xl border border-white/10 bg-slate-900/55 p-4 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md sm:p-5"
+      className="scroll-mt-32 rounded-2xl border border-white/[0.07] bg-[#0d1322]/80 p-4 shadow-[0_12px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl sm:p-5"
     >
-      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-        <div className="flex items-center gap-2">
-          <Radio className="h-4 w-4 text-emerald-400" />
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3.5">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#10b981]/30 bg-[#10b981]/12 text-[#10b981]">
+            <Radio className="h-4 w-4" />
+          </div>
           <div>
-            <h2 className="text-sm font-semibold tracking-tight text-slate-100 sm:text-[15px]">
+            <h2 className="text-sm font-semibold tracking-tight text-slate-50 sm:text-[15px]">
               Sector Momentum Regime
             </h2>
             <p className="text-xs text-slate-400">
@@ -101,11 +104,15 @@ export function RegimeStrip({ regime }: RegimeStripProps) {
         </div>
 
         <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums">
-          <span className="rounded-md border border-emerald-400/30 bg-emerald-500/12 px-2 py-0.5 text-emerald-300">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#10b981]/35 bg-[#10b981]/12 px-2.5 py-1 text-emerald-300 shadow-[0_0_14px_rgba(16,185,129,0.16)]">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10b981] opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#10b981]" />
+            </span>
             {activeCount} ACTIVE
           </span>
           <span className="hidden text-slate-500 sm:inline">
-            Swipe pills on mobile &middot; Zero look-ahead
+            Zero look-ahead
           </span>
         </div>
       </div>
@@ -121,44 +128,55 @@ export function RegimeStrip({ regime }: RegimeStripProps) {
               const isMuted =
                 sec.momentum_status === "FLAT_FILTERED" ||
                 sec.momentum_status === "LAGGING";
+              const isCyber = sec.sector_name
+                .toLowerCase()
+                .includes("cyber");
 
               return (
                 <div
                   key={sec.sector_name}
-                  className={`flex min-w-[250px] shrink-0 snap-start items-center justify-between gap-2.5 rounded-xl border px-3.5 py-2.5 transition sm:min-w-[270px] lg:min-w-0 ${
+                  className={`flex min-w-[260px] shrink-0 snap-start items-center justify-between gap-2.5 rounded-xl border px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-200 sm:min-w-[276px] lg:min-w-0 ${
                     isActive
-                      ? "border-emerald-400/35 bg-emerald-500/[0.08] shadow-[inset_0_1px_0_rgba(52,211,153,0.12)]"
+                      ? "border-[#10b981]/30 bg-gradient-to-br from-[#10b981]/[0.09] via-[#090f1d]/90 to-[#090f1d]/95 hover:border-[#10b981]/50"
                       : isMuted
-                        ? "border-white/[0.07] bg-white/[0.02] opacity-75"
-                        : "border-white/10 bg-white/[0.03]"
+                        ? "border-white/[0.06] bg-[#080d19]/75 opacity-80 hover:border-white/[0.14]"
+                        : "border-white/[0.07] bg-[#090f1d]/85 hover:border-white/[0.15]"
                   }`}
                 >
                   <div className="min-w-0">
-                    <p
-                      className={`truncate text-xs font-medium ${
-                        isActive
-                          ? "text-slate-100"
-                          : isMuted
-                            ? "text-slate-400"
-                            : "text-slate-200"
-                      }`}
-                      title={sec.sector_name}
-                    >
-                      {sec.sector_name}
-                    </p>
+                    <div className="flex items-center gap-1.5">
+                      {isCyber ? (
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#38bdf8] shadow-[0_0_8px_rgba(56,189,248,0.85)]" />
+                      ) : null}
+                      <p
+                        className={`truncate text-xs font-semibold ${
+                          isActive
+                            ? "text-slate-50"
+                            : isMuted
+                              ? "text-slate-400"
+                              : "text-slate-200"
+                        }`}
+                        title={sec.sector_name}
+                      >
+                        {sec.sector_name}
+                      </p>
+                    </div>
                     <div className="mt-1.5 flex items-center gap-2 font-mono text-[11px] tabular-nums">
                       <span
                         className={
                           sec.rs_20d >= 0
-                            ? "font-semibold text-emerald-400"
-                            : "font-semibold text-rose-400/90"
+                            ? "font-semibold text-[#10b981]"
+                            : "font-semibold text-[#f43f5e]"
                         }
                       >
                         RS {formatSignedPct(sec.rs_20d)}
                       </span>
                       <span className="text-slate-600">&middot;</span>
                       <span className="text-slate-400">
-                        ADX {sec.adx_14.toFixed(1)}
+                        ADX{" "}
+                        <span className="text-slate-200">
+                          {sec.adx_14.toFixed(1)}
+                        </span>
                       </span>
                     </div>
                   </div>
@@ -171,17 +189,17 @@ export function RegimeStrip({ regime }: RegimeStripProps) {
           </div>
         </div>
 
-        {/* Responsive Recharts Horizontal RS_20d Bar Chart */}
-        <div className="rounded-xl border border-white/10 bg-[#0c1220]/90 p-3 lg:col-span-5">
-          <div className="mb-1.5 flex items-center justify-between">
+        {/* Gradient-Filled Recharts Horizontal RS_20d Bar Chart */}
+        <div className="rounded-xl border border-white/[0.07] bg-[#070b15]/90 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] lg:col-span-5">
+          <div className="mb-2 flex items-center justify-between">
             <span className="font-mono text-[10px] font-medium tracking-wider text-slate-400 uppercase sm:text-[11px]">
               RS 20D vs ^NSEI (%)
             </span>
-            <span className="font-mono text-[10px] text-emerald-400/85">
-              Active vs Muted
+            <span className="font-mono text-[10px] text-[#38bdf8]/90">
+              Gradient Momentum
             </span>
           </div>
-          <div className="h-[190px] w-full sm:h-[210px]">
+          <div className="h-[196px] w-full sm:h-[214px]">
             <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <BarChart
                 data={chartData}
@@ -193,15 +211,60 @@ export function RegimeStrip({ regime }: RegimeStripProps) {
                   bottom: 2,
                 }}
               >
+                <defs>
+                  <linearGradient id="rsGradActive" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#059669" stopOpacity={0.75} />
+                    <stop offset="60%" stopColor="#10b981" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#34d399" stopOpacity={1} />
+                  </linearGradient>
+                  <linearGradient
+                    id="rsGradImproving"
+                    x1="0"
+                    y1="0"
+                    x2="1"
+                    y2="0"
+                  >
+                    <stop offset="0%" stopColor="#0284c7" stopOpacity={0.75} />
+                    <stop offset="100%" stopColor="#38bdf8" stopOpacity={1} />
+                  </linearGradient>
+                  <linearGradient
+                    id="rsGradWeakening"
+                    x1="0"
+                    y1="0"
+                    x2="1"
+                    y2="0"
+                  >
+                    <stop offset="0%" stopColor="#d97706" stopOpacity={0.75} />
+                    <stop offset="100%" stopColor="#f59e0b" stopOpacity={0.95} />
+                  </linearGradient>
+                  <linearGradient
+                    id="rsGradNegative"
+                    x1="0"
+                    y1="0"
+                    x2="1"
+                    y2="0"
+                  >
+                    <stop offset="0%" stopColor="#f43f5e" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#be123c" stopOpacity={0.7} />
+                  </linearGradient>
+                  <linearGradient id="rsGradMuted" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#334155" stopOpacity={0.8} />
+                    <stop offset="100%" stopColor="#64748b" stopOpacity={0.9} />
+                  </linearGradient>
+                </defs>
                 <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke="rgba(148, 163, 184, 0.14)"
+                  strokeDasharray="2 4"
+                  stroke="rgba(148, 163, 184, 0.1)"
                   horizontal={false}
                 />
                 <XAxis
                   type="number"
-                  tick={{ fill: "#94a3b8", fontSize: isCompact ? 10 : 11 }}
-                  axisLine={{ stroke: "rgba(148, 163, 184, 0.25)" }}
+                  tick={{
+                    fill: "#94a3b8",
+                    fontSize: isCompact ? 10 : 11,
+                    fontFamily: "var(--font-jetbrains-mono), monospace",
+                  }}
+                  axisLine={{ stroke: "rgba(148, 163, 184, 0.2)" }}
                   tickLine={false}
                   tickFormatter={(v: number) => `${v > 0 ? "+" : ""}${v}%`}
                 />
@@ -215,17 +278,19 @@ export function RegimeStrip({ regime }: RegimeStripProps) {
                 />
                 <ReferenceLine
                   x={0}
-                  stroke="rgba(148, 163, 184, 0.45)"
+                  stroke="rgba(148, 163, 184, 0.4)"
                   strokeWidth={1.2}
                 />
                 <Tooltip
-                  cursor={{ fill: "rgba(255, 255, 255, 0.04)" }}
+                  cursor={{ fill: "rgba(255, 255, 255, 0.035)" }}
                   contentStyle={{
-                    backgroundColor: "#0f172a",
-                    borderColor: "rgba(255, 255, 255, 0.14)",
-                    borderRadius: "10px",
-                    fontSize: "12px",
+                    backgroundColor: "#0a1020",
+                    borderColor: "rgba(255, 255, 255, 0.12)",
+                    borderRadius: "12px",
+                    fontSize: "11px",
+                    fontFamily: "var(--font-jetbrains-mono), monospace",
                     color: "#f1f5f9",
+                    boxShadow: "0 12px 32px rgba(0, 0, 0, 0.55)",
                   }}
                   formatter={(value, _name, item) => {
                     const num =
@@ -245,13 +310,13 @@ export function RegimeStrip({ regime }: RegimeStripProps) {
                 />
                 <Bar
                   dataKey="rs20dPct"
-                  radius={[0, 4, 4, 0]}
+                  radius={[4, 4, 4, 4]}
                   barSize={isCompact ? 14 : 18}
                 >
                   {chartData.map((entry) => (
                     <Cell
                       key={entry.fullName}
-                      fill={getBarColor(entry.status)}
+                      fill={getBarGradientUrl(entry.status, entry.rs20dPct)}
                     />
                   ))}
                 </Bar>

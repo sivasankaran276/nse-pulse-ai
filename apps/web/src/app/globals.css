@@ -1,37 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --background: #090d16;
+  --background: #060912;
   --foreground: #f1f5f9;
+  --surface: rgba(13, 19, 34, 0.8);
+  --emerald-accent: #10b981;
+  --rose-accent: #f43f5e;
+  --cyan-accent: #38bdf8;
+  --amber-accent: #f59e0b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
-  background-color: #090d16;
+  background-color: #060912;
   color: #f1f5f9;
 }
 
 body {
   overflow-x: hidden;
-  background-color: #090d16;
+  background-color: #060912;
   background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(16, 185, 129, 0.08), transparent 65%),
-    radial-gradient(ellipse 60% 35% at 85% 0%, rgba(56, 189, 248, 0.06), transparent 60%);
+    radial-gradient(ellipse 75% 42% at 24% -10%, rgba(6, 182, 212, 0.08), transparent 62%),
+    radial-gradient(ellipse 70% 40% at 78% -8%, rgba(99, 102, 241, 0.08), transparent 60%);
   background-attachment: fixed;
   color: #f1f5f9;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #263247 #090d16;
+  scrollbar-color: #1e293b #060912;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -41,4 +46,30 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@keyframes terminal-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.025) 0%,
+    rgba(148, 163, 184, 0.095) 50%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  background-size: 200% 100%;
+  animation: terminal-shimmer 1.75s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+  }
 }

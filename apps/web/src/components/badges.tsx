@@ -13,21 +13,30 @@ import {
 
 export function MomentumBadge({ status }: { status: MomentumStatus }) {
   const styles: Record<MomentumStatus, string> = {
-    ACTIVE: "border-emerald-400/35 bg-emerald-500/15 text-emerald-300",
-    LEADING: "border-emerald-400/35 bg-emerald-500/15 text-emerald-300",
-    IMPROVING: "border-sky-400/35 bg-sky-500/12 text-sky-300",
-    WEAKENING: "border-amber-400/35 bg-amber-500/12 text-amber-300",
-    FLAT_FILTERED: "border-white/10 bg-white/[0.04] text-slate-400",
-    LAGGING: "border-white/10 bg-white/[0.03] text-slate-400",
-    NEUTRAL: "border-white/10 bg-white/[0.04] text-slate-400",
+    ACTIVE:
+      "border-[#10b981]/40 bg-[#10b981]/14 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.14)]",
+    LEADING:
+      "border-[#10b981]/40 bg-[#10b981]/14 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.14)]",
+    IMPROVING:
+      "border-[#38bdf8]/40 bg-[#38bdf8]/12 text-[#7dd3fc]",
+    WEAKENING:
+      "border-[#f59e0b]/40 bg-[#f59e0b]/12 text-amber-300",
+    FLAT_FILTERED: "border-white/[0.08] bg-white/[0.03] text-slate-400",
+    LAGGING: "border-white/[0.08] bg-white/[0.025] text-slate-500",
+    NEUTRAL: "border-white/[0.08] bg-white/[0.03] text-slate-400",
   };
+
+  const isGlowing = status === "ACTIVE" || status === "LEADING";
 
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium tracking-wider uppercase whitespace-nowrap ${styles[status]}`}
     >
-      {status === "ACTIVE" || status === "LEADING" ? (
-        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]" />
+      {isGlowing ? (
+        <span className="relative flex h-1.5 w-1.5">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10b981] opacity-75" />
+          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#10b981] shadow-[0_0_8px_rgba(16,185,129,0.95)]" />
+        </span>
       ) : null}
       {status.replace("_", " ")}
     </span>
@@ -36,10 +45,10 @@ export function MomentumBadge({ status }: { status: MomentumStatus }) {
 
 export function PolarityBadge({ polarity }: { polarity: CatalystPolarity }) {
   const styles: Record<CatalystPolarity, string> = {
-    BULLISH: "border-emerald-400/35 bg-emerald-500/15 text-emerald-300",
-    BEARISH: "border-rose-400/35 bg-rose-500/15 text-rose-300",
-    LOSS_RISK: "border-rose-400/50 bg-rose-500/20 text-rose-200",
-    NEUTRAL: "border-white/10 bg-white/[0.05] text-slate-400",
+    BULLISH: "border-[#10b981]/40 bg-[#10b981]/14 text-emerald-300",
+    BEARISH: "border-[#f43f5e]/40 bg-[#f43f5e]/14 text-rose-300",
+    LOSS_RISK: "border-[#f43f5e]/55 bg-[#f43f5e]/20 text-rose-200",
+    NEUTRAL: "border-white/[0.08] bg-white/[0.04] text-slate-400",
   };
 
   return (
@@ -57,9 +66,9 @@ export function DirectionBadge({
   direction: PredictionDirection;
 }) {
   const styles: Record<PredictionDirection, string> = {
-    BULLISH: "border-emerald-400/30 bg-emerald-500/12 text-emerald-300",
-    BEARISH: "border-rose-400/30 bg-rose-500/12 text-rose-300",
-    NEUTRAL: "border-white/10 bg-white/[0.05] text-slate-300",
+    BULLISH: "border-[#10b981]/35 bg-[#10b981]/12 text-emerald-300",
+    BEARISH: "border-[#f43f5e]/35 bg-[#f43f5e]/12 text-rose-300",
+    NEUTRAL: "border-white/[0.08] bg-white/[0.04] text-slate-400",
   };
 
   return (
@@ -73,9 +82,9 @@ export function DirectionBadge({
 
 export function HorizonBadge({ horizon }: { horizon: HorizonLabel }) {
   const styles: Record<HorizonLabel, string> = {
-    INTRADAY: "border-amber-400/35 bg-amber-500/12 text-amber-300",
-    LONG_TERM: "border-sky-400/35 bg-sky-500/12 text-sky-300",
-    SWING: "border-violet-400/35 bg-violet-500/12 text-violet-300",
+    INTRADAY: "border-[#f59e0b]/40 bg-[#f59e0b]/12 text-amber-300",
+    LONG_TERM: "border-[#38bdf8]/40 bg-[#38bdf8]/12 text-[#7dd3fc]",
+    SWING: "border-indigo-400/40 bg-indigo-500/12 text-indigo-300",
   };
 
   return (
@@ -90,22 +99,22 @@ export function HorizonBadge({ horizon }: { horizon: HorizonLabel }) {
 export function TechTierBadge({ tier }: { tier: TechTier }) {
   if (tier === "CORE_CYBERSECURITY") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-md border border-cyan-400/45 bg-cyan-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-cyan-200 uppercase whitespace-nowrap">
-        <ShieldAlert className="h-2.5 w-2.5 text-cyan-300" />
+      <span className="inline-flex items-center gap-1 rounded-md border border-[#38bdf8]/45 bg-[#38bdf8]/12 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[#7dd3fc] uppercase whitespace-nowrap shadow-[0_0_10px_rgba(56,189,248,0.12)]">
+        <ShieldAlert className="h-2.5 w-2.5 text-[#38bdf8]" />
         Core Cyber
       </span>
     );
   }
   if (tier === "HYBRID_IT_CYBER") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-md border border-indigo-400/40 bg-indigo-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-indigo-200 uppercase whitespace-nowrap">
+      <span className="inline-flex items-center gap-1 rounded-md border border-indigo-400/40 bg-indigo-500/14 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-indigo-200 uppercase whitespace-nowrap">
         <Shield className="h-2.5 w-2.5 text-indigo-300" />
         Hybrid IT+Cyber
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] font-medium tracking-wider text-slate-500 uppercase whitespace-nowrap">
+    <span className="inline-flex items-center rounded-md border border-white/[0.08] bg-white/[0.025] px-1.5 py-0.5 font-mono text-[10px] font-medium tracking-wider text-slate-500 uppercase whitespace-nowrap">
       Non-Tech
     </span>
   );
@@ -131,8 +140,8 @@ export function TradeSuggestionBadge({
 
   if (allowed && suggestion === "BUY") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-md border border-emerald-400/55 bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-emerald-200 uppercase shadow-[0_0_12px_rgba(16,185,129,0.2)] whitespace-nowrap">
-        <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+      <span className="inline-flex items-center gap-1.5 rounded-md border border-[#10b981]/55 bg-[#10b981]/18 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-emerald-200 uppercase shadow-[0_0_14px_rgba(16,185,129,0.22)] whitespace-nowrap">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#10b981] shadow-[0_0_6px_rgba(16,185,129,0.95)]" />
         BUY
       </span>
     );
@@ -140,8 +149,8 @@ export function TradeSuggestionBadge({
 
   if (allowed && suggestion === "SELL") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-md border border-rose-400/55 bg-rose-500/20 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-rose-200 uppercase shadow-[0_0_12px_rgba(244,63,94,0.2)] whitespace-nowrap">
-        <span className="h-1.5 w-1.5 rounded-full bg-rose-300" />
+      <span className="inline-flex items-center gap-1.5 rounded-md border border-[#f43f5e]/55 bg-[#f43f5e]/18 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-rose-200 uppercase shadow-[0_0_14px_rgba(244,63,94,0.22)] whitespace-nowrap">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#f43f5e] shadow-[0_0_6px_rgba(244,63,94,0.95)]" />
         SELL
       </span>
     );
@@ -156,7 +165,7 @@ export function TradeSuggestionBadge({
             ? "Non-Tech stock — Monitor Only under Phase 8 policy"
             : "Price ≥ ₹500 — Monitor Only under Phase 8 policy"
       }
-      className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] font-normal tracking-wide text-slate-400 whitespace-nowrap"
+      className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-white/[0.025] px-1.5 py-0.5 font-mono text-[10px] font-normal tracking-wide text-slate-500 whitespace-nowrap"
     >
       <Eye className="h-2.5 w-2.5 text-slate-500" />
       Monitor Only

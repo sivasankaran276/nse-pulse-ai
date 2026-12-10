@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import {
   Activity,
   ArrowUpRight,
@@ -66,7 +66,7 @@ function ReversalBiasBadge({
 }) {
   if (bias === "BULLISH") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-md border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-300 uppercase whitespace-nowrap">
+      <span className="inline-flex items-center gap-1 rounded-md border border-[#10b981]/40 bg-[#10b981]/14 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-300 uppercase whitespace-nowrap">
         <TrendingUp className="h-3 w-3" />
         Bullish &middot; {patternName}
       </span>
@@ -74,14 +74,14 @@ function ReversalBiasBadge({
   }
   if (bias === "BEARISH") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-md border border-rose-400/40 bg-rose-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-rose-300 uppercase whitespace-nowrap">
+      <span className="inline-flex items-center gap-1 rounded-md border border-[#f43f5e]/40 bg-[#f43f5e]/14 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-rose-300 uppercase whitespace-nowrap">
         <TrendingDown className="h-3 w-3" />
         Bearish &middot; {patternName}
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-slate-300 uppercase whitespace-nowrap">
+    <span className="inline-flex items-center gap-1 rounded-md border border-white/[0.12] bg-white/[0.05] px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-slate-300 uppercase whitespace-nowrap">
       Neutral &middot; {patternName}
     </span>
   );
@@ -99,11 +99,15 @@ function MiniCandlestickChart({
   patternBias: PatternBias;
 }) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const rawUid = useId();
+  const uid = rawUid.replace(/[^a-zA-Z0-9_-]/g, "");
+  const glowFilterId = `candle-glow-${uid}`;
+  const bandGradId = `candle-band-${uid}`;
 
   const width = 360;
-  const height = 112;
+  const height = 118;
   const padLeft = 8;
-  const padRight = 50;
+  const padRight = 52;
   const padTop = 12;
   const padBottom = 14;
   const plotW = width - padLeft - padRight;
@@ -114,7 +118,7 @@ function MiniCandlestickChart({
     const highs = candles.map((c) => c.high);
     const lo = Math.min(...lows);
     const hi = Math.max(...highs);
-    const pad = Math.max((hi - lo) * 0.1, lo * 0.001, 0.05);
+    const pad = Math.max((hi - lo) * 0.12, lo * 0.001, 0.05);
 
     const matchIdx = candles.findIndex(
       (c) => c.timestamp_utc === detectedAtUtc
@@ -138,39 +142,81 @@ function MiniCandlestickChart({
 
   const count = Math.max(candles.length, 1);
   const stepX = plotW / count;
-  const bodyW = Math.max(4, Math.min(11, stepX * 0.62));
+  const bodyW = Math.max(4.5, Math.min(11.5, stepX * 0.62));
 
   const accentStroke =
     patternBias === "BULLISH"
-      ? "#34d399"
+      ? "#10b981"
       : patternBias === "BEARISH"
-        ? "#fb7185"
+        ? "#f43f5e"
         : "#38bdf8";
-  const accentFill =
-    patternBias === "BULLISH"
-      ? "rgba(52, 211, 153, 0.16)"
-      : patternBias === "BEARISH"
-        ? "rgba(251, 113, 133, 0.16)"
-        : "rgba(56, 189, 248, 0.16)";
 
   const activeCandle =
     hoveredIdx !== null ? candles[hoveredIdx] : candles[detectedIdx];
   const activeLabel =
     hoveredIdx !== null ? "Inspected bar" : "Detected pattern bar";
 
-  const midPrice = (minPrice + maxPrice) / 2;
+  const priceLevels = [
+    maxPrice,
+    minPrice + span * 0.66,
+    minPrice + span * 0.33,
+    minPrice,
+  ];
+
+  const startIdx =
+    isTwoCandle && detectedIdx > 0 ? detectedIdx - 1 : detectedIdx;
+  const bandX = padLeft + startIdx * stepX;
+  const bandW = (isTwoCandle && detectedIdx > 0 ? 2 : 1) * stepX;
 
   return (
-    <div className="mt-3 rounded-xl border border-white/[0.07] bg-[#080d18] p-2.5">
+    <div className="mt-3 rounded-xl border border-white/[0.07] bg-[#060912] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
       <svg
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label={`OHLC candlestick chart highlighting ${patternName}`}
-        className="h-28 w-full select-none"
+        className="h-[116px] w-full select-none"
         onMouseLeave={() => setHoveredIdx(null)}
       >
-        {/* Horizontal Gridlines & Right Price Axis */}
-        {[maxPrice, midPrice, minPrice].map((lvl, idx) => {
+        <defs>
+          <filter
+            id={glowFilterId}
+            x="-45%"
+            y="-45%"
+            width="190%"
+            height="190%"
+          >
+            <feGaussianBlur stdDeviation="2.6" result="coloredBlur" />
+            <feMerge>
+              <feMergeNode in="coloredBlur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id={bandGradId} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={accentStroke} stopOpacity={0.22} />
+            <stop offset="50%" stopColor={accentStroke} stopOpacity={0.12} />
+            <stop offset="100%" stopColor={accentStroke} stopOpacity={0.03} />
+          </linearGradient>
+        </defs>
+
+        {/* Subtle Dark Vertical Gridlines */}
+        {candles.map((c, idx) => {
+          if (idx === 0 || idx % 3 !== 0) return null;
+          const x = padLeft + idx * stepX;
+          return (
+            <line
+              key={`vg-${c.timestamp_utc}-${idx}`}
+              x1={x}
+              x2={x}
+              y1={padTop}
+              y2={padTop + plotH}
+              stroke="rgba(148, 163, 184, 0.06)"
+              strokeDasharray="2 4"
+            />
+          );
+        })}
+
+        {/* Subtle Dark Horizontal Gridlines & Right Price Axis */}
+        {priceLevels.map((lvl, idx) => {
           const y = priceToY(lvl);
           return (
             <g key={idx}>
@@ -179,15 +225,15 @@ function MiniCandlestickChart({
                 x2={width - padRight}
                 y1={y}
                 y2={y}
-                stroke="rgba(148, 163, 184, 0.14)"
+                stroke="rgba(148, 163, 184, 0.09)"
                 strokeDasharray="2 3"
               />
               <text
-                x={width - padRight + 4}
+                x={width - padRight + 5}
                 y={y + 3}
                 fill="#64748b"
                 fontSize="8.5"
-                fontFamily="monospace"
+                fontFamily="var(--font-jetbrains-mono), monospace"
               >
                 {lvl.toFixed(1)}
               </text>
@@ -195,28 +241,20 @@ function MiniCandlestickChart({
           );
         })}
 
-        {/* Highlight Band for Detected Pattern Candle (1 or 2 candles) */}
-        {(() => {
-          const startIdx =
-            isTwoCandle && detectedIdx > 0 ? detectedIdx - 1 : detectedIdx;
-          const bandX = padLeft + startIdx * stepX;
-          const bandW = (isTwoCandle && detectedIdx > 0 ? 2 : 1) * stepX;
-          return (
-            <rect
-              x={bandX}
-              y={padTop - 4}
-              width={bandW}
-              height={plotH + 8}
-              rx={4}
-              fill={accentFill}
-              stroke={accentStroke}
-              strokeOpacity={0.55}
-              strokeWidth={1}
-            />
-          );
-        })()}
+        {/* Soft Glowing Aura Band Behind Detected Pattern Candle(s) */}
+        <rect
+          x={bandX}
+          y={padTop - 4}
+          width={bandW}
+          height={plotH + 8}
+          rx={5}
+          fill={`url(#${bandGradId})`}
+          stroke={accentStroke}
+          strokeOpacity={0.48}
+          strokeWidth={1}
+        />
 
-        {/* Candles */}
+        {/* OHLC Candles */}
         {candles.map((c, idx) => {
           const cx = padLeft + idx * stepX + stepX / 2;
           const yHigh = priceToY(c.high);
@@ -228,8 +266,8 @@ function MiniCandlestickChart({
           const isHovered = idx === hoveredIdx;
 
           const bodyTop = Math.min(yOpen, yClose);
-          const bodyHeight = Math.max(1.8, Math.abs(yClose - yOpen));
-          const color = isUp ? "#34d399" : "#fb7185";
+          const bodyHeight = Math.max(2, Math.abs(yClose - yOpen));
+          const color = isUp ? "#10b981" : "#f43f5e";
 
           return (
             <g
@@ -246,14 +284,14 @@ function MiniCandlestickChart({
                 fill="transparent"
               />
 
-              {/* Hover guide line */}
+              {/* Hover crosshair guide line */}
               {isHovered ? (
                 <line
                   x1={cx}
                   x2={cx}
                   y1={padTop}
                   y2={padTop + plotH}
-                  stroke="rgba(226, 232, 240, 0.25)"
+                  stroke="rgba(226, 232, 240, 0.28)"
                   strokeDasharray="2 2"
                 />
               ) : null}
@@ -265,7 +303,8 @@ function MiniCandlestickChart({
                 y1={yHigh}
                 y2={yLow}
                 stroke={color}
-                strokeWidth={isDetected ? 1.8 : 1.2}
+                strokeWidth={isDetected ? 1.9 : 1.2}
+                filter={isDetected ? `url(#${glowFilterId})` : undefined}
               />
 
               {/* Open-Close Body */}
@@ -274,14 +313,15 @@ function MiniCandlestickChart({
                 y={bodyTop}
                 width={bodyW}
                 height={bodyHeight}
-                rx={1}
+                rx={1.2}
                 fill={color}
                 fillOpacity={isDetected ? 1 : 0.85}
-                stroke={isDetected ? "#ffffff" : "none"}
+                stroke={isDetected ? "#f8fafc" : "none"}
                 strokeWidth={isDetected ? 0.9 : 0}
+                filter={isDetected ? `url(#${glowFilterId})` : undefined}
               />
 
-              {/* Marker Dot Above/Below Detected Candle */}
+              {/* Soft Glowing Beacon Dot Above/Below Detected Candle */}
               {isDetected ? (
                 <circle
                   cx={cx}
@@ -290,8 +330,9 @@ function MiniCandlestickChart({
                       ? Math.min(height - 5, yLow + 6)
                       : Math.max(5, yHigh - 6)
                   }
-                  r={3}
+                  r={3.2}
                   fill={accentStroke}
+                  filter={`url(#${glowFilterId})`}
                 />
               ) : null}
             </g>
@@ -307,10 +348,10 @@ function MiniCandlestickChart({
           </span>
           <div className="flex flex-wrap items-center gap-2">
             <span>O {activeCandle.open.toFixed(2)}</span>
-            <span className="text-emerald-300/90">
+            <span className="text-emerald-300">
               H {activeCandle.high.toFixed(2)}
             </span>
-            <span className="text-rose-300/90">
+            <span className="text-rose-300">
               L {activeCandle.low.toFixed(2)}
             </span>
             <span className="font-semibold text-slate-100">
@@ -360,7 +401,9 @@ export function LiveCandlestickPanel({
       setSecondsLeft(AUTO_REFRESH_INTERVAL_SEC);
     } catch (err) {
       setScanError(
-        err instanceof Error ? err.message : "Failed to refresh candlestick scan"
+        err instanceof Error
+          ? err.message
+          : "Failed to refresh candlestick scan"
       );
     } finally {
       setScanning(false);
@@ -424,7 +467,10 @@ export function LiveCandlestickPanel({
     };
     for (const sig of timeframeSignals) {
       for (const pill of PATTERN_FILTER_PILLS) {
-        if (pill.id !== "ALL" && matchesPatternFilter(sig.pattern_name, pill.id)) {
+        if (
+          pill.id !== "ALL" &&
+          matchesPatternFilter(sig.pattern_name, pill.id)
+        ) {
           counts[pill.id] += 1;
         }
       }
@@ -435,18 +481,20 @@ export function LiveCandlestickPanel({
   return (
     <section
       id="section-candlesticks"
-      className="scroll-mt-32 rounded-2xl border border-white/10 bg-slate-900/55 p-4 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md sm:p-5"
+      className="scroll-mt-32 rounded-2xl border border-white/[0.07] bg-[#0d1322]/80 p-4 shadow-[0_12px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl sm:p-5"
     >
       {/* Header & Live Auto-Refresh Controls */}
-      <div className="mb-3.5 flex flex-col gap-3 border-b border-white/10 pb-3.5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex items-center gap-2">
-          <CandlestickChart className="h-4 w-4 shrink-0 text-emerald-400" />
+      <div className="mb-4 flex flex-col gap-3 border-b border-white/[0.06] pb-3.5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#10b981]/30 bg-[#10b981]/12 text-[#10b981]">
+            <CandlestickChart className="h-4 w-4" />
+          </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-sm font-semibold tracking-tight text-slate-100 sm:text-[15px]">
+              <h2 className="text-sm font-semibold tracking-tight text-slate-50 sm:text-[15px]">
                 Panel 6 &mdash; Live Intraday Candlestick Pattern Scanner
               </h2>
-              <span className="rounded border border-sky-400/30 bg-sky-500/12 px-1.5 py-0.5 font-mono text-[10px] text-sky-300 tabular-nums">
+              <span className="rounded-md border border-[#38bdf8]/35 bg-[#38bdf8]/12 px-2 py-0.5 font-mono text-[10px] text-[#7dd3fc] tabular-nums">
                 {data.supported_patterns.length} Detectors Active
               </span>
             </div>
@@ -459,24 +507,23 @@ export function LiveCandlestickPanel({
           </div>
         </div>
 
-        {/* Timeframe Toggle + 60s Live Auto-Refresh Toggle + Manual Scan */}
+        {/* Crisp Segmented Timeframe (5m / 15m) + 60s Live Auto-Refresh + Manual Scan */}
         <div className="flex flex-wrap items-center gap-2">
-          {/* 5m / 15m Timeframe Segmented Control */}
           <div
             role="group"
             aria-label="Candlestick timeframe"
-            className="inline-flex rounded-xl border border-white/10 bg-[#0c1220] p-0.5 font-mono text-xs"
+            className="inline-flex rounded-xl border border-white/[0.08] bg-[#070b15] p-0.5 font-mono text-xs"
           >
-            {(["15m", "5m"] as const).map((tf) => {
+            {(["5m", "15m"] as const).map((tf) => {
               const active = timeframe === tf;
               return (
                 <button
                   key={tf}
                   type="button"
                   onClick={() => setTimeframe(tf)}
-                  className={`min-h-[34px] rounded-lg px-3 py-1 transition tabular-nums ${
+                  className={`min-h-[34px] rounded-lg px-3 py-1 transition-all duration-200 tabular-nums ${
                     active
-                      ? "bg-emerald-500/20 font-semibold text-emerald-200 ring-1 ring-emerald-400/35"
+                      ? "bg-[#38bdf8]/18 font-semibold text-[#7dd3fc] ring-1 ring-[#38bdf8]/45 shadow-[0_0_12px_rgba(56,189,248,0.16)]"
                       : "text-slate-400 hover:text-slate-200"
                   }`}
                 >
@@ -489,7 +536,6 @@ export function LiveCandlestickPanel({
             })}
           </div>
 
-          {/* 60s Live Auto-Refresh Toggle */}
           <button
             type="button"
             onClick={() => {
@@ -497,37 +543,38 @@ export function LiveCandlestickPanel({
               setSecondsLeft(AUTO_REFRESH_INTERVAL_SEC);
             }}
             aria-pressed={autoRefresh}
-            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1 font-mono text-xs transition tabular-nums ${
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1 font-mono text-xs transition-all duration-200 tabular-nums ${
               autoRefresh
-                ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-200"
-                : "border-white/10 bg-[#0c1220] text-slate-400 hover:text-slate-200"
+                ? "border-[#10b981]/40 bg-[#10b981]/14 text-emerald-200"
+                : "border-white/[0.08] bg-[#070b15] text-slate-400 hover:text-slate-200"
             }`}
           >
             <Radio
               className={`h-3.5 w-3.5 ${
-                autoRefresh ? "animate-pulse text-emerald-400" : "text-slate-500"
+                autoRefresh ? "animate-pulse text-[#10b981]" : "text-slate-500"
               }`}
             />
-            <span>{autoRefresh ? `Auto 60s (${secondsLeft}s)` : "Auto Off"}</span>
+            <span>
+              {autoRefresh ? `Auto 60s (${secondsLeft}s)` : "Auto Off"}
+            </span>
           </button>
 
-          {/* Manual Scan Button */}
           <button
             type="button"
             onClick={() => void runLiveRefresh()}
             disabled={scanning}
             aria-label="Refresh candlestick scanner now"
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-1 font-mono text-xs text-slate-200 transition hover:border-white/20 hover:bg-white/10 disabled:opacity-50"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-1 font-mono text-xs text-slate-200 transition-all duration-200 hover:border-white/[0.16] hover:bg-white/[0.08] disabled:opacity-50"
           >
             <RefreshCw
-              className={`h-3.5 w-3.5 ${scanning ? "animate-spin" : ""}`}
+              className={`h-3.5 w-3.5 ${scanning ? "animate-spin text-[#38bdf8]" : ""}`}
             />
             <span>Scan</span>
           </button>
         </div>
       </div>
 
-      {/* Pattern Filter Pills */}
+      {/* Crisp Pattern Filter Pills */}
       <div className="mb-4 flex flex-wrap items-center gap-1.5">
         {PATTERN_FILTER_PILLS.map((pill) => {
           const active = patternFilter === pill.id;
@@ -537,10 +584,10 @@ export function LiveCandlestickPanel({
               key={pill.id}
               type="button"
               onClick={() => setPatternFilter(pill.id)}
-              className={`min-h-[34px] rounded-full border px-3 py-1 font-mono text-[11px] transition tabular-nums ${
+              className={`min-h-[34px] rounded-full border px-3 py-1 font-mono text-[11px] transition-all duration-200 tabular-nums ${
                 active
-                  ? "border-sky-400/45 bg-sky-500/18 font-semibold text-sky-200"
-                  : "border-white/10 bg-[#0c1220]/85 text-slate-400 hover:border-white/20 hover:text-slate-200"
+                  ? "border-[#38bdf8]/50 bg-[#38bdf8]/16 font-semibold text-[#7dd3fc] shadow-[0_0_14px_rgba(56,189,248,0.18)]"
+                  : "border-white/[0.08] bg-[#070b15]/85 text-slate-400 hover:border-white/[0.16] hover:text-slate-200"
               }`}
             >
               {pill.label}{" "}
@@ -551,14 +598,14 @@ export function LiveCandlestickPanel({
       </div>
 
       {scanError ? (
-        <div className="mb-3 rounded-xl border border-rose-400/35 bg-rose-500/10 px-3 py-2 font-mono text-xs text-rose-200">
+        <div className="mb-3 rounded-xl border border-[#f43f5e]/35 bg-[#f43f5e]/10 px-3 py-2 font-mono text-xs text-rose-200">
           Scanner refresh error: {scanError}
         </div>
       ) : null}
 
       {/* Signal Cards Grid */}
       {visibleSignals.length === 0 ? (
-        <div className="rounded-xl border border-white/[0.07] bg-[#0c1220]/70 py-10 text-center text-xs text-slate-400">
+        <div className="rounded-xl border border-white/[0.07] bg-[#070b15]/75 py-10 text-center text-xs text-slate-400">
           No <span className="font-mono text-slate-200">{patternFilter}</span>{" "}
           patterns detected on the{" "}
           <span className="font-mono text-slate-200">{timeframe}</span>{" "}
@@ -574,7 +621,7 @@ export function LiveCandlestickPanel({
             return (
               <article
                 key={`${sig.nse_ticker}-${sig.timeframe}-${sig.pattern_name}-${sig.detected_at_utc}`}
-                className="rounded-xl border border-white/10 bg-[#0c1220]/90 p-3.5 transition hover:border-white/20"
+                className="rounded-xl border border-white/[0.07] bg-[#090f1d]/90 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-200 hover:border-white/[0.15]"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -582,7 +629,7 @@ export function LiveCandlestickPanel({
                       <button
                         type="button"
                         onClick={() => onSelectTicker(sig.nse_ticker)}
-                        className="inline-flex items-center gap-0.5 font-mono text-sm font-semibold text-slate-100 hover:text-sky-300"
+                        className="inline-flex items-center gap-0.5 font-mono text-sm font-bold text-slate-50 transition-colors hover:text-[#38bdf8]"
                       >
                         {sig.nse_ticker}
                         <ArrowUpRight className="h-3 w-3 text-slate-500" />
@@ -594,7 +641,7 @@ export function LiveCandlestickPanel({
                         isActionable={sig.is_actionable_under_500}
                       />
                       <TechTierBadge tier={sig.tech_tier} />
-                      <span className="rounded border border-white/10 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
+                      <span className="rounded border border-white/[0.08] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
                         {sig.timeframe}
                       </span>
                       <ReversalBiasBadge
@@ -602,34 +649,36 @@ export function LiveCandlestickPanel({
                         patternName={sig.pattern_name}
                       />
                     </div>
-                    <p className="mt-0.5 truncate text-[11px] text-slate-400">
+                    <p className="mt-1 truncate text-[11px] text-slate-400">
                       {sig.company_name}
                     </p>
                   </div>
 
                   <div className="shrink-0 text-right font-mono tabular-nums">
-                    <div className="text-sm font-semibold text-slate-100">
+                    <div className="text-base font-bold tracking-tight text-slate-50">
                       {formatInr(sig.last_price)}
                     </div>
                     <div className="flex items-center justify-end gap-1 text-[10px] text-slate-400">
-                      <Activity className="h-2.5 w-2.5 text-sky-400" />
+                      <Activity className="h-2.5 w-2.5 text-[#38bdf8]" />
                       <span>Conf {formatPct(sig.confidence, 0)}</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Confidence Progress Strip */}
-                <div className="mt-2.5 flex items-center gap-2 font-mono text-[10px] text-slate-400 tabular-nums">
-                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800">
+                {/* Gradient Confidence Progress Strip */}
+                <div className="mt-3 flex items-center gap-2.5 font-mono text-[10px] text-slate-400 tabular-nums">
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06] ring-1 ring-white/[0.05]">
                     <div
-                      className={`h-full rounded-full ${
+                      className={`h-full rounded-full bg-gradient-to-r ${
                         isBull
-                          ? "bg-emerald-400"
+                          ? "from-[#059669] via-[#10b981] to-teal-300"
                           : isBear
-                            ? "bg-rose-400"
-                            : "bg-sky-400"
+                            ? "from-rose-600 via-[#f43f5e] to-pink-300"
+                            : "from-indigo-500 to-[#38bdf8]"
                       }`}
-                      style={{ width: `${Math.min(100, Math.max(8, confPct))}%` }}
+                      style={{
+                        width: `${Math.min(100, Math.max(8, confPct))}%`,
+                      }}
                     />
                   </div>
                   <span>Detected {formatIstTime(sig.detected_at_utc)}</span>

@@ -38,51 +38,53 @@ function RangeMeter({ item }: { item: IntradayStockBoundsItem }) {
   const highQ50Pos = toPercent(item.pred_high);
 
   return (
-    <div className="mt-3.5">
-      {/* Refined Horizontal High/Low Range Meter */}
-      <div className="relative h-3 w-full rounded-full bg-slate-800/90 ring-1 ring-white/10">
+    <div className="mt-4">
+      {/* Sleek Gradient Range Meter with Crisp White Open Anchor Marker */}
+      <div className="relative h-3 w-full rounded-full bg-[#060912] ring-1 ring-white/[0.08]">
         {/* Calibrated 80% [q10, q90] outer interval */}
-        <div className="absolute inset-0 rounded-full bg-gradient-to-r from-rose-500/20 via-slate-700/15 to-emerald-500/20" />
+        <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#f43f5e]/18 via-slate-700/12 to-[#10b981]/18" />
 
-        {/* Median [q50 Low -> Open] band */}
+        {/* Median [q50 Low -> Open] gradient band */}
         <div
-          className="absolute top-0.5 bottom-0.5 rounded-l-full bg-gradient-to-r from-rose-500/80 to-rose-400/65"
+          className="absolute top-0.5 bottom-0.5 rounded-l-full bg-gradient-to-r from-[#f43f5e] via-rose-400/85 to-rose-400/55"
           style={{
             left: `${lowQ50Pos}%`,
             width: `${Math.max(0, openPos - lowQ50Pos)}%`,
           }}
         />
 
-        {/* Median [Open -> q50 High] band */}
+        {/* Median [Open -> q50 High] gradient band */}
         <div
-          className="absolute top-0.5 bottom-0.5 rounded-r-full bg-gradient-to-r from-emerald-400/70 to-emerald-500/85"
+          className="absolute top-0.5 bottom-0.5 rounded-r-full bg-gradient-to-r from-emerald-400/55 via-[#10b981]/90 to-[#10b981]"
           style={{
             left: `${openPos}%`,
             width: `${Math.max(0, highQ50Pos - openPos)}%`,
           }}
         />
 
-        {/* Reference Open anchor pin */}
+        {/* Crisp White Reference Open Anchor Pin + Marker Dot */}
         <div
-          className="absolute -top-1 -bottom-1 w-0.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.85)]"
+          className="absolute -top-1 -bottom-1 w-0.5 -translate-x-1/2 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.95)]"
           style={{ left: `${openPos}%` }}
           title={`Reference Open: ${formatInr(item.reference_open_price)}`}
-        />
+        >
+          <span className="absolute top-1/2 left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#060912] bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)]" />
+        </div>
       </div>
 
-      {/* Crisp Low / Open / High Numeric Callouts */}
-      <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-2 font-mono text-[10px] tabular-nums">
+      {/* Large Readable Low / Open / High JetBrains Mono Callouts */}
+      <div className="mt-3.5 grid grid-cols-3 gap-1.5 rounded-xl border border-white/[0.06] bg-[#060912]/75 px-2.5 py-2.5 font-mono tabular-nums">
         <div className="min-w-0">
           <span className="block text-[9px] tracking-wider text-slate-500 uppercase">
             Low q50
           </span>
-          <div className="mt-0.5 truncate text-xs font-semibold text-rose-300">
+          <div className="mt-0.5 truncate text-[13px] font-semibold text-rose-300">
             {formatInr(item.pred_low)}
           </div>
           <div className="truncate text-[10px] text-slate-500">
             q10 {formatInr(item.pred_low_q10)}
           </div>
-          <div className="text-[10px] text-rose-400/80">
+          <div className="text-[10px] font-medium text-[#f43f5e]">
             {formatSignedPct(item.low_return_quantiles.q50, 1)}
           </div>
         </div>
@@ -91,10 +93,10 @@ function RangeMeter({ item }: { item: IntradayStockBoundsItem }) {
           <span className="block text-[9px] tracking-wider text-slate-500 uppercase">
             Ref Open
           </span>
-          <div className="mt-0.5 truncate text-xs font-semibold text-slate-100">
+          <div className="mt-0.5 truncate text-[13px] font-semibold text-slate-50">
             {formatInr(item.reference_open_price)}
           </div>
-          <div className="mt-0.5 text-[10px] text-slate-400">
+          <div className="mt-1 text-[10px] text-[#38bdf8]">
             Conf {formatPct(item.confidence, 0)}
           </div>
         </div>
@@ -103,13 +105,13 @@ function RangeMeter({ item }: { item: IntradayStockBoundsItem }) {
           <span className="block text-[9px] tracking-wider text-slate-500 uppercase">
             High q50
           </span>
-          <div className="mt-0.5 truncate text-xs font-semibold text-emerald-300">
+          <div className="mt-0.5 truncate text-[13px] font-semibold text-emerald-300">
             {formatInr(item.pred_high)}
           </div>
           <div className="truncate text-[10px] text-slate-500">
             q90 {formatInr(item.pred_high_q90)}
           </div>
-          <div className="text-[10px] text-emerald-400/80">
+          <div className="text-[10px] font-medium text-[#10b981]">
             {formatSignedPct(item.high_return_quantiles.q50, 1)}
           </div>
         </div>
@@ -170,23 +172,25 @@ export function IntradayBoundsGrid({
   return (
     <section
       id="section-ranges"
-      className="scroll-mt-32 rounded-2xl border border-white/10 bg-slate-900/55 p-4 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md sm:p-5"
+      className="scroll-mt-32 rounded-2xl border border-white/[0.07] bg-[#0d1322]/80 p-4 shadow-[0_12px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl sm:p-5"
     >
-      <div className="mb-4 flex flex-col gap-3 border-b border-white/10 pb-3.5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex items-center gap-2">
-          <BarChart3 className="h-4 w-4 shrink-0 text-sky-400" />
+      <div className="mb-4 flex flex-col gap-3 border-b border-white/[0.06] pb-3.5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#38bdf8]/30 bg-[#38bdf8]/12 text-[#38bdf8]">
+            <BarChart3 className="h-4 w-4" />
+          </div>
           <div>
-            <h2 className="text-sm font-semibold tracking-tight text-slate-100 sm:text-[15px]">
+            <h2 className="text-sm font-semibold tracking-tight text-slate-50 sm:text-[15px]">
               Panel 3 &mdash; Intraday Range Stock Cards (q10 / q50 / q90)
             </h2>
             <p className="text-xs text-slate-400">
               Outer track: 80% interval [q10, q90] &middot; Inner bar: median
-              [q50] &middot; White pin: Reference Open
+              [q50] &middot; White anchor: Reference Open
             </p>
           </div>
         </div>
 
-        {/* Mobile-friendly Search, Filter & Sort Toolbar */}
+        {/* Search, Direction Filter & Sort Toolbar */}
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
           <div className="relative flex-1 sm:flex-initial">
             <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
@@ -195,7 +199,7 @@ export function IntradayBoundsGrid({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search ticker or company..."
-              className="min-h-[42px] w-full rounded-xl border border-white/10 bg-[#0c1220] py-1.5 pr-8 pl-9 font-mono text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-400/60 focus:outline-none sm:min-h-[36px] sm:w-52"
+              className="min-h-[40px] w-full rounded-xl border border-white/[0.08] bg-[#070b15] py-1.5 pr-8 pl-9 font-mono text-xs text-slate-100 placeholder:text-slate-500 transition-colors focus:border-[#38bdf8]/60 focus:outline-none sm:min-h-[36px] sm:w-52"
             />
             {searchQuery ? (
               <button
@@ -210,15 +214,15 @@ export function IntradayBoundsGrid({
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="grid flex-1 grid-cols-4 rounded-xl border border-white/10 bg-[#0c1220] p-0.5 font-mono text-[10px] sm:inline-flex sm:flex-initial">
+            <div className="grid flex-1 grid-cols-4 rounded-xl border border-white/[0.08] bg-[#070b15] p-0.5 font-mono text-[10px] sm:inline-flex sm:flex-initial">
               {(["ALL", "BULLISH", "NEUTRAL", "BEARISH"] as const).map((dir) => (
                 <button
                   key={dir}
                   type="button"
                   onClick={() => setDirectionFilter(dir)}
-                  className={`min-h-[38px] rounded-lg px-2 py-1 transition sm:min-h-[30px] ${
+                  className={`min-h-[36px] rounded-lg px-2 py-1 transition-all duration-200 sm:min-h-[30px] ${
                     directionFilter === dir
-                      ? "bg-white/10 font-semibold text-slate-100"
+                      ? "bg-white/[0.11] font-semibold text-slate-100"
                       : "text-slate-400 hover:text-slate-200"
                   }`}
                 >
@@ -231,7 +235,7 @@ export function IntradayBoundsGrid({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
               aria-label="Sort stock cards"
-              className="min-h-[42px] rounded-xl border border-white/10 bg-[#0c1220] px-2.5 py-1.5 font-mono text-xs text-slate-200 focus:border-sky-400/60 focus:outline-none sm:min-h-[36px]"
+              className="min-h-[40px] rounded-xl border border-white/[0.08] bg-[#070b15] px-2.5 py-1.5 font-mono text-xs text-slate-200 focus:border-[#38bdf8]/60 focus:outline-none sm:min-h-[36px]"
             >
               <option value="range">Range %</option>
               <option value="confidence">Confidence</option>
@@ -252,14 +256,14 @@ export function IntradayBoundsGrid({
             <button
               type="button"
               onClick={onShowAllStocks}
-              className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] text-slate-300 transition hover:border-white/20 hover:bg-white/[0.08]"
+              className="rounded-lg border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] text-slate-300 transition-all duration-200 hover:border-white/[0.16] hover:bg-white/[0.08]"
             >
               Show All Stocks (incl. &ge; ₹500 &amp; Non-Tech as Monitor Only)
             </button>
           ) : null}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
           {filteredItems.map((item) => {
             const expectedRangePct =
               item.high_return_quantiles.q50 - item.low_return_quantiles.q50;
@@ -267,23 +271,14 @@ export function IntradayBoundsGrid({
             return (
               <article
                 key={item.nse_ticker}
-                className="rounded-xl border border-white/10 bg-[#0c1220]/90 p-3.5 transition hover:border-white/20"
+                className="rounded-xl border border-white/[0.07] bg-[#090f1d]/90 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-200 hover:border-white/[0.15]"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <h3 className="font-mono text-sm font-semibold text-slate-100">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-mono text-sm font-bold text-slate-50">
                         {item.nse_ticker}
                       </h3>
-                      <span
-                        className={`font-mono text-[11px] tabular-nums ${
-                          item.last_price < 500
-                            ? "text-emerald-300/90"
-                            : "text-slate-400"
-                        }`}
-                      >
-                        {formatInr(item.last_price)}
-                      </span>
                       <TradeSuggestionBadge
                         suggestion={item.trade_suggestion}
                         techTier={item.tech_tier}
@@ -291,20 +286,32 @@ export function IntradayBoundsGrid({
                         isActionable={item.is_actionable_under_500}
                       />
                     </div>
-                    <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                    <div className="mt-1.5 flex items-baseline gap-2 font-mono tabular-nums">
+                      <span
+                        className={`text-base font-bold tracking-tight ${
+                          item.last_price < 500
+                            ? "text-slate-50"
+                            : "text-slate-300"
+                        }`}
+                      >
+                        {formatInr(item.last_price)}
+                      </span>
+                      <span className="text-[10px] text-slate-500">LTP</span>
+                    </div>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                       <TechTierBadge tier={item.tech_tier} />
                       <DirectionBadge direction={item.direction} />
                     </div>
-                    <p className="mt-1 truncate text-[11px] text-slate-400">
+                    <p className="mt-1.5 truncate text-[11px] text-slate-400">
                       {item.company_name}
                     </p>
                   </div>
 
-                  <div className="shrink-0 rounded-lg border border-sky-400/30 bg-sky-500/12 px-2 py-1 text-right font-mono tabular-nums">
-                    <div className="text-[9px] tracking-wider text-sky-300/80 uppercase">
+                  <div className="shrink-0 rounded-xl border border-[#38bdf8]/30 bg-[#38bdf8]/10 px-2.5 py-1.5 text-right font-mono tabular-nums">
+                    <div className="text-[9px] tracking-wider text-[#7dd3fc]/80 uppercase">
                       Exp Range
                     </div>
-                    <div className="text-xs font-semibold text-sky-200">
+                    <div className="text-sm font-bold text-[#7dd3fc]">
                       {formatPct(expectedRangePct, 2)}
                     </div>
                   </div>
