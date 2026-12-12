@@ -15,7 +15,7 @@ from __future__ import annotations
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any, Literal
 
@@ -44,6 +44,7 @@ TOP_GAINERS_PATH = PROCESSED_DIR / "top_gainers.json"
 OUTPUT_PATH = PROCESSED_DIR / "upper_circuit.json"
 
 NEAR_UPPER_CIRCUIT_THRESHOLD_PCT = 2.5
+IST = timezone(timedelta(hours=5, minutes=30))
 
 # Nifty 50 / large-cap equities default to 20% circuit band; midcaps default to 10%.
 NIFTY_LARGECAP_TICKERS: set[str] = {
@@ -146,8 +147,11 @@ def _load_parquet_latest_closes(parquet_path: Path) -> dict[str, dict[str, float
     return out
 
 
-def _fetch_live_preopen_quotes(tickers: list[str]) -> dict[str, dict[str, float]]:
-    """Attempt to fetch latest pre-open/open and previous close quotes via yfinance."""
+def _fetch_live_preopen_quotes(
+    tickers: list[str],
+    trade_date: date | None = None,
+) -> dict[str, dict[str, float]]:
+    """Fetch latest live price and true previous completed NSE session close via yfinance."""
     if os.getenv("NSE_PULSE_OFFLINE", "").strip().lower() in ("1", "true", "yes"):
         return {}
 
@@ -169,6 +173,13 @@ def _fetch_live_preopen_quotes(tickers: list[str]) -> dict[str, dict[str, float]
     if raw is None or raw.empty:
         return quotes
 
+    now_ist = datetime.now(IST)
+    today_ist = now_ist.date()
+    is_live_nse_window = (
+        now_ist.weekday() < 5
+        and time(9, 0) <= now_ist.time() < time(15, 35)
+    )
+
     is_multi = isinstance(raw.columns, pd.MultiIndex)
     level_0 = set(raw.columns.get_level_values(0)) if is_multi else set()
 
@@ -183,14 +194,51 @@ def _fetch_live_preopen_quotes(tickers: list[str]) -> dict[str, dict[str, float]
                 continue
             if sub.empty:
                 continue
+
+            # Normalize exchange bar dates, sort ascending, and keep last bar per date
+            sub = sub.sort_index()
+            bar_dates = [pd.Timestamp(ts).date() for ts in sub.index]
+            dedup_mask = ~pd.Series(bar_dates, index=sub.index).duplicated(keep="last")
+            sub = sub.loc[dedup_mask]
+            bar_dates = [pd.Timestamp(ts).date() for ts in sub.index]
+            if sub.empty:
+                continue
+
+            last_bar_date = bar_dates[-1]
             last_close = float(sub["Close"].iloc[-1])
-            prev_close = float(sub["Close"].iloc[-2]) if len(sub) >= 2 else last_close
-            last_open = float(sub["Open"].iloc[-1]) if pd.notna(sub["Open"].iloc[-1]) else last_close
+            last_open = (
+                float(sub["Open"].iloc[-1])
+                if pd.notna(sub["Open"].iloc[-1])
+                else last_close
+            )
+
+            # Determine if the latest bar is today's active/current NSE session or an
+            # already-completed prior session (pre-open, post-close for next day, or weekend).
+            is_today_session_bar = last_bar_date == today_ist and (
+                is_live_nse_window
+                or (trade_date is not None and trade_date == today_ist)
+            )
+            if is_today_session_bar:
+                prior_mask = [d < today_ist for d in bar_dates]
+                prior_bars = sub.loc[prior_mask]
+                if not prior_bars.empty:
+                    prev_close = float(prior_bars["Close"].iloc[-1])
+                elif len(sub) >= 2:
+                    prev_close = float(sub["Close"].iloc[-2])
+                else:
+                    prev_close = last_close
+                live_open = last_open
+            else:
+                # Latest bar IS the most recent completed NSE session; it anchors both
+                # prev_close and last_price for the upcoming session so UC is never misaligned.
+                prev_close = last_close
+                live_open = 0.0
+
             if last_close > 0 and prev_close > 0:
                 quotes[ticker] = {
                     "prev_close": prev_close,
                     "last_close": last_close,
-                    "live_open": last_open,
+                    "live_open": live_open,
                 }
         except Exception:
             continue
@@ -307,7 +355,7 @@ def run_upper_circuit_analyzer(
 
     parquet_quotes = _load_parquet_latest_closes(parquet_path)
     tickers = [item.nse_ticker for item in intraday_bounds.items]
-    live_quotes = _fetch_live_preopen_quotes(tickers)
+    live_quotes = _fetch_live_preopen_quotes(tickers, trade_date=intraday_bounds.trade_date)
     env_overrides = _load_env_circuit_overrides()
 
     watch_items: list[UpperCircuitWatchItem] = []
@@ -319,12 +367,20 @@ def run_upper_circuit_analyzer(
         live_q = live_quotes.get(ticker)
         pq_q = parquet_quotes.get(ticker)
 
-        if live_q is not None and live_q.get("prev_close", 0.0) > 0:
+        # Resolve prev_close (true previous completed NSE session) and last_price from the same source
+        if (
+            live_q is not None
+            and live_q.get("prev_close", 0.0) > 0
+            and live_q.get("last_close", 0.0) > 0
+        ):
             prev_close = round(live_q["prev_close"], 2)
+            last_price = round(live_q["last_close"], 2)
         elif pq_q is not None and pq_q.get("last_close", 0.0) > 0:
             prev_close = round(pq_q["last_close"], 2)
+            last_price = round(pq_q["last_close"], 2)
         else:
-            prev_close = round(item.reference_open_price, 2)
+            last_price = round(item.last_price, 2)
+            prev_close = last_price
 
         upper_circuit_price = round(prev_close * (1.0 + band_pct / 100.0), 2)
         lower_circuit_price = round(prev_close * (1.0 - band_pct / 100.0), 2)
@@ -339,7 +395,11 @@ def run_upper_circuit_analyzer(
         )
 
         opening_bid_gap_pct = round(((opening_bid_price - prev_close) / prev_close) * 100.0, 2)
-        raw_distance_pct = ((upper_circuit_price - opening_bid_price) / opening_bid_price) * 100.0
+        raw_distance_pct = (
+            ((upper_circuit_price - last_price) / upper_circuit_price) * 100.0
+            if upper_circuit_price > 0
+            else 0.0
+        )
         distance_to_upper_circuit_pct = round(max(0.0, raw_distance_pct), 2)
 
         # Combine calibrated intraday bounds (q50 & q90 High and Low) anchored to opening bid
@@ -400,11 +460,6 @@ def run_upper_circuit_analyzer(
         )
 
         # Phase 8 Under-₹500 Tech Buy/Sell Guardrail
-        last_price = (
-            round(live_q["last_close"], 2)
-            if live_q is not None and live_q.get("last_close", 0.0) > 0
-            else round(item.last_price, 2)
-        )
         uc_bias = (
             "BULLISH"
             if (

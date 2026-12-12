@@ -339,3 +339,16 @@ CREATE INDEX IF NOT EXISTS idx_paper_trades_status_opened
 
 CREATE INDEX IF NOT EXISTS idx_paper_trades_ticker
     ON paper_trades (nse_ticker);
+
+-- 10. Sent Telegram Alerts Deduplication Log (Phase 12)
+CREATE TABLE IF NOT EXISTS sent_telegram_alerts (
+    alert_hash TEXT PRIMARY KEY,
+    trade_date DATE NOT NULL,
+    alert_type TEXT NOT NULL,
+    nse_ticker TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    sent_utc TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_sent_telegram_alerts_date_type
+    ON sent_telegram_alerts (trade_date DESC, alert_type);

@@ -12,7 +12,8 @@ Applies services/ml-engine/db/schema.sql idempotently and upserts:
       upper-circuit, live-candlesticks, accuracy-scorecard)
 
 Supports --dry-run to validate all schemas and inspect prepared SQL row counts
-without requiring DATABASE_URL.
+without requiring DATABASE_URL, and --intraday-only to fast-upsert only
+upper-circuit, live-candlesticks, upper_circuit_watch, and candlestick_signals.
 """
 
 from __future__ import annotations
@@ -309,85 +310,18 @@ ON CONFLICT (trade_date, nse_ticker) DO UPDATE SET
 """
 
 
-def prepare_payloads() -> dict[str, Any]:
-    """Load, Pydantic-validate, and prepare all SQL upsert rows."""
+def prepare_payloads(intraday_only: bool = False) -> dict[str, Any]:
+    """Load, Pydantic-validate, and prepare SQL upsert rows (full or intraday-only)."""
     if not SCHEMA_SQL_PATH.exists():
         raise FileNotFoundError(f"Schema file not found: {SCHEMA_SQL_PATH}")
     schema_sql = SCHEMA_SQL_PATH.read_text(encoding="utf-8")
 
-    exposure_raw = json.loads(EXPOSURE_JSON_PATH.read_text(encoding="utf-8"))
-    exposure_rows: list[dict[str, Any]] = [
-        {
-            "us_theme": str(row["us_theme"]),
-            "us_sector_etf": str(row["us_sector_etf"]),
-            "nse_ticker": str(row["nse_ticker"]),
-            "company_name": str(row["company_name"]),
-            "tech_tier": str(row.get("tech_tier", "NON_TECH")),
-            "us_revenue_weight": float(row["us_revenue_weight"]),
-            "beta_to_us": float(row["beta_to_us"]),
-        }
-        for row in exposure_raw["mappings"]
-    ]
-
-    regime = SectorRegimeResponse.model_validate_json(
-        (PROCESSED_DIR / "sector_regimes.json").read_text(encoding="utf-8")
-    )
-    catalysts = CatalystsResponse.model_validate_json(
-        (PROCESSED_DIR / "latest_catalysts.json").read_text(encoding="utf-8")
-    )
-    top_gainers = TopGainersResponse.model_validate_json(
-        (PROCESSED_DIR / "top_gainers.json").read_text(encoding="utf-8")
-    )
-    intraday_bounds = IntradayBoundsResponse.model_validate_json(
-        (PROCESSED_DIR / "intraday_bounds.json").read_text(encoding="utf-8")
-    )
-    horizon_picks = HorizonPicksResponse.model_validate_json(
-        (PROCESSED_DIR / "horizon_picks.json").read_text(encoding="utf-8")
-    )
     upper_circuit = UpperCircuitResponse.model_validate_json(
         (PROCESSED_DIR / "upper_circuit.json").read_text(encoding="utf-8")
     )
     live_candlesticks = LiveCandlesticksResponse.model_validate_json(
         (PROCESSED_DIR / "live_candlesticks.json").read_text(encoding="utf-8")
     )
-    accuracy_scorecard = AccuracyScorecardResponse.model_validate_json(
-        (PROCESSED_DIR / "accuracy_scorecard.json").read_text(encoding="utf-8")
-    )
-
-    all_catalyst_items = (
-        list(catalysts.bullish_catalysts)
-        + list(catalysts.bearish_loss_risk_catalysts)
-        + list(catalysts.neutral_catalysts)
-    )
-    catalyst_rows = [
-        {
-            "id": str(item.id),
-            "source": item.source,
-            "headline": item.headline,
-            "published_utc": item.published_utc,
-            "catalyst_type": item.catalyst_type.value,
-            "polarity": item.polarity.value,
-            "affected_us_themes": item.affected_us_themes,
-            "urgency_days": item.urgency_days,
-            "market_session_tag": item.market_session_tag.value,
-            "source_url": item.source_url,
-            "dedup_cluster_id": str(item.dedup_cluster_id) if item.dedup_cluster_id else None,
-        }
-        for item in all_catalyst_items
-    ]
-
-    regime_rows = [
-        {
-            "trade_date": regime.trade_date,
-            "sector_name": r.sector_name,
-            "rs_20d": r.rs_20d,
-            "adx_14": r.adx_14,
-            "momentum_status": r.momentum_status.value,
-            "as_of_utc": regime.feature_cutoff_utc,
-            "market_session_tag": regime.market_session_tag.value,
-        }
-        for r in regime.regimes
-    ]
 
     upper_circuit_rows = [
         {
@@ -435,6 +369,102 @@ def prepare_payloads() -> dict[str, Any]:
             "generated_utc": live_candlesticks.generated_utc,
         }
         for sig in live_candlesticks.signals
+    ]
+
+    if intraday_only:
+        intraday_snapshots = [
+            {
+                "endpoint": "upper-circuit",
+                "trade_date": upper_circuit.trade_date,
+                "feature_cutoff_utc": upper_circuit.feature_cutoff_utc,
+                "payload": upper_circuit.model_dump_json(),
+            },
+            {
+                "endpoint": "live-candlesticks",
+                "trade_date": upper_circuit.trade_date,
+                "feature_cutoff_utc": upper_circuit.feature_cutoff_utc,
+                "payload": live_candlesticks.model_dump_json(),
+            },
+        ]
+        return {
+            "schema_sql": schema_sql,
+            "exposure_rows": [],
+            "catalyst_rows": [],
+            "regime_rows": [],
+            "upper_circuit_rows": upper_circuit_rows,
+            "candlestick_rows": candlestick_rows,
+            "accuracy_receipt_rows": [],
+            "snapshot_rows": intraday_snapshots,
+            "trade_date": upper_circuit.trade_date,
+            "feature_cutoff_utc": upper_circuit.feature_cutoff_utc,
+        }
+
+    exposure_raw = json.loads(EXPOSURE_JSON_PATH.read_text(encoding="utf-8"))
+    exposure_rows: list[dict[str, Any]] = [
+        {
+            "us_theme": str(row["us_theme"]),
+            "us_sector_etf": str(row["us_sector_etf"]),
+            "nse_ticker": str(row["nse_ticker"]),
+            "company_name": str(row["company_name"]),
+            "tech_tier": str(row.get("tech_tier", "NON_TECH")),
+            "us_revenue_weight": float(row["us_revenue_weight"]),
+            "beta_to_us": float(row["beta_to_us"]),
+        }
+        for row in exposure_raw["mappings"]
+    ]
+
+    regime = SectorRegimeResponse.model_validate_json(
+        (PROCESSED_DIR / "sector_regimes.json").read_text(encoding="utf-8")
+    )
+    catalysts = CatalystsResponse.model_validate_json(
+        (PROCESSED_DIR / "latest_catalysts.json").read_text(encoding="utf-8")
+    )
+    top_gainers = TopGainersResponse.model_validate_json(
+        (PROCESSED_DIR / "top_gainers.json").read_text(encoding="utf-8")
+    )
+    intraday_bounds = IntradayBoundsResponse.model_validate_json(
+        (PROCESSED_DIR / "intraday_bounds.json").read_text(encoding="utf-8")
+    )
+    horizon_picks = HorizonPicksResponse.model_validate_json(
+        (PROCESSED_DIR / "horizon_picks.json").read_text(encoding="utf-8")
+    )
+    accuracy_scorecard = AccuracyScorecardResponse.model_validate_json(
+        (PROCESSED_DIR / "accuracy_scorecard.json").read_text(encoding="utf-8")
+    )
+
+    all_catalyst_items = (
+        list(catalysts.bullish_catalysts)
+        + list(catalysts.bearish_loss_risk_catalysts)
+        + list(catalysts.neutral_catalysts)
+    )
+    catalyst_rows = [
+        {
+            "id": str(item.id),
+            "source": item.source,
+            "headline": item.headline,
+            "published_utc": item.published_utc,
+            "catalyst_type": item.catalyst_type.value,
+            "polarity": item.polarity.value,
+            "affected_us_themes": item.affected_us_themes,
+            "urgency_days": item.urgency_days,
+            "market_session_tag": item.market_session_tag.value,
+            "source_url": item.source_url,
+            "dedup_cluster_id": str(item.dedup_cluster_id) if item.dedup_cluster_id else None,
+        }
+        for item in all_catalyst_items
+    ]
+
+    regime_rows = [
+        {
+            "trade_date": regime.trade_date,
+            "sector_name": r.sector_name,
+            "rs_20d": r.rs_20d,
+            "adx_14": r.adx_14,
+            "momentum_status": r.momentum_status.value,
+            "as_of_utc": regime.feature_cutoff_utc,
+            "market_session_tag": regime.market_session_tag.value,
+        }
+        for r in regime.regimes
     ]
 
     accuracy_receipt_rows = [
@@ -517,23 +547,26 @@ def prepare_payloads() -> dict[str, Any]:
     }
 
 
-def publish_to_neon(dry_run: bool = False) -> None:
-    """Validate and upsert all artifacts to Neon PostgreSQL (or inspect in dry-run)."""
+def publish_to_neon(dry_run: bool = False, intraday_only: bool = False) -> None:
+    """Validate and upsert artifacts to Neon PostgreSQL (or inspect in dry-run)."""
     load_dotenv(ML_ENGINE_DIR / ".env")
     load_dotenv(REPO_ROOT / ".env")
 
-    prepared = prepare_payloads()
+    prepared = prepare_payloads(intraday_only=intraday_only)
 
     if dry_run:
-        print("[publish_to_neon] DRY-RUN MODE — All schemas & payloads validated cleanly:")
+        mode_label = "INTRADAY-ONLY DRY-RUN MODE" if intraday_only else "DRY-RUN MODE"
+        print(f"[publish_to_neon] {mode_label} — All schemas & payloads validated cleanly:")
         print(f"  schema.sql bytes         : {len(prepared['schema_sql'])}")
         print(f"  trade_date / cutoff_utc  : {prepared['trade_date']} / {prepared['feature_cutoff_utc'].isoformat()}")
-        print(f"  us_india_exposure_map    : {len(prepared['exposure_rows'])} rows ready")
-        print(f"  catalysts                : {len(prepared['catalyst_rows'])} rows ready")
-        print(f"  sector_regimes           : {len(prepared['regime_rows'])} rows ready")
+        if not intraday_only:
+            print(f"  us_india_exposure_map    : {len(prepared['exposure_rows'])} rows ready")
+            print(f"  catalysts                : {len(prepared['catalyst_rows'])} rows ready")
+            print(f"  sector_regimes           : {len(prepared['regime_rows'])} rows ready")
         print(f"  upper_circuit_watch      : {len(prepared['upper_circuit_rows'])} rows ready")
         print(f"  candlestick_signals      : {len(prepared['candlestick_rows'])} rows ready")
-        print(f"  model_accuracy_receipts  : {len(prepared['accuracy_receipt_rows'])} rows ready")
+        if not intraday_only:
+            print(f"  model_accuracy_receipts  : {len(prepared['accuracy_receipt_rows'])} rows ready")
         print(
             f"  api_snapshots            : {len(prepared['snapshot_rows'])} endpoints ready "
             f"({[r['endpoint'] for r in prepared['snapshot_rows']]})"
@@ -549,32 +582,46 @@ def publish_to_neon(dry_run: bool = False) -> None:
 
     import psycopg
 
-    print("[publish_to_neon] Connecting to Neon PostgreSQL...")
+    print(
+        "[publish_to_neon] Connecting to Neon PostgreSQL "
+        f"({'intraday-only fast upsert' if intraday_only else 'full daily publish'})..."
+    )
     with psycopg.connect(database_url) as conn:
         with conn.transaction():
             with conn.cursor() as cur:
                 # Apply DDL idempotently
                 cur.execute(prepared["schema_sql"])
 
-                # Upsert relational tables + API snapshots
-                cur.executemany(UPSERT_EXPOSURE_SQL, prepared["exposure_rows"])
-                cur.executemany(UPSERT_CATALYST_SQL, prepared["catalyst_rows"])
-                cur.executemany(UPSERT_SECTOR_REGIME_SQL, prepared["regime_rows"])
+                if not intraday_only:
+                    cur.executemany(UPSERT_EXPOSURE_SQL, prepared["exposure_rows"])
+                    cur.executemany(UPSERT_CATALYST_SQL, prepared["catalyst_rows"])
+                    cur.executemany(UPSERT_SECTOR_REGIME_SQL, prepared["regime_rows"])
+
                 cur.executemany(UPSERT_UPPER_CIRCUIT_SQL, prepared["upper_circuit_rows"])
                 if prepared["candlestick_rows"]:
                     cur.executemany(UPSERT_CANDLESTICK_SIGNAL_SQL, prepared["candlestick_rows"])
-                if prepared["accuracy_receipt_rows"]:
+
+                if not intraday_only and prepared["accuracy_receipt_rows"]:
                     cur.executemany(UPSERT_ACCURACY_RECEIPT_SQL, prepared["accuracy_receipt_rows"])
+
                 cur.executemany(UPSERT_API_SNAPSHOT_SQL, prepared["snapshot_rows"])
 
-    print("[publish_to_neon] Successfully published to Neon PostgreSQL:")
-    print(f"  us_india_exposure_map   : {len(prepared['exposure_rows'])} upserted")
-    print(f"  catalysts               : {len(prepared['catalyst_rows'])} upserted")
-    print(f"  sector_regimes          : {len(prepared['regime_rows'])} upserted")
+    print(
+        "[publish_to_neon] Successfully published to Neon PostgreSQL "
+        f"({'intraday-only' if intraday_only else 'full'}):"
+    )
+    if not intraday_only:
+        print(f"  us_india_exposure_map   : {len(prepared['exposure_rows'])} upserted")
+        print(f"  catalysts               : {len(prepared['catalyst_rows'])} upserted")
+        print(f"  sector_regimes          : {len(prepared['regime_rows'])} upserted")
     print(f"  upper_circuit_watch     : {len(prepared['upper_circuit_rows'])} upserted")
     print(f"  candlestick_signals     : {len(prepared['candlestick_rows'])} upserted")
-    print(f"  model_accuracy_receipts : {len(prepared['accuracy_receipt_rows'])} upserted")
-    print(f"  api_snapshots           : {len(prepared['snapshot_rows'])} upserted")
+    if not intraday_only:
+        print(f"  model_accuracy_receipts : {len(prepared['accuracy_receipt_rows'])} upserted")
+    print(
+        f"  api_snapshots           : {len(prepared['snapshot_rows'])} upserted "
+        f"({[r['endpoint'] for r in prepared['snapshot_rows']]})"
+    )
 
 
 def main() -> None:
@@ -584,8 +631,16 @@ def main() -> None:
         action="store_true",
         help="Validate JSON snapshots and print prepared SQL row counts without connecting to Postgres.",
     )
+    parser.add_argument(
+        "--intraday-only",
+        action="store_true",
+        help=(
+            "Fast-upsert only upper-circuit, live-candlesticks, upper_circuit_watch, "
+            "and candlestick_signals into Neon (skipping full daily table rewrites)."
+        ),
+    )
     args = parser.parse_args()
-    publish_to_neon(dry_run=args.dry_run)
+    publish_to_neon(dry_run=args.dry_run, intraday_only=args.intraday_only)
 
 
 if __name__ == "__main__":

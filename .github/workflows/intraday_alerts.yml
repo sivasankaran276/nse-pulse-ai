@@ -1,0 +1,81 @@
+name: NSE-Pulse AI Live Intraday Alerts (15m Loop)
+
+on:
+  schedule:
+    # Every 15 minutes during 03:00-10:45 UTC (08:30-16:15 IST), Mon-Fri;
+    # exact 09:15-15:30 IST trading window is enforced by the market-hours gate below.
+    - cron: "*/15 3-10 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      force_send:
+        description: "Force-send Telegram intraday alert even if hashes were already sent (manual testing)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: nse-pulse-intraday-alerts
+  cancel-in-progress: false
+
+jobs:
+  intraday-live-alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PYTHONPATH: services/ml-engine
+
+    steps:
+      - name: IST Market-Hours Gate (09:15-15:30 IST)
+        id: market_gate
+        run: |
+          python3 - <<'EOF'
+          import os
+          from datetime import datetime, timedelta, timezone
+          now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+          in_hours = now.weekday() < 5 and (9, 15) <= (now.hour, now.minute) <= (15, 30)
+          ok = (os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch") or in_hours
+          print(f"[market_gate] {now.strftime('%Y-%m-%d %H:%M IST')} | event={os.environ.get('GITHUB_EVENT_NAME')} | should_run={ok}")
+          open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8").write(f"should_run={'true' if ok else 'false'}\n")
+          EOF
+
+      - name: Checkout repository
+        if: steps.market_gate.outputs.should_run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        if: steps.market_gate.outputs.should_run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: services/ml-engine/requirements.txt
+
+      - name: Install ML engine dependencies
+        if: steps.market_gate.outputs.should_run == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r services/ml-engine/requirements.txt
+
+      - name: Step 1 — Upper Circuit & Live Price Sync Analyzer
+        if: steps.market_gate.outputs.should_run == 'true'
+        run: python services/ml-engine/pipelines/upper_circuit_analyzer.py
+
+      - name: Step 2 — Live Intraday Candlestick Pattern Engine
+        if: steps.market_gate.outputs.should_run == 'true'
+        run: python services/ml-engine/pipelines/candlestick_engine.py
+
+      - name: Step 3 — Fast Intraday Upsert to Neon PostgreSQL
+        if: steps.market_gate.outputs.should_run == 'true'
+        run: python services/ml-engine/pipelines/publish_to_neon.py --intraday-only
+
+      - name: Step 4 — Deduplicated Telegram LIVE Intraday Alert
+        if: steps.market_gate.outputs.should_run == 'true'
+        run: |
+          if [ "${{ inputs.force_send }}" = "true" ]; then
+            python services/ml-engine/pipelines/telegram_alerts.py --mode intraday --force
+          else
+            python services/ml-engine/pipelines/telegram_alerts.py --mode intraday
+          fi
