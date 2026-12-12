@@ -126,6 +126,15 @@ export interface SectorRegimeResponse {
   regimes: SectorRegimeSnapshot[];
 }
 
+export type DriverImpact = "POSITIVE" | "NEGATIVE" | "NEUTRAL";
+
+export interface ModelDriver {
+  label: string;
+  impact: DriverImpact;
+  detail: string;
+  weight: number;
+}
+
 export interface TopGainerItem extends Under500TechPolicyFields {
   top_gainer_rank: number;
   nse_ticker: string;
@@ -139,6 +148,7 @@ export interface TopGainerItem extends Under500TechPolicyFields {
   catalyst_id: string | null;
   catalyst_headline: string | null;
   sector_regime: SectorRegimeSnapshot | null;
+  model_drivers?: ModelDriver[];
 }
 
 export interface TopGainersResponse {
@@ -169,6 +179,7 @@ export interface IntradayStockBoundsItem extends Under500TechPolicyFields {
   direction: PredictionDirection;
   confidence: number;
   catalyst_id: string | null;
+  model_drivers?: ModelDriver[];
 }
 
 export interface IntradayBoundsResponse {
@@ -261,6 +272,28 @@ export interface LiveCandlesticksResponse {
   signals: CandlestickSignalItem[];
 }
 
+export interface StockAccuracyRecord {
+  trade_date: string;
+  nse_ticker: string;
+  pred_low: number;
+  pred_high: number;
+  actual_low: number;
+  actual_high: number;
+  actual_close: number;
+  band_hit: boolean;
+  direction_correct: boolean;
+}
+
+export interface AccuracyScorecardResponse {
+  evaluated_days: number;
+  rolling_window_days: number;
+  high_band_coverage_pct: number;
+  low_band_coverage_pct: number;
+  top5_precision_pct: number;
+  directional_hit_rate_pct: number;
+  recent_receipts: StockAccuracyRecord[];
+}
+
 export interface HealthResponse {
   status: "ok" | "degraded";
   server_utc: string;
@@ -276,6 +309,7 @@ export interface DashboardPayload {
   horizonPicks: HorizonPicksResponse;
   upperCircuit: UpperCircuitResponse;
   liveCandlesticks: LiveCandlesticksResponse;
+  accuracyScorecard: AccuracyScorecardResponse;
 }
 
 export function getApiBaseUrl(): string {
@@ -339,6 +373,10 @@ export function fetchLiveCandlesticks(
   return fetchJson<LiveCandlesticksResponse>(`/api/live-candlesticks${qs}`);
 }
 
+export function fetchAccuracyScorecard(): Promise<AccuracyScorecardResponse> {
+  return fetchJson<AccuracyScorecardResponse>("/api/accuracy-scorecard");
+}
+
 export async function fetchDashboardData(): Promise<DashboardPayload> {
   const [
     regime,
@@ -348,6 +386,7 @@ export async function fetchDashboardData(): Promise<DashboardPayload> {
     horizonPicks,
     upperCircuit,
     liveCandlesticks,
+    accuracyScorecard,
   ] = await Promise.all([
     fetchRegime(),
     fetchCatalysts(),
@@ -356,6 +395,7 @@ export async function fetchDashboardData(): Promise<DashboardPayload> {
     fetchHorizonPicks(),
     fetchUpperCircuit(),
     fetchLiveCandlesticks(),
+    fetchAccuracyScorecard(),
   ]);
   return {
     regime,
@@ -365,6 +405,7 @@ export async function fetchDashboardData(): Promise<DashboardPayload> {
     horizonPicks,
     upperCircuit,
     liveCandlesticks,
+    accuracyScorecard,
   };
 }
 

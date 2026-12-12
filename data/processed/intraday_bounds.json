@@ -1,6 +1,6 @@
 {
   "trade_date": "2026-12-10",
-  "as_of_utc": "2026-12-09T18:24:17.165709Z",
+  "as_of_utc": "2026-12-12T08:33:37.024009Z",
   "feature_cutoff_utc": "2026-12-10T03:15:00Z",
   "market_session_tag": "IST_PRE_OPEN",
   "items": [
@@ -29,7 +29,27 @@
       "pred_high_q90": 1745.57,
       "direction": "BULLISH",
       "confidence": 0.8113,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "US Sector ETF (SOXX)",
+          "impact": "POSITIVE",
+          "detail": "SOXX +2.07% (1D) / -5.31% (5D) · β=0.82, 28% US rev",
+          "weight": 0.391
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 0.82x 20D avg · RSI(5) 76.8 · -2.0% vs 20D high",
+          "weight": 0.333
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "POSITIVE",
+          "detail": "ATR(14) 3.78% · Est Gap +0.60% · India VIX 14.4",
+          "weight": 0.276
+        }
+      ]
     },
     {
       "tech_tier": "NON_TECH",
@@ -56,7 +76,27 @@
       "pred_high_q90": 13591.52,
       "direction": "BULLISH",
       "confidence": 0.7776,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "NEUTRAL",
+          "detail": "RelVol 2.19x 20D avg · RSI(5) 41.4 · -6.6% vs 20D high",
+          "weight": 0.456
+        },
+        {
+          "label": "US Sector ETF (SOXX)",
+          "impact": "POSITIVE",
+          "detail": "SOXX +2.07% (1D) / -5.31% (5D) · β=0.78, 22% US rev",
+          "weight": 0.316
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "POSITIVE",
+          "detail": "ATR(14) 3.86% · Est Gap +0.57% · India VIX 14.4",
+          "weight": 0.228
+        }
+      ]
     },
     {
       "tech_tier": "NON_TECH",
@@ -83,7 +123,27 @@
       "pred_high_q90": 2838.91,
       "direction": "BULLISH",
       "confidence": 0.7685,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "US Sector ETF (SOXX)",
+          "impact": "POSITIVE",
+          "detail": "SOXX +2.07% (1D) / -5.31% (5D) · β=0.89, 26% US rev",
+          "weight": 0.362
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "NEGATIVE",
+          "detail": "RelVol 0.27x 20D avg · RSI(5) 39.8 · -22.4% vs 20D high",
+          "weight": 0.346
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "POSITIVE",
+          "detail": "ATR(14) 4.39% · Est Gap +0.65% · India VIX 14.4",
+          "weight": 0.292
+        }
+      ]
     },
     {
       "tech_tier": "NON_TECH",
@@ -110,7 +170,27 @@
       "pred_high_q90": 4415.59,
       "direction": "BULLISH",
       "confidence": 0.7503,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 3.84x 20D avg · RSI(5) 72.4 · -0.1% vs 20D high",
+          "weight": 0.677
+        },
+        {
+          "label": "US Sector ETF (SOXX)",
+          "impact": "POSITIVE",
+          "detail": "SOXX +2.07% (1D) / -5.31% (5D) · β=0.93, 42% US rev",
+          "weight": 0.195
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "POSITIVE",
+          "detail": "ATR(14) 3.50% · Est Gap +0.67% · India VIX 14.4",
+          "weight": 0.129
+        }
+      ]
     },
     {
       "tech_tier": "CORE_CYBERSECURITY",
@@ -137,7 +217,27 @@
       "pred_high_q90": 274.87,
       "direction": "BULLISH",
       "confidence": 0.7416,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "NEGATIVE",
+          "detail": "RelVol 6.04x 20D avg · RSI(5) 27.5 · -35.6% vs 20D high",
+          "weight": 0.695
+        },
+        {
+          "label": "US Sector ETF (CIBR)",
+          "impact": "NEGATIVE",
+          "detail": "CIBR -2.59% (1D) / +7.25% (5D) · β=0.74, 42% US rev",
+          "weight": 0.157
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEGATIVE",
+          "detail": "ATR(14) 7.38% · Est Gap -0.67% · India VIX 14.4",
+          "weight": 0.148
+        }
+      ]
     },
     {
       "tech_tier": "CORE_CYBERSECURITY",
@@ -164,7 +264,27 @@
       "pred_high_q90": 22.36,
       "direction": "BULLISH",
       "confidence": 0.7416,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 5.13x 20D avg · RSI(5) 76.1 · -4.6% vs 20D high",
+          "weight": 0.664
+        },
+        {
+          "label": "US Sector ETF (CIBR)",
+          "impact": "NEGATIVE",
+          "detail": "CIBR -2.59% (1D) / +7.25% (5D) · β=0.62, 25% US rev",
+          "weight": 0.172
+        },
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "POSITIVE",
+          "detail": "Post-Quantum Cryptography & Cybersecurity: 20D RS +4.55% vs Nifty · ADX(14) 22.9 (ACTIVE)",
+          "weight": 0.164
+        }
+      ]
     },
     {
       "tech_tier": "CORE_CYBERSECURITY",
@@ -191,7 +311,27 @@
       "pred_high_q90": 240.46,
       "direction": "BULLISH",
       "confidence": 0.7094,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 12.58x 20D avg · RSI(5) 91.9 · -3.2% vs 20D high",
+          "weight": 0.843
+        },
+        {
+          "label": "US Sector ETF (CIBR)",
+          "impact": "NEGATIVE",
+          "detail": "CIBR -2.59% (1D) / +7.25% (5D) · β=0.52, 12% US rev",
+          "weight": 0.079
+        },
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "POSITIVE",
+          "detail": "Post-Quantum Cryptography & Cybersecurity: 20D RS +4.55% vs Nifty · ADX(14) 22.9 (ACTIVE)",
+          "weight": 0.077
+        }
+      ]
     },
     {
       "tech_tier": "NON_TECH",
@@ -218,7 +358,27 @@
       "pred_high_q90": 2706.86,
       "direction": "BULLISH",
       "confidence": 0.67,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "NEGATIVE",
+          "detail": "Gold/Safe-Haven: 20D RS -8.12% vs Nifty · ADX(14) 17.1 (LAGGING)",
+          "weight": 0.607
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEUTRAL",
+          "detail": "ATR(14) 3.28% · Est Gap +0.08% · India VIX 14.4",
+          "weight": 0.204
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "NEUTRAL",
+          "detail": "RelVol 0.83x 20D avg · RSI(5) 65.4 · -11.3% vs 20D high",
+          "weight": 0.189
+        }
+      ]
     },
     {
       "tech_tier": "NON_TECH",
@@ -245,7 +405,27 @@
       "pred_high_q90": 837.18,
       "direction": "BULLISH",
       "confidence": 0.6209,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "US Sector ETF (SOXX)",
+          "impact": "POSITIVE",
+          "detail": "SOXX +2.07% (1D) / -5.31% (5D) · β=0.74, 18% US rev",
+          "weight": 0.496
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "POSITIVE",
+          "detail": "ATR(14) 2.74% · Est Gap +0.54% · India VIX 14.4",
+          "weight": 0.277
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "NEUTRAL",
+          "detail": "RelVol 0.61x 20D avg · RSI(5) 48.5 · -3.8% vs 20D high",
+          "weight": 0.226
+        }
+      ]
     },
     {
       "tech_tier": "NON_TECH",
@@ -272,7 +452,27 @@
       "pred_high_q90": 280.56,
       "direction": "BULLISH",
       "confidence": 0.6181,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "NEGATIVE",
+          "detail": "Gold/Safe-Haven: 20D RS -8.12% vs Nifty · ADX(14) 17.1 (LAGGING)",
+          "weight": 0.581
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEUTRAL",
+          "detail": "ATR(14) 3.93% · Est Gap +0.08% · India VIX 14.4",
+          "weight": 0.232
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "NEUTRAL",
+          "detail": "RelVol 0.57x 20D avg · RSI(5) 50.2 · -17.0% vs 20D high",
+          "weight": 0.187
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -299,7 +499,27 @@
       "pred_high_q90": 990.69,
       "direction": "BULLISH",
       "confidence": 0.5886,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "US Sector ETF (CIBR)",
+          "impact": "NEGATIVE",
+          "detail": "CIBR -2.59% (1D) / +7.25% (5D) · β=0.84, 52% US rev",
+          "weight": 0.349
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 1.69x 20D avg · RSI(5) 70.1 · -1.1% vs 20D high",
+          "weight": 0.336
+        },
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "POSITIVE",
+          "detail": "Post-Quantum Cryptography & Cybersecurity: 20D RS +4.55% vs Nifty · ADX(14) 22.9 (ACTIVE)",
+          "weight": 0.314
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -326,7 +546,27 @@
       "pred_high_q90": 53.67,
       "direction": "BULLISH",
       "confidence": 0.5392,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEGATIVE",
+          "detail": "ATR(14) 4.61% · Est Gap -0.31% · India VIX 14.4",
+          "weight": 0.509
+        },
+        {
+          "label": "US Sector ETF (IGV)",
+          "impact": "NEGATIVE",
+          "detail": "IGV -1.34% (1D) / +0.87% (5D) · β=0.65, 24% US rev",
+          "weight": 0.317
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 1.17x 20D avg · RSI(5) 54.0 · -11.1% vs 20D high",
+          "weight": 0.174
+        }
+      ]
     },
     {
       "tech_tier": "NON_TECH",
@@ -353,7 +593,27 @@
       "pred_high_q90": 738.29,
       "direction": "BULLISH",
       "confidence": 0.5312,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "NEGATIVE",
+          "detail": "Gold/Safe-Haven: 20D RS -8.12% vs Nifty · ADX(14) 17.1 (LAGGING)",
+          "weight": 0.459
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 0.47x 20D avg · RSI(5) 68.8 · -2.8% vs 20D high",
+          "weight": 0.348
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEUTRAL",
+          "detail": "ATR(14) 4.20% · Est Gap +0.06% · India VIX 14.4",
+          "weight": 0.193
+        }
+      ]
     },
     {
       "tech_tier": "NON_TECH",
@@ -380,7 +640,27 @@
       "pred_high_q90": 1939.71,
       "direction": "BULLISH",
       "confidence": 0.5183,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "POSITIVE",
+          "detail": "US Pharma/FDA: 20D RS +0.25% vs Nifty · ADX(14) 42.6 (ACTIVE)",
+          "weight": 0.529
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 1.04x 20D avg · RSI(5) 65.1 · -2.9% vs 20D high",
+          "weight": 0.276
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEUTRAL",
+          "detail": "ATR(14) 2.27% · Est Gap -0.13% · India VIX 14.4",
+          "weight": 0.195
+        }
+      ]
     },
     {
       "tech_tier": "NON_TECH",
@@ -407,7 +687,27 @@
       "pred_high_q90": 4909.43,
       "direction": "BULLISH",
       "confidence": 0.5115,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "NEGATIVE",
+          "detail": "Gold/Safe-Haven: 20D RS -8.12% vs Nifty · ADX(14) 17.1 (LAGGING)",
+          "weight": 0.607
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 1.35x 20D avg · RSI(5) 60.3 · -5.8% vs 20D high",
+          "weight": 0.23
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEUTRAL",
+          "detail": "ATR(14) 2.63% · Est Gap +0.06% · India VIX 14.4",
+          "weight": 0.162
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -434,7 +734,27 @@
       "pred_high_q90": 174.93,
       "direction": "BULLISH",
       "confidence": 0.5094,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 5.56x 20D avg · RSI(5) 85.6 · -7.3% vs 20D high",
+          "weight": 0.794
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEGATIVE",
+          "detail": "ATR(14) 5.59% · Est Gap -0.39% · India VIX 14.4",
+          "weight": 0.13
+        },
+        {
+          "label": "US Sector ETF (IGV)",
+          "impact": "NEGATIVE",
+          "detail": "IGV -1.34% (1D) / +0.87% (5D) · β=0.82, 48% US rev",
+          "weight": 0.076
+        }
+      ]
     },
     {
       "tech_tier": "NON_TECH",
@@ -461,7 +781,27 @@
       "pred_high_q90": 306.3,
       "direction": "BULLISH",
       "confidence": 0.5042,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "NEGATIVE",
+          "detail": "Gold/Safe-Haven: 20D RS -8.12% vs Nifty · ADX(14) 17.1 (LAGGING)",
+          "weight": 0.478
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "NEGATIVE",
+          "detail": "RelVol 0.22x 20D avg · RSI(5) 35.3 · -13.2% vs 20D high",
+          "weight": 0.361
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEUTRAL",
+          "detail": "ATR(14) 3.30% · Est Gap +0.07% · India VIX 14.4",
+          "weight": 0.16
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -488,7 +828,27 @@
       "pred_high_q90": 2778.5,
       "direction": "BULLISH",
       "confidence": 0.5019,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 1.44x 20D avg · RSI(5) 74.3 · -1.8% vs 20D high",
+          "weight": 0.506
+        },
+        {
+          "label": "US Sector ETF (IGV)",
+          "impact": "NEGATIVE",
+          "detail": "IGV -1.34% (1D) / +0.87% (5D) · β=0.82, 51% US rev",
+          "weight": 0.248
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEGATIVE",
+          "detail": "ATR(14) 2.96% · Est Gap -0.39% · India VIX 14.4",
+          "weight": 0.246
+        }
+      ]
     },
     {
       "tech_tier": "NON_TECH",
@@ -515,7 +875,27 @@
       "pred_high_q90": 1471.89,
       "direction": "NEUTRAL",
       "confidence": 0.4873,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "POSITIVE",
+          "detail": "US Pharma/FDA: 20D RS +0.25% vs Nifty · ADX(14) 42.6 (ACTIVE)",
+          "weight": 0.509
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 0.96x 20D avg · RSI(5) 71.7 · -0.6% vs 20D high",
+          "weight": 0.321
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEUTRAL",
+          "detail": "ATR(14) 2.04% · Est Gap -0.13% · India VIX 14.4",
+          "weight": 0.17
+        }
+      ]
     },
     {
       "tech_tier": "CORE_CYBERSECURITY",
@@ -542,7 +922,27 @@
       "pred_high_q90": 147.21,
       "direction": "NEUTRAL",
       "confidence": 0.4718,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 10.09x 20D avg · RSI(5) 89.6 · -5.0% vs 20D high",
+          "weight": 0.802
+        },
+        {
+          "label": "US Sector ETF (CIBR)",
+          "impact": "NEGATIVE",
+          "detail": "CIBR -2.59% (1D) / +7.25% (5D) · β=0.78, 68% US rev",
+          "weight": 0.105
+        },
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "POSITIVE",
+          "detail": "Post-Quantum Cryptography & Cybersecurity: 20D RS +4.55% vs Nifty · ADX(14) 22.9 (ACTIVE)",
+          "weight": 0.093
+        }
+      ]
     },
     {
       "tech_tier": "NON_TECH",
@@ -569,7 +969,27 @@
       "pred_high_q90": 1515.94,
       "direction": "NEUTRAL",
       "confidence": 0.4645,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "POSITIVE",
+          "detail": "US Pharma/FDA: 20D RS +0.25% vs Nifty · ADX(14) 42.6 (ACTIVE)",
+          "weight": 0.467
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 0.72x 20D avg · RSI(5) 66.8 · -2.1% vs 20D high",
+          "weight": 0.384
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEUTRAL",
+          "detail": "ATR(14) 2.01% · Est Gap -0.10% · India VIX 14.4",
+          "weight": 0.15
+        }
+      ]
     },
     {
       "tech_tier": "NON_TECH",
@@ -596,7 +1016,27 @@
       "pred_high_q90": 2164.8,
       "direction": "NEUTRAL",
       "confidence": 0.4625,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "POSITIVE",
+          "detail": "US Pharma/FDA: 20D RS +0.25% vs Nifty · ADX(14) 42.6 (ACTIVE)",
+          "weight": 0.446
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 0.64x 20D avg · RSI(5) 67.7 · -1.9% vs 20D high",
+          "weight": 0.408
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEUTRAL",
+          "detail": "ATR(14) 2.01% · Est Gap -0.12% · India VIX 14.4",
+          "weight": 0.146
+        }
+      ]
     },
     {
       "tech_tier": "NON_TECH",
@@ -623,7 +1063,27 @@
       "pred_high_q90": 1977.51,
       "direction": "NEUTRAL",
       "confidence": 0.4565,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "POSITIVE",
+          "detail": "US Pharma/FDA: 20D RS +0.25% vs Nifty · ADX(14) 42.6 (ACTIVE)",
+          "weight": 0.5
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 0.83x 20D avg · RSI(5) 64.1 · -1.7% vs 20D high",
+          "weight": 0.327
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEUTRAL",
+          "detail": "ATR(14) 2.16% · Est Gap -0.11% · India VIX 14.4",
+          "weight": 0.173
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -650,7 +1110,27 @@
       "pred_high_q90": 1801.67,
       "direction": "NEUTRAL",
       "confidence": 0.3763,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "US Sector ETF (CIBR)",
+          "impact": "NEGATIVE",
+          "detail": "CIBR -2.59% (1D) / +7.25% (5D) · β=0.72, 34% US rev",
+          "weight": 0.386
+        },
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "POSITIVE",
+          "detail": "Post-Quantum Cryptography & Cybersecurity: 20D RS +4.55% vs Nifty · ADX(14) 22.9 (ACTIVE)",
+          "weight": 0.362
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "NEUTRAL",
+          "detail": "RelVol 0.48x 20D avg · RSI(5) 66.4 · -5.0% vs 20D high",
+          "weight": 0.252
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -677,7 +1157,27 @@
       "pred_high_q90": 1651.63,
       "direction": "NEUTRAL",
       "confidence": 0.373,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 2.14x 20D avg · RSI(5) 85.6 · -0.0% vs 20D high",
+          "weight": 0.44
+        },
+        {
+          "label": "US Sector ETF (CIBR)",
+          "impact": "NEGATIVE",
+          "detail": "CIBR -2.59% (1D) / +7.25% (5D) · β=0.88, 65% US rev",
+          "weight": 0.298
+        },
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "POSITIVE",
+          "detail": "Post-Quantum Cryptography & Cybersecurity: 20D RS +4.55% vs Nifty · ADX(14) 22.9 (ACTIVE)",
+          "weight": 0.261
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -704,7 +1204,27 @@
       "pred_high_q90": 323.76,
       "direction": "NEUTRAL",
       "confidence": 0.3724,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 2.03x 20D avg · RSI(5) 69.5 · -8.3% vs 20D high",
+          "weight": 0.518
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEGATIVE",
+          "detail": "ATR(14) 4.02% · Est Gap -0.45% · India VIX 14.4",
+          "weight": 0.252
+        },
+        {
+          "label": "US Sector ETF (IGV)",
+          "impact": "NEGATIVE",
+          "detail": "IGV -1.34% (1D) / +0.87% (5D) · β=0.96, 82% US rev",
+          "weight": 0.23
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -731,7 +1251,27 @@
       "pred_high_q90": 4634.26,
       "direction": "BEARISH",
       "confidence": 0.3718,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "US Sector ETF (CIBR)",
+          "impact": "NEGATIVE",
+          "detail": "CIBR -2.59% (1D) / +7.25% (5D) · β=0.86, 55% US rev",
+          "weight": 0.374
+        },
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "POSITIVE",
+          "detail": "Post-Quantum Cryptography & Cybersecurity: 20D RS +4.55% vs Nifty · ADX(14) 22.9 (ACTIVE)",
+          "weight": 0.334
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 0.59x 20D avg · RSI(5) 74.5 · -1.2% vs 20D high",
+          "weight": 0.293
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -758,7 +1298,27 @@
       "pred_high_q90": 315.42,
       "direction": "BEARISH",
       "confidence": 0.3506,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "US Sector ETF (CIBR)",
+          "impact": "NEGATIVE",
+          "detail": "CIBR -2.59% (1D) / +7.25% (5D) · β=0.92, 70% US rev",
+          "weight": 0.385
+        },
+        {
+          "label": "ADX / RS Sector Momentum",
+          "impact": "POSITIVE",
+          "detail": "Post-Quantum Cryptography & Cybersecurity: 20D RS +4.55% vs Nifty · ADX(14) 22.9 (ACTIVE)",
+          "weight": 0.332
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "NEUTRAL",
+          "detail": "RelVol 0.27x 20D avg · RSI(5) 64.1 · -4.7% vs 20D high",
+          "weight": 0.283
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -785,7 +1345,27 @@
       "pred_high_q90": 218.41,
       "direction": "BEARISH",
       "confidence": 0.3488,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 1.75x 20D avg · RSI(5) 80.6 · -2.7% vs 20D high",
+          "weight": 0.527
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEGATIVE",
+          "detail": "ATR(14) 4.07% · Est Gap -0.46% · India VIX 14.4",
+          "weight": 0.244
+        },
+        {
+          "label": "US Sector ETF (IGV)",
+          "impact": "NEGATIVE",
+          "detail": "IGV -1.34% (1D) / +0.87% (5D) · β=0.98, 90% US rev",
+          "weight": 0.229
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -812,7 +1392,27 @@
       "pred_high_q90": 209.61,
       "direction": "BEARISH",
       "confidence": 0.2677,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 1.33x 20D avg · RSI(5) 78.3 · -0.4% vs 20D high",
+          "weight": 0.495
+        },
+        {
+          "label": "US Sector ETF (IGV)",
+          "impact": "NEGATIVE",
+          "detail": "IGV -1.34% (1D) / +0.87% (5D) · β=0.91, 61% US rev",
+          "weight": 0.271
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEGATIVE",
+          "detail": "ATR(14) 2.62% · Est Gap -0.43% · India VIX 14.4",
+          "weight": 0.235
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -839,7 +1439,27 @@
       "pred_high_q90": 6585.14,
       "direction": "BEARISH",
       "confidence": 0.2608,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "US Sector ETF (IGV)",
+          "impact": "NEGATIVE",
+          "detail": "IGV -1.34% (1D) / +0.87% (5D) · β=1.15, 80% US rev",
+          "weight": 0.355
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 0.89x 20D avg · RSI(5) 70.2 · -1.2% vs 20D high",
+          "weight": 0.354
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEGATIVE",
+          "detail": "ATR(14) 2.80% · Est Gap -0.54% · India VIX 14.4",
+          "weight": 0.291
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -866,7 +1486,27 @@
       "pred_high_q90": 306.83,
       "direction": "BEARISH",
       "confidence": 0.2603,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEGATIVE",
+          "detail": "ATR(14) 3.37% · Est Gap -0.40% · India VIX 14.4",
+          "weight": 0.382
+        },
+        {
+          "label": "US Sector ETF (IGV)",
+          "impact": "NEGATIVE",
+          "detail": "IGV -1.34% (1D) / +0.87% (5D) · β=0.86, 68% US rev",
+          "weight": 0.374
+        },
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "NEUTRAL",
+          "detail": "RelVol 0.96x 20D avg · RSI(5) 69.5 · -3.1% vs 20D high",
+          "weight": 0.244
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -893,7 +1533,27 @@
       "pred_high_q90": 1287.16,
       "direction": "BEARISH",
       "confidence": 0.2506,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 0.96x 20D avg · RSI(5) 82.5 · -0.7% vs 20D high",
+          "weight": 0.416
+        },
+        {
+          "label": "US Sector ETF (IGV)",
+          "impact": "NEGATIVE",
+          "detail": "IGV -1.34% (1D) / +0.87% (5D) · β=0.95, 60% US rev",
+          "weight": 0.298
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEGATIVE",
+          "detail": "ATR(14) 2.98% · Est Gap -0.45% · India VIX 14.4",
+          "weight": 0.286
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -920,7 +1580,27 @@
       "pred_high_q90": 250.22,
       "direction": "BEARISH",
       "confidence": 0.2374,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 3.20x 20D avg · RSI(5) 68.4 · -9.2% vs 20D high",
+          "weight": 0.686
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEGATIVE",
+          "detail": "ATR(14) 3.74% · Est Gap -0.42% · India VIX 14.4",
+          "weight": 0.167
+        },
+        {
+          "label": "US Sector ETF (IGV)",
+          "impact": "NEGATIVE",
+          "detail": "IGV -1.34% (1D) / +0.87% (5D) · β=0.90, 62% US rev",
+          "weight": 0.147
+        }
+      ]
     },
     {
       "tech_tier": "HYBRID_IT_CYBER",
@@ -947,7 +1627,27 @@
       "pred_high_q90": 2335.58,
       "direction": "BEARISH",
       "confidence": 0.2281,
-      "catalyst_id": null
+      "catalyst_id": null,
+      "model_drivers": [
+        {
+          "label": "Volume & Price Momentum",
+          "impact": "POSITIVE",
+          "detail": "RelVol 0.31x 20D avg · RSI(5) 84.6 · -0.1% vs 20D high",
+          "weight": 0.568
+        },
+        {
+          "label": "Volatility & Gap Regime",
+          "impact": "NEGATIVE",
+          "detail": "ATR(14) 3.40% · Est Gap -0.46% · India VIX 14.4",
+          "weight": 0.227
+        },
+        {
+          "label": "US Sector ETF (IGV)",
+          "impact": "NEGATIVE",
+          "detail": "IGV -1.34% (1D) / +0.87% (5D) · β=0.98, 51% US rev",
+          "weight": 0.205
+        }
+      ]
     }
   ]
 }

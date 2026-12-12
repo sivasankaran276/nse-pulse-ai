@@ -27,11 +27,13 @@ import {
   type DashboardPayload,
   type TierFilter,
 } from "@/lib/api";
+import { AccuracyScorecardPanel } from "./AccuracyScorecardPanel";
 import { CatalystSplitPanel } from "./CatalystSplitPanel";
 import { HorizonSplitPanel } from "./HorizonSplitPanel";
 import { IntradayBoundsGrid } from "./IntradayBoundsGrid";
 import { LiveCandlestickPanel } from "./LiveCandlestickPanel";
 import { RegimeStrip } from "./RegimeStrip";
+import { StockDeepDiveDrawer } from "./StockDeepDiveDrawer";
 import { TopGainersTable } from "./TopGainersTable";
 import { UpperCircuitPanel } from "./UpperCircuitPanel";
 
@@ -159,6 +161,7 @@ export function TerminalDashboard() {
     useState<ObservedSectionId>("section-overview");
   const [actionableOnly, setActionableOnly] = useState(true);
   const [tierFilter, setTierFilter] = useState<TierFilter>("ALL_TECH");
+  const [selectedTicker, setSelectedTicker] = useState<string | null>(null);
 
   const refreshData = useCallback(async () => {
     setRefreshing(true);
@@ -240,12 +243,7 @@ export function TerminalDashboard() {
   }, []);
 
   const handleSelectTicker = useCallback((ticker: string) => {
-    setTickerSearch(ticker);
-    setActiveSection("section-ranges");
-    const el = document.getElementById("section-ranges");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    setSelectedTicker(ticker);
   }, []);
 
   const handleSelectCatalyst = useCallback((catalystId: string) => {
@@ -774,6 +772,13 @@ export function TerminalDashboard() {
         {/* Top Regime Strip */}
         <RegimeStrip regime={data.regime} />
 
+        {/* Phase 10: Verified Model Receipts (Rolling 30-Day Walk-Forward Scorecard) */}
+        <AccuracyScorecardPanel
+          scorecard={data.accuracyScorecard}
+          trackedUniverseCount={tierCounts.total}
+          onSelectTicker={handleSelectTicker}
+        />
+
         {/* Panel 1: Bullish vs. Bearish / Loss Risk Catalysts */}
         <CatalystSplitPanel
           catalysts={data.catalysts}
@@ -801,6 +806,7 @@ export function TerminalDashboard() {
           }}
           searchQuery={tickerSearch}
           onSearchChange={setTickerSearch}
+          onSelectTicker={handleSelectTicker}
         />
 
         {/* Panel 4: Trading Horizon Split View */}
@@ -833,6 +839,13 @@ export function TerminalDashboard() {
           calibrated LightGBM quantile bounds &middot; Research terminal only.
         </footer>
       </main>
+
+      {/* Phase 10: Flagship Stock Deep-Dive Slide-Over Drawer */}
+      <StockDeepDiveDrawer
+        ticker={selectedTicker}
+        data={data}
+        onClose={() => setSelectedTicker(null)}
+      />
 
       {/* Mobile Native-Feel Frosted-Glass Bottom Navigation Dock (< md, 44px+ touch targets) */}
       <nav

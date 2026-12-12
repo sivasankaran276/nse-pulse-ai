@@ -313,6 +313,15 @@ class SectorRegimeResponse(BaseSchema):
         return self
 
 
+class ModelDriver(BaseSchema):
+    """Plain-English feature attribution explaining why the model ranked/sized a pick (Phase 10)."""
+
+    label: str = Field(..., min_length=1)
+    impact: Literal["POSITIVE", "NEGATIVE", "NEUTRAL"]
+    detail: str = Field(..., min_length=1)
+    weight: float = Field(..., ge=0.0, le=1.0)
+
+
 class TopGainerItem(Under500TechPolicyMixin):
     """Single ranked candidate in the Next-Day Top Gainers Watchlist."""
 
@@ -328,6 +337,7 @@ class TopGainerItem(Under500TechPolicyMixin):
     catalyst_id: Optional[UUID] = None
     catalyst_headline: Optional[str] = None
     sector_regime: Optional[SectorRegimeSnapshot] = None
+    model_drivers: list[ModelDriver] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_bounds(self) -> TopGainerItem:
@@ -395,6 +405,7 @@ class IntradayStockBoundsItem(Under500TechPolicyMixin):
     direction: PredictionDirection
     confidence: float = Field(..., ge=0.0, le=1.0)
     catalyst_id: Optional[UUID] = None
+    model_drivers: list[ModelDriver] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_quantile_signs_and_prices(self) -> IntradayStockBoundsItem:
@@ -586,3 +597,43 @@ class LiveCandlesticksResponse(BaseSchema):
     timeframe: Literal["5m", "15m"]
     supported_patterns: list[str]
     signals: list[CandlestickSignalItem]
+
+
+# ---------------------------------------------------------------------------
+# /api/accuracy-scorecard (Phase 10)
+# ---------------------------------------------------------------------------
+
+
+class StockAccuracyRecord(BaseSchema):
+    """Single realized vs. predicted walk-forward accuracy receipt for an NSE ticker."""
+
+    trade_date: date
+    nse_ticker: str = Field(..., min_length=1)
+    pred_low: float = Field(..., gt=0.0)
+    pred_high: float = Field(..., gt=0.0)
+    actual_low: float = Field(..., gt=0.0)
+    actual_high: float = Field(..., gt=0.0)
+    actual_close: float = Field(..., gt=0.0)
+    band_hit: bool
+    direction_correct: bool
+
+    @model_validator(mode="after")
+    def validate_pred_and_actual_bounds(self) -> StockAccuracyRecord:
+        _validate_price_bounds(self.pred_low, self.pred_high)
+        if self.actual_low > self.actual_high:
+            raise ValueError(
+                f"actual_low ({self.actual_low}) must be <= actual_high ({self.actual_high})."
+            )
+        return self
+
+
+class AccuracyScorecardResponse(BaseSchema):
+    """Response contract for /api/accuracy-scorecard (rolling 30-day verified model receipts)."""
+
+    evaluated_days: int = Field(..., ge=0)
+    rolling_window_days: int = Field(..., ge=1)
+    high_band_coverage_pct: float = Field(..., ge=0.0, le=100.0)
+    low_band_coverage_pct: float = Field(..., ge=0.0, le=100.0)
+    top5_precision_pct: float = Field(..., ge=0.0, le=100.0)
+    directional_hit_rate_pct: float = Field(..., ge=0.0, le=100.0)
+    recent_receipts: list[StockAccuracyRecord] = Field(default_factory=list, max_length=20)

@@ -174,7 +174,8 @@ export function TopGainersTable({
         {displayedItems.map((item) => (
           <article
             key={item.nse_ticker}
-            className="rounded-xl border border-white/[0.07] bg-[#090f1d]/90 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-200 hover:border-white/[0.15]"
+            onClick={() => onSelectTicker(item.nse_ticker)}
+            className="cursor-pointer rounded-xl border border-white/[0.07] bg-[#090f1d]/90 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-200 hover:border-[#38bdf8]/40"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="flex min-w-0 items-start gap-2.5">
@@ -183,7 +184,10 @@ export function TopGainersTable({
                 </div>
                 <button
                   type="button"
-                  onClick={() => onSelectTicker(item.nse_ticker)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelectTicker(item.nse_ticker);
+                  }}
                   className="min-w-0 text-left"
                 >
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -256,7 +260,10 @@ export function TopGainersTable({
             {item.catalyst_id && item.catalyst_headline ? (
               <button
                 type="button"
-                onClick={() => onSelectCatalyst(item.catalyst_id!)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelectCatalyst(item.catalyst_id!);
+                }}
                 className="mt-2.5 flex min-h-[42px] w-full items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.025] px-2.5 py-2 text-left transition-all duration-200 hover:border-[#f59e0b]/45 hover:bg-[#f59e0b]/[0.08]"
               >
                 <Link2 className="h-3.5 w-3.5 shrink-0 text-[#f59e0b]" />
@@ -331,7 +338,8 @@ export function TopGainersTable({
             {displayedItems.map((item) => (
               <tr
                 key={item.nse_ticker}
-                className="transition-all duration-200 hover:bg-white/[0.035] hover:shadow-[inset_2px_0_0_rgba(56,189,248,0.65)]"
+                onClick={() => onSelectTicker(item.nse_ticker)}
+                className="cursor-pointer transition-all duration-200 hover:bg-white/[0.035] hover:shadow-[inset_2px_0_0_rgba(56,189,248,0.65)]"
               >
                 <td className="py-3 pr-3 pl-2.5">
                   <RankBadge rank={item.top_gainer_rank} />
@@ -418,7 +426,10 @@ export function TopGainersTable({
                   {item.catalyst_id && item.catalyst_headline ? (
                     <button
                       type="button"
-                      onClick={() => onSelectCatalyst(item.catalyst_id!)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectCatalyst(item.catalyst_id!);
+                      }}
                       className="group flex max-w-[290px] items-start gap-1.5 rounded-lg border border-white/[0.08] bg-[#070b15]/90 px-2.5 py-1.5 text-left transition-all duration-200 hover:border-[#f59e0b]/45 hover:bg-[#f59e0b]/[0.08]"
                     >
                       <Link2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#f59e0b]/85" />

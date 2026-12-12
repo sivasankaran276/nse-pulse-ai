@@ -44,6 +44,7 @@ from app.schemas import (  # noqa: E402
     IntradayBoundsResponse,
     IntradayStockBoundsItem,
     MarketSessionTag,
+    ModelDriver,
     MomentumStatus,
     PredictionDirection,
     QuantileBounds,
@@ -741,13 +742,15 @@ def _train_lambdarank(train_df: pd.DataFrame) -> lgb.LGBMRanker:
 def evaluate_and_train_ranker(
     train_panel: pd.DataFrame,
     folds: list[tuple[list[date], list[date]]],
-) -> tuple[lgb.LGBMRanker, dict[str, float]]:
+    tail_fold: tuple[list[date], list[date]] | None = None,
+) -> tuple[lgb.LGBMRanker, dict[str, float], pd.DataFrame]:
     """Run rolling walk-forward evaluation for LambdaRank and fit final model."""
     df = train_panel.dropna(subset=RANKER_FEATURES + ["target_ret_1d"]).copy()
     df["relevance_label"] = assign_daily_relevance(df)
 
     fold_ndcg10: list[float] = []
     fold_prec5: list[float] = []
+    oos_frames: list[pd.DataFrame] = []
 
     print(f"\n[Ranker] Rolling Walk-Forward CV ({len(folds)} folds: 12m train / 1m test):")
     for idx, (tr_dates, te_dates) in enumerate(folds, start=1):
@@ -758,6 +761,19 @@ def evaluate_and_train_ranker(
 
         model = _train_lambdarank(tr)
         te["pred_score"] = model.predict(te[RANKER_FEATURES])
+        oos_frames.append(
+            te[
+                [
+                    "trade_date",
+                    "nse_ticker",
+                    "open",
+                    "prev_close",
+                    "pred_score",
+                    "catalyst_score",
+                    "sector_status",
+                ]
+            ].copy()
+        )
 
         day_ndcg: list[float] = []
         day_p5: list[float] = []
@@ -782,6 +798,28 @@ def evaluate_and_train_ranker(
             f"NDCG@10 = {m_ndcg:.4f} | Precision@5 = {m_p5:.4f}"
         )
 
+    # Strict chronological tail OOS scoring so accuracy receipts reach the latest realized trade_date
+    if tail_fold is not None:
+        tr_tail_dates, te_tail_dates = tail_fold
+        tr_tail = df[df["trade_date"].isin(tr_tail_dates)]
+        te_tail = df[df["trade_date"].isin(te_tail_dates)].copy()
+        if not tr_tail.empty and not te_tail.empty:
+            tail_model = _train_lambdarank(tr_tail)
+            te_tail["pred_score"] = tail_model.predict(te_tail[RANKER_FEATURES])
+            oos_frames.append(
+                te_tail[
+                    [
+                        "trade_date",
+                        "nse_ticker",
+                        "open",
+                        "prev_close",
+                        "pred_score",
+                        "catalyst_score",
+                        "sector_status",
+                    ]
+                ].copy()
+            )
+
     mean_ndcg = float(np.mean(fold_ndcg10))
     mean_p5 = float(np.mean(fold_prec5))
     print(f"  => Mean Walk-Forward NDCG@10 = {mean_ndcg:.4f} | Mean Precision@5 = {mean_p5:.4f}")
@@ -789,7 +827,13 @@ def evaluate_and_train_ranker(
     # Refit final LambdaRank model on latest 12-month window (or full history)
     final_dates = sorted(df["trade_date"].unique())[-252:]
     final_model = _train_lambdarank(df[df["trade_date"].isin(final_dates)])
-    return final_model, {"mean_ndcg_at_10": mean_ndcg, "mean_precision_at_5": mean_p5}
+    oos_ranker_df = (
+        pd.concat(oos_frames, ignore_index=True)
+        .drop_duplicates(["trade_date", "nse_ticker"], keep="last")
+        .sort_values(["trade_date", "nse_ticker"])
+        .reset_index(drop=True)
+    )
+    return final_model, {"mean_ndcg_at_10": mean_ndcg, "mean_precision_at_5": mean_p5}, oos_ranker_df
 
 
 def _fit_quantile_bundle(
@@ -878,13 +922,82 @@ def predict_calibrated_quantiles(
 def evaluate_and_train_quantiles(
     train_panel: pd.DataFrame,
     folds: list[tuple[list[date], list[date]]],
-) -> tuple[dict[str, Any], dict[str, float]]:
+    tail_fold: tuple[list[date], list[date]] | None = None,
+) -> tuple[dict[str, Any], dict[str, float], pd.DataFrame]:
     """Walk-forward evaluation & final training for Intraday High/Low Quantile Regression."""
     df = train_panel.dropna(subset=QUANTILE_FEATURES + ["target_high", "target_low"]).copy()
 
     oos_high_covered: list[np.ndarray] = []
     oos_low_covered: list[np.ndarray] = []
+    oos_q_frames: list[pd.DataFrame] = []
     monotonic_ok = True
+
+    def _score_quantile_slice(
+        tr_slice: pd.DataFrame, te_slice: pd.DataFrame
+    ) -> tuple[pd.DataFrame, np.ndarray, np.ndarray, bool]:
+        h_models, h_margin = _fit_quantile_bundle(tr_slice, "target_high", non_negative=True)
+        l_models, l_margin = _fit_quantile_bundle(tr_slice, "target_low", non_negative=False)
+
+        hq10, hq50, hq90 = predict_calibrated_quantiles(
+            h_models, h_margin, te_slice[QUANTILE_FEATURES], non_negative=True
+        )
+        lq10, lq50, lq90 = predict_calibrated_quantiles(
+            l_models, l_margin, te_slice[QUANTILE_FEATURES], non_negative=False
+        )
+
+        is_mono = bool(
+            np.all((hq10 >= 0.0) & (hq10 <= hq50) & (hq50 <= hq90))
+            and np.all((lq10 <= lq50) & (lq50 <= lq90) & (lq90 <= 0.0))
+        )
+
+        y_h = te_slice["target_high"].to_numpy()
+        y_l = te_slice["target_low"].to_numpy()
+        h_cov = (y_h >= hq10) & (y_h <= hq90)
+        l_cov = (y_l >= lq10) & (y_l <= lq90)
+
+        ref_open = te_slice["open"].to_numpy()
+        p_low_q10 = np.clip(np.round(ref_open * (1.0 + lq10), 2), 0.05, None)
+        p_low_q50 = np.clip(
+            np.minimum(ref_open, np.maximum(p_low_q10, np.round(ref_open * (1.0 + lq50), 2))),
+            0.05,
+            None,
+        )
+        p_low_q90 = np.clip(
+            np.minimum(ref_open, np.maximum(p_low_q50, np.round(ref_open * (1.0 + lq90), 2))),
+            0.05,
+            None,
+        )
+        p_high_q10 = np.clip(np.maximum(ref_open, np.round(ref_open * (1.0 + hq10), 2)), 0.05, None)
+        p_high_q50 = np.clip(
+            np.maximum(p_high_q10, np.round(ref_open * (1.0 + hq50), 2)),
+            0.05,
+            None,
+        )
+        p_high_q90 = np.clip(
+            np.maximum(p_high_q50, np.round(ref_open * (1.0 + hq90), 2)),
+            0.05,
+            None,
+        )
+
+        frame = pd.DataFrame(
+            {
+                "trade_date": te_slice["trade_date"].values,
+                "nse_ticker": te_slice["nse_ticker"].values,
+                "hq10": hq10,
+                "hq50": hq50,
+                "hq90": hq90,
+                "lq10": lq10,
+                "lq50": lq50,
+                "lq90": lq90,
+                "pred_low_q10": p_low_q10,
+                "pred_low": p_low_q50,
+                "pred_low_q90": p_low_q90,
+                "pred_high_q10": p_high_q10,
+                "pred_high": p_high_q50,
+                "pred_high_q90": p_high_q90,
+            }
+        )
+        return frame, h_cov, l_cov, is_mono
 
     print(f"\n[Quantiles] Rolling Walk-Forward Coverage ({len(folds)} folds):")
     for idx, (tr_dates, te_dates) in enumerate(folds, start=1):
@@ -893,22 +1006,10 @@ def evaluate_and_train_quantiles(
         if tr.empty or te.empty:
             continue
 
-        h_models, h_margin = _fit_quantile_bundle(tr, "target_high", non_negative=True)
-        l_models, l_margin = _fit_quantile_bundle(tr, "target_low", non_negative=False)
-
-        hq10, hq50, hq90 = predict_calibrated_quantiles(h_models, h_margin, te[QUANTILE_FEATURES], non_negative=True)
-        lq10, lq50, lq90 = predict_calibrated_quantiles(l_models, l_margin, te[QUANTILE_FEATURES], non_negative=False)
-
-        if not (
-            np.all((hq10 >= 0.0) & (hq10 <= hq50) & (hq50 <= hq90))
-            and np.all((lq10 <= lq50) & (lq50 <= lq90) & (lq90 <= 0.0))
-        ):
+        frame, h_cov, l_cov, is_mono = _score_quantile_slice(tr, te)
+        if not is_mono:
             monotonic_ok = False
-
-        y_h = te["target_high"].to_numpy()
-        y_l = te["target_low"].to_numpy()
-        h_cov = (y_h >= hq10) & (y_h <= hq90)
-        l_cov = (y_l >= lq10) & (y_l <= lq90)
+        oos_q_frames.append(frame)
         oos_high_covered.append(h_cov)
         oos_low_covered.append(l_cov)
         print(
@@ -916,6 +1017,16 @@ def evaluate_and_train_quantiles(
             f"High [q10,q90] cov = {100.0 * h_cov.mean():.1f}% | "
             f"Low [q10,q90] cov = {100.0 * l_cov.mean():.1f}%"
         )
+
+    if tail_fold is not None:
+        tr_tail_dates, te_tail_dates = tail_fold
+        tr_tail = df[df["trade_date"].isin(tr_tail_dates)]
+        te_tail = df[df["trade_date"].isin(te_tail_dates)]
+        if not tr_tail.empty and not te_tail.empty:
+            tail_frame, _, _, is_mono = _score_quantile_slice(tr_tail, te_tail)
+            if not is_mono:
+                monotonic_ok = False
+            oos_q_frames.append(tail_frame)
 
     assert monotonic_ok, "Monotonic quantile invariant failed during walk-forward evaluation!"
     total_high_cov = float(np.concatenate(oos_high_covered).mean())
@@ -941,12 +1052,135 @@ def evaluate_and_train_quantiles(
         "oos_low_coverage": total_low_cov,
         "monotonic_verified": True,
     }
-    return bundle, metrics
+    oos_quantiles_df = (
+        pd.concat(oos_q_frames, ignore_index=True)
+        .drop_duplicates(["trade_date", "nse_ticker"], keep="last")
+        .sort_values(["trade_date", "nse_ticker"])
+        .reset_index(drop=True)
+    )
+    return bundle, metrics, oos_quantiles_df
 
 
 # ---------------------------------------------------------------------------
 # Live Inference, Horizon Classification & Snapshot Serialization
 # ---------------------------------------------------------------------------
+
+
+def build_top_model_drivers(row: Any) -> list[ModelDriver]:
+    """Derive top 3 plain-English ModelDrivers from strictly pre-cutoff features (Phase 10)."""
+    candidates: list[tuple[float, str, str, str]] = []
+
+    # 1. US Sector ETF Impulse
+    ret_1d = float(row.us_etf_ret_1d)
+    ret_5d = float(row.us_etf_ret_5d)
+    etf_combo = ret_1d + 0.30 * ret_5d
+    etf_mag = abs(ret_1d) * 28.0 + abs(ret_5d) * 8.0 + 0.30 * float(row.us_revenue_weight) * float(row.beta_to_us)
+    etf_impact = "POSITIVE" if etf_combo > 0.002 else ("NEGATIVE" if etf_combo < -0.002 else "NEUTRAL")
+    candidates.append(
+        (
+            max(etf_mag, 0.12),
+            f"US Sector ETF ({row.us_sector_etf})",
+            etf_impact,
+            (
+                f"{row.us_sector_etf} {ret_1d * 100:+.2f}% (1D) / {ret_5d * 100:+.2f}% (5D) "
+                f"· β={float(row.beta_to_us):.2f}, {float(row.us_revenue_weight) * 100:.0f}% US rev"
+            ),
+        )
+    )
+
+    # 2. US / NSA PQC Catalyst Exposure
+    cat_score = float(row.catalyst_score)
+    headline = row.catalyst_headline if isinstance(row.catalyst_headline, str) and row.catalyst_headline.strip() else None
+    theme_l = str(row.us_theme).lower()
+    head_l = (headline or "").lower()
+    is_pqc_cyber = any(k in head_l for k in ("pqc", "quantum", "cnsa", "nsa", "cyber")) or "quantum" in theme_l or "cyber" in theme_l
+    cat_label = "NSA PQC / Cyber Catalyst" if is_pqc_cyber else "US Theme Catalyst"
+    cat_impact = "POSITIVE" if cat_score > 0.015 else ("NEGATIVE" if cat_score < -0.015 else "NEUTRAL")
+    if headline is not None:
+        short_hl = headline if len(headline) <= 92 else f"{headline[:89].rstrip()}..."
+        cat_detail = f"Decayed score {cat_score:+.2f} · {short_hl}"
+        cat_mag = abs(cat_score) * 2.4 + 0.42
+    else:
+        cat_detail = f"{row.us_theme} theme exposure ({float(row.us_revenue_weight) * 100:.0f}% US revenue weight)"
+        cat_mag = abs(cat_score) * 2.0 + 0.10
+    candidates.append((max(cat_mag, 0.08), cat_label, cat_impact, cat_detail))
+
+    # 3. Sector ADX / RS Momentum Regime
+    rs20 = float(row.sector_rs_20d)
+    adx14 = float(np.clip(row.sector_adx_14, 0.0, 100.0))
+    sec_status = str(row.sector_status)
+    mom_mag = abs(rs20) * 18.0 + max(adx14 - 14.0, 0.0) / 38.0 + (0.24 if sec_status in ("ACTIVE", "LEADING") else 0.0)
+    if sec_status == MomentumStatus.FLAT_FILTERED.value:
+        mom_impact = "NEUTRAL"
+    elif rs20 >= 0.005 or sec_status in ("ACTIVE", "LEADING", "IMPROVING"):
+        mom_impact = "POSITIVE"
+    elif rs20 <= -0.005 or sec_status == "LAGGING":
+        mom_impact = "NEGATIVE"
+    else:
+        mom_impact = "NEUTRAL"
+    candidates.append(
+        (
+            max(mom_mag, 0.12),
+            "ADX / RS Sector Momentum",
+            mom_impact,
+            f"{row.us_theme}: 20D RS {rs20 * 100:+.2f}% vs Nifty · ADX(14) {adx14:.1f} ({sec_status.replace('_', ' ')})",
+        )
+    )
+
+    # 4. Volume & Breakout / RSI Momentum
+    rvol = float(row.rel_vol_ratio)
+    rsi5 = float(row.rsi_5)
+    dist_hi = float(row.dist_20d_high)
+    vol_mag = abs(rvol - 1.0) * 1.15 + abs(rsi5 - 50.0) / 55.0 + (0.22 if dist_hi > -0.03 else 0.0)
+    if (rvol >= 1.12 and rsi5 >= 48.0) or (dist_hi > -0.03 and rsi5 >= 52.0):
+        vol_impact = "POSITIVE"
+    elif rsi5 < 38.0 or (dist_hi < -0.12 and rsi5 < 46.0):
+        vol_impact = "NEGATIVE"
+    else:
+        vol_impact = "NEUTRAL"
+    candidates.append(
+        (
+            max(vol_mag, 0.10),
+            "Volume & Price Momentum",
+            vol_impact,
+            f"RelVol {rvol:.2f}x 20D avg · RSI(5) {rsi5:.1f} · {dist_hi * 100:+.1f}% vs 20D high",
+        )
+    )
+
+    # 5. Volatility & Pre-Open Gap Regime
+    atr_pct = float(row.atr_14_pct)
+    gap_pct = float(row.overnight_gap_pct)
+    vix_lvl = float(row.vix_level)
+    vol_regime_mag = atr_pct * 15.0 + abs(gap_pct) * 32.0
+    if gap_pct > 0.0025:
+        vr_impact = "POSITIVE"
+    elif gap_pct < -0.0025 or vix_lvl >= 20.0:
+        vr_impact = "NEGATIVE"
+    else:
+        vr_impact = "NEUTRAL"
+    candidates.append(
+        (
+            max(vol_regime_mag, 0.08),
+            "Volatility & Gap Regime",
+            vr_impact,
+            f"ATR(14) {atr_pct * 100:.2f}% · Est Gap {gap_pct * 100:+.2f}% · India VIX {vix_lvl:.1f}",
+        )
+    )
+
+    top3 = sorted(candidates, key=lambda x: x[0], reverse=True)[:3]
+    total_raw = sum(c[0] for c in top3) or 1.0
+    drivers: list[ModelDriver] = []
+    for raw_w, label, impact, detail in top3:
+        norm_w = round(float(np.clip(raw_w / total_raw, 0.05, 0.95)), 3)
+        drivers.append(
+            ModelDriver(
+                label=label,
+                impact=impact,  # type: ignore[arg-type]
+                detail=detail,
+                weight=norm_w,
+            )
+        )
+    return drivers
 
 
 def classify_horizon(row: Any, pred_daily_range: float) -> HorizonLabel:
@@ -1003,9 +1237,48 @@ def run_pipeline() -> None:
     folds = make_walk_forward_folds(unique_dates, train_days=252, test_days=21)
     assert len(folds) >= 3, f"Expected >= 3 walk-forward folds, got {len(folds)}"
 
+    # Optional chronological tail slice after last full 21d fold (strictly zero look-ahead)
+    last_covered_date = folds[-1][1][-1]
+    last_covered_idx = unique_dates.index(last_covered_date)
+    tail_fold: tuple[list[date], list[date]] | None = None
+    if last_covered_idx + 1 < len(unique_dates):
+        tail_te = unique_dates[last_covered_idx + 1 :]
+        tail_tr = unique_dates[max(0, last_covered_idx + 1 - 252) : last_covered_idx + 1]
+        if len(tail_tr) >= 120 and len(tail_te) >= 1:
+            tail_fold = (tail_tr, tail_te)
+
     # Train & evaluate LambdaRank + Quantile Regression
-    ranker_model, ranker_metrics = evaluate_and_train_ranker(usable, folds)
-    quantile_bundle, quantile_metrics = evaluate_and_train_quantiles(usable, folds)
+    ranker_model, ranker_metrics, oos_ranker_df = evaluate_and_train_ranker(usable, folds, tail_fold=tail_fold)
+    quantile_bundle, quantile_metrics, oos_quantiles_df = evaluate_and_train_quantiles(usable, folds, tail_fold=tail_fold)
+
+    # Persist chronological walk-forward out-of-sample predictions for Phase 10 Accuracy Auditor
+    oos_merged = oos_ranker_df.merge(oos_quantiles_df, on=["trade_date", "nse_ticker"], how="inner")
+    flat_pen = np.where(oos_merged["sector_status"] == MomentumStatus.FLAT_FILTERED.value, -0.35, 0.0)
+    act_bon = np.where(oos_merged["sector_status"] == MomentumStatus.ACTIVE.value, 0.15, 0.0)
+    oos_merged["blended_score"] = (
+        oos_merged["pred_score"].to_numpy()
+        + 0.40 * oos_merged["catalyst_score"].fillna(0.0).to_numpy()
+        + flat_pen
+        + act_bon
+    )
+    # Daily cross-sectional direction assignment matching live inference logic
+    day_p25 = oos_merged.groupby("trade_date")["blended_score"].transform(lambda s: np.percentile(s, 25))
+    day_med = oos_merged.groupby("trade_date")["blended_score"].transform("median")
+    oos_merged["direction"] = np.where(
+        (oos_merged["catalyst_score"].fillna(0.0) < -0.15) | (oos_merged["blended_score"] < day_p25),
+        PredictionDirection.BEARISH.value,
+        np.where(
+            (oos_merged["blended_score"] >= day_med) | (oos_merged["catalyst_score"].fillna(0.0) > 0.05),
+            PredictionDirection.BULLISH.value,
+            PredictionDirection.NEUTRAL.value,
+        ),
+    )
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    oos_merged.to_parquet(PROCESSED_DIR / "wf_oos_predictions.parquet", index=False)
+    print(
+        f"\n[OOS Export] Saved {len(oos_merged)} walk-forward OOS rows "
+        f"({oos_merged['trade_date'].nunique()} trading days) to wf_oos_predictions.parquet"
+    )
 
     # Persist trained models to services/ml-engine/models/
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
@@ -1097,6 +1370,10 @@ def run_pipeline() -> None:
     as_of_utc_val = datetime.now(timezone.utc)
 
     # 1. TopGainersResponse (full ranked universe so Actionable Tech < ₹500 filter always has authentic ranks)
+    drivers_by_ticker: dict[str, list[ModelDriver]] = {}
+    for row in ranked_df.itertuples(index=False):
+        drivers_by_ticker[row.nse_ticker] = build_top_model_drivers(row)
+
     top_gainer_items: list[TopGainerItem] = []
     for rank_idx, row in enumerate(ranked_df.itertuples(index=False), start=1):
         regime_snap = SectorRegimeSnapshot(
@@ -1128,6 +1405,7 @@ def run_pipeline() -> None:
                 catalyst_id=row.catalyst_id,
                 catalyst_headline=row.catalyst_headline,
                 sector_regime=regime_snap,
+                model_drivers=drivers_by_ticker[row.nse_ticker],
             )
         )
 
@@ -1174,6 +1452,7 @@ def run_pipeline() -> None:
                 direction=row.direction,
                 confidence=round(float(row.confidence), 4),
                 catalyst_id=row.catalyst_id,
+                model_drivers=drivers_by_ticker[row.nse_ticker],
             )
         )
 

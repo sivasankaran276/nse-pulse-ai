@@ -9,6 +9,7 @@ Endpoints:
   - GET /api/horizon-picks
   - GET /api/upper-circuit
   - GET /api/live-candlesticks
+  - GET /api/accuracy-scorecard
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ValidationError
 
 from app.schemas import (
+    AccuracyScorecardResponse,
     CatalystsResponse,
     HorizonPicksResponse,
     IntradayBoundsResponse,
@@ -44,6 +46,7 @@ SNAPSHOT_FILES = (
     "sector_regimes.json",
     "upper_circuit.json",
     "live_candlesticks.json",
+    "accuracy_scorecard.json",
 )
 
 TModel = TypeVar("TModel", bound=BaseModel)
@@ -158,3 +161,9 @@ def get_live_candlesticks(
         supported_patterns=snapshot.supported_patterns,
         signals=[sig for sig in snapshot.signals if sig.timeframe == timeframe],
     )
+
+
+@app.get("/api/accuracy-scorecard", response_model=AccuracyScorecardResponse)
+def get_accuracy_scorecard() -> AccuracyScorecardResponse:
+    """Return rolling 30-day walk-forward model accuracy scorecard and graded receipts."""
+    return _load_validated_snapshot("accuracy_scorecard.json", AccuracyScorecardResponse)

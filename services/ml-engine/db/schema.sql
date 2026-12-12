@@ -296,3 +296,23 @@ ALTER TABLE candlestick_signals
 
 CREATE INDEX IF NOT EXISTS idx_candlestick_signals_detected
     ON candlestick_signals (timeframe, detected_at_utc DESC, confidence DESC);
+
+-- 8. Verified Model Accuracy Receipts (Phase 10)
+CREATE TABLE IF NOT EXISTS model_accuracy_receipts (
+    trade_date DATE NOT NULL,
+    nse_ticker TEXT NOT NULL,
+    pred_low NUMERIC(12, 4) NOT NULL CHECK (pred_low > 0),
+    pred_high NUMERIC(12, 4) NOT NULL CHECK (pred_high > 0),
+    actual_low NUMERIC(12, 4) NOT NULL CHECK (actual_low > 0),
+    actual_high NUMERIC(12, 4) NOT NULL CHECK (actual_high > 0),
+    actual_close NUMERIC(12, 4) NOT NULL CHECK (actual_close > 0),
+    band_hit BOOLEAN NOT NULL,
+    direction_correct BOOLEAN NOT NULL,
+    audited_utc TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (trade_date, nse_ticker),
+    CONSTRAINT chk_mar_pred_bounds CHECK (pred_low <= pred_high),
+    CONSTRAINT chk_mar_actual_bounds CHECK (actual_low <= actual_high)
+);
+
+CREATE INDEX IF NOT EXISTS idx_model_accuracy_receipts_date
+    ON model_accuracy_receipts (trade_date DESC, nse_ticker);

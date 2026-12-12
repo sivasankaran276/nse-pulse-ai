@@ -49,12 +49,16 @@ function PickRow({
 
   return (
     <div
-      className={`rounded-xl border border-white/[0.07] border-l-2 bg-[#090f1d]/90 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-200 hover:border-white/[0.15] ${railClass}`}
+      onClick={() => onSelectTicker(item.nse_ticker)}
+      className={`cursor-pointer rounded-xl border border-white/[0.07] border-l-2 bg-[#090f1d]/90 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-200 hover:border-[#38bdf8]/40 ${railClass}`}
     >
       <div className="flex items-start justify-between gap-2">
         <button
           type="button"
-          onClick={() => onSelectTicker(item.nse_ticker)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelectTicker(item.nse_ticker);
+          }}
           className="min-w-0 text-left"
         >
           <div className="flex flex-wrap items-center gap-1.5">

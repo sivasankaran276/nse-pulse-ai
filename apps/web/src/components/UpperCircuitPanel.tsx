@@ -295,10 +295,11 @@ export function UpperCircuitPanel({
               return (
                 <article
                   key={item.nse_ticker}
-                  className={`rounded-xl border p-4 transition-all duration-200 ${
+                  onClick={() => onSelectTicker(item.nse_ticker)}
+                  className={`cursor-pointer rounded-xl border p-4 transition-all duration-200 ${
                     item.near_upper_circuit
                       ? "border-[#f59e0b]/45 bg-gradient-to-b from-[#f59e0b]/[0.11] via-[#0b1120]/95 to-[#090f1d]/95 shadow-[0_0_30px_rgba(245,158,11,0.16),inset_0_1px_0_rgba(251,191,36,0.18)] ring-1 ring-[#f59e0b]/20 hover:border-[#f59e0b]/70"
-                      : "border-white/[0.07] bg-[#090f1d]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] hover:border-white/[0.15]"
+                      : "border-white/[0.07] bg-[#090f1d]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] hover:border-[#38bdf8]/40"
                   }`}
                 >
                   {/* Card Header */}
@@ -307,7 +308,10 @@ export function UpperCircuitPanel({
                       <div className="flex flex-wrap items-center gap-1.5">
                         <button
                           type="button"
-                          onClick={() => onSelectTicker(item.nse_ticker)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onSelectTicker(item.nse_ticker);
+                          }}
                           className="inline-flex items-center gap-0.5 font-mono text-sm font-bold text-slate-50 transition-colors hover:text-[#38bdf8]"
                         >
                           {item.nse_ticker}

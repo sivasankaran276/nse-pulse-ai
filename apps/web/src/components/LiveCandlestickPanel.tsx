@@ -621,14 +621,18 @@ export function LiveCandlestickPanel({
             return (
               <article
                 key={`${sig.nse_ticker}-${sig.timeframe}-${sig.pattern_name}-${sig.detected_at_utc}`}
-                className="rounded-xl border border-white/[0.07] bg-[#090f1d]/90 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-200 hover:border-white/[0.15]"
+                onClick={() => onSelectTicker(sig.nse_ticker)}
+                className="cursor-pointer rounded-xl border border-white/[0.07] bg-[#090f1d]/90 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-200 hover:border-[#38bdf8]/40"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <button
                         type="button"
-                        onClick={() => onSelectTicker(sig.nse_ticker)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onSelectTicker(sig.nse_ticker);
+                        }}
                         className="inline-flex items-center gap-0.5 font-mono text-sm font-bold text-slate-50 transition-colors hover:text-[#38bdf8]"
                       >
                         {sig.nse_ticker}

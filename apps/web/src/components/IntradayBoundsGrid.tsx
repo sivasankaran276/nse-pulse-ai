@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BarChart3, Search, X } from "lucide-react";
+import { ArrowUpRight, BarChart3, Search, X } from "lucide-react";
 import {
   formatInr,
   formatPct,
@@ -21,6 +21,7 @@ interface IntradayBoundsGridProps {
   onShowAllStocks?: () => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
+  onSelectTicker: (ticker: string) => void;
 }
 
 type SortKey = "range" | "confidence" | "ticker";
@@ -127,6 +128,7 @@ export function IntradayBoundsGrid({
   onShowAllStocks,
   searchQuery,
   onSearchChange,
+  onSelectTicker,
 }: IntradayBoundsGridProps) {
   const [directionFilter, setDirectionFilter] = useState<
     "ALL" | PredictionDirection
@@ -271,14 +273,23 @@ export function IntradayBoundsGrid({
             return (
               <article
                 key={item.nse_ticker}
-                className="rounded-xl border border-white/[0.07] bg-[#090f1d]/90 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-200 hover:border-white/[0.15]"
+                onClick={() => onSelectTicker(item.nse_ticker)}
+                className="group cursor-pointer rounded-xl border border-white/[0.07] bg-[#090f1d]/90 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-200 hover:border-[#38bdf8]/45 hover:shadow-[0_0_24px_rgba(56,189,248,0.1)]"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-mono text-sm font-bold text-slate-50">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onSelectTicker(item.nse_ticker);
+                        }}
+                        className="inline-flex items-center gap-1 font-mono text-sm font-bold text-slate-50 transition-colors group-hover:text-[#38bdf8]"
+                      >
                         {item.nse_ticker}
-                      </h3>
+                        <ArrowUpRight className="h-3 w-3 text-slate-500 transition-colors group-hover:text-[#38bdf8]" />
+                      </button>
                       <TradeSuggestionBadge
                         suggestion={item.trade_suggestion}
                         techTier={item.tech_tier}

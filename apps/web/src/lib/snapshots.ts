@@ -11,7 +11,8 @@ export type SnapshotEndpoint =
   | "intraday-bounds"
   | "horizon-picks"
   | "upper-circuit"
-  | "live-candlesticks";
+  | "live-candlesticks"
+  | "accuracy-scorecard";
 
 const SNAPSHOT_FILE_MAP: Record<SnapshotEndpoint, string> = {
   regime: "sector_regimes.json",
@@ -21,6 +22,7 @@ const SNAPSHOT_FILE_MAP: Record<SnapshotEndpoint, string> = {
   "horizon-picks": "horizon_picks.json",
   "upper-circuit": "upper_circuit.json",
   "live-candlesticks": "live_candlesticks.json",
+  "accuracy-scorecard": "accuracy_scorecard.json",
 };
 
 const CACHE_HEADERS = {

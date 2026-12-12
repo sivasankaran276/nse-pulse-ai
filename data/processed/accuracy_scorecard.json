@@ -1,0 +1,230 @@
+{
+  "evaluated_days": 30,
+  "rolling_window_days": 30,
+  "high_band_coverage_pct": 78.55,
+  "low_band_coverage_pct": 81.6,
+  "top5_precision_pct": 17.33,
+  "directional_hit_rate_pct": 51.67,
+  "recent_receipts": [
+    {
+      "trade_date": "2026-12-09",
+      "nse_ticker": "INFY",
+      "pred_low": 1198.44,
+      "pred_high": 1285.6,
+      "actual_low": 1226.3,
+      "actual_high": 1258.6,
+      "actual_close": 1252.8,
+      "band_hit": true,
+      "direction_correct": true
+    },
+    {
+      "trade_date": "2026-12-09",
+      "nse_ticker": "LATENTVIEW",
+      "pred_low": 197.89,
+      "pred_high": 215.41,
+      "actual_low": 202.51,
+      "actual_high": 213.85,
+      "actual_close": 209.33,
+      "band_hit": true,
+      "direction_correct": true
+    },
+    {
+      "trade_date": "2026-12-09",
+      "nse_ticker": "TCS",
+      "pred_low": 2603.86,
+      "pred_high": 2769.38,
+      "actual_low": 2674.0,
+      "actual_high": 2743.0,
+      "actual_close": 2693.0,
+      "band_hit": true,
+      "direction_correct": true
+    },
+    {
+      "trade_date": "2026-12-09",
+      "nse_ticker": "SAKSOFT",
+      "pred_low": 143.95,
+      "pred_high": 160.41,
+      "actual_low": 144.76,
+      "actual_high": 177.9,
+      "actual_close": 164.86,
+      "band_hit": false,
+      "direction_correct": true
+    },
+    {
+      "trade_date": "2026-12-09",
+      "nse_ticker": "ONMOBILE",
+      "pred_low": 47.03,
+      "pred_high": 51.24,
+      "actual_low": 49.0,
+      "actual_high": 51.9,
+      "actual_close": 50.96,
+      "band_hit": false,
+      "direction_correct": true
+    },
+    {
+      "trade_date": "2026-12-08",
+      "nse_ticker": "MUTHOOTFIN",
+      "pred_low": 2469.31,
+      "pred_high": 2646.65,
+      "actual_low": 2548.9,
+      "actual_high": 2636.2,
+      "actual_close": 2620.0,
+      "band_hit": true,
+      "direction_correct": true
+    },
+    {
+      "trade_date": "2026-12-08",
+      "nse_ticker": "MANAPPURAM",
+      "pred_low": 259.37,
+      "pred_high": 281.77,
+      "actual_low": 268.75,
+      "actual_high": 277.75,
+      "actual_close": 275.85,
+      "band_hit": true,
+      "direction_correct": true
+    },
+    {
+      "trade_date": "2026-12-08",
+      "nse_ticker": "TAC",
+      "pred_low": 219.49,
+      "pred_high": 255.44,
+      "actual_low": 233.7,
+      "actual_high": 258.3,
+      "actual_close": 258.3,
+      "band_hit": false,
+      "direction_correct": true
+    },
+    {
+      "trade_date": "2026-12-08",
+      "nse_ticker": "SENCO",
+      "pred_low": 290.5,
+      "pred_high": 309.73,
+      "actual_low": 297.9,
+      "actual_high": 302.2,
+      "actual_close": 299.3,
+      "band_hit": true,
+      "direction_correct": false
+    },
+    {
+      "trade_date": "2026-12-08",
+      "nse_ticker": "SYRMA",
+      "pred_low": 1585.14,
+      "pred_high": 1722.75,
+      "actual_low": 1630.2,
+      "actual_high": 1677.0,
+      "actual_close": 1667.0,
+      "band_hit": true,
+      "direction_correct": true
+    },
+    {
+      "trade_date": "2026-12-07",
+      "nse_ticker": "TAC",
+      "pred_low": 229.95,
+      "pred_high": 269.23,
+      "actual_low": 246.0,
+      "actual_high": 254.4,
+      "actual_close": 246.0,
+      "band_hit": true,
+      "direction_correct": false
+    },
+    {
+      "trade_date": "2026-12-07",
+      "nse_ticker": "MANAPPURAM",
+      "pred_low": 259.71,
+      "pred_high": 281.02,
+      "actual_low": 266.3,
+      "actual_high": 278.55,
+      "actual_close": 268.85,
+      "band_hit": true,
+      "direction_correct": true
+    },
+    {
+      "trade_date": "2026-12-07",
+      "nse_ticker": "MUTHOOTFIN",
+      "pred_low": 2439.04,
+      "pred_high": 2616.33,
+      "actual_low": 2506.9,
+      "actual_high": 2592.4,
+      "actual_close": 2548.4,
+      "band_hit": true,
+      "direction_correct": true
+    },
+    {
+      "trade_date": "2026-12-07",
+      "nse_ticker": "DRREDDY",
+      "pred_low": 1364.5,
+      "pred_high": 1428.12,
+      "actual_low": 1392.1,
+      "actual_high": 1441.8,
+      "actual_close": 1437.0,
+      "band_hit": false,
+      "direction_correct": true
+    },
+    {
+      "trade_date": "2026-12-07",
+      "nse_ticker": "SUBEXLTD",
+      "pred_low": 19.55,
+      "pred_high": 21.4,
+      "actual_low": 19.89,
+      "actual_high": 20.6,
+      "actual_close": 20.02,
+      "band_hit": true,
+      "direction_correct": false
+    },
+    {
+      "trade_date": "2026-12-04",
+      "nse_ticker": "CGPOWER",
+      "pred_low": 794.47,
+      "pred_high": 843.11,
+      "actual_low": 808.1,
+      "actual_high": 823.6,
+      "actual_close": 815.8,
+      "band_hit": true,
+      "direction_correct": false
+    },
+    {
+      "trade_date": "2026-12-04",
+      "nse_ticker": "MANAPPURAM",
+      "pred_low": 258.63,
+      "pred_high": 278.59,
+      "actual_low": 261.65,
+      "actual_high": 271.4,
+      "actual_close": 266.85,
+      "band_hit": true,
+      "direction_correct": true
+    },
+    {
+      "trade_date": "2026-12-04",
+      "nse_ticker": "SYRMA",
+      "pred_low": 1553.71,
+      "pred_high": 1662.49,
+      "actual_low": 1566.0,
+      "actual_high": 1613.0,
+      "actual_close": 1608.3,
+      "band_hit": true,
+      "direction_correct": true
+    },
+    {
+      "trade_date": "2026-12-04",
+      "nse_ticker": "ONMOBILE",
+      "pred_low": 47.41,
+      "pred_high": 51.64,
+      "actual_low": 49.06,
+      "actual_high": 51.14,
+      "actual_close": 50.94,
+      "band_hit": true,
+      "direction_correct": true
+    },
+    {
+      "trade_date": "2026-12-04",
+      "nse_ticker": "SUBEXLTD",
+      "pred_low": 19.61,
+      "pred_high": 21.7,
+      "actual_low": 20.18,
+      "actual_high": 20.82,
+      "actual_close": 20.3,
+      "band_hit": true,
+      "direction_correct": false
+    }
+  ]
+}

@@ -105,7 +105,7 @@ function CatalystCard({
               key={`${item.id}-${t.nse_ticker}`}
               type="button"
               onClick={() => onSelectTicker(t.nse_ticker)}
-              title={`${t.company_name} (${t.us_sector_etf}) — tap to filter intraday bounds`}
+              title={`${t.company_name} (${t.us_sector_etf}) — inspect deep-dive chart & R:R calculator`}
               className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-slate-200 transition-all duration-200 hover:border-[#38bdf8]/50 hover:bg-[#38bdf8]/10 hover:text-sky-100 hover:shadow-[0_0_16px_rgba(56,189,248,0.18)] active:scale-[0.98]"
             >
               <span className="font-semibold">{t.nse_ticker}</span>

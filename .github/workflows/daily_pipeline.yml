@@ -57,7 +57,10 @@ jobs:
       - name: Step 5 — Live Intraday Candlestick Pattern Engine
         run: python services/ml-engine/pipelines/candlestick_engine.py
 
-      - name: Step 6 — Publish validated snapshots to Neon PostgreSQL
+      - name: Step 6 — Rolling 30-Day Walk-Forward Accuracy Auditor
+        run: python services/ml-engine/pipelines/accuracy_auditor.py
+
+      - name: Step 7 — Publish validated snapshots to Neon PostgreSQL
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             python services/ml-engine/pipelines/publish_to_neon.py --dry-run

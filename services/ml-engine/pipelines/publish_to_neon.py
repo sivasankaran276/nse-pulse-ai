@@ -6,9 +6,10 @@ Applies services/ml-engine/db/schema.sql idempotently and upserts:
   3. data/processed/sector_regimes.json             -> sector_regimes
   4. data/processed/upper_circuit.json              -> upper_circuit_watch
   5. data/processed/live_candlesticks.json          -> candlestick_signals
-  6. All 7 validated API JSON snapshots             -> api_snapshots
+  6. data/processed/accuracy_scorecard.json         -> model_accuracy_receipts
+  7. All 8 validated API JSON snapshots             -> api_snapshots
      (regime, catalysts, top-gainers, intraday-bounds, horizon-picks,
-      upper-circuit, live-candlesticks)
+      upper-circuit, live-candlesticks, accuracy-scorecard)
 
 Supports --dry-run to validate all schemas and inspect prepared SQL row counts
 without requiring DATABASE_URL.
@@ -31,6 +32,7 @@ if str(ML_ENGINE_DIR) not in sys.path:
     sys.path.insert(0, str(ML_ENGINE_DIR))
 
 from app.schemas import (  # noqa: E402
+    AccuracyScorecardResponse,
     CatalystsResponse,
     HorizonPicksResponse,
     IntradayBoundsResponse,
@@ -270,6 +272,42 @@ ON CONFLICT (nse_ticker, timeframe, pattern_name, detected_at_utc) DO UPDATE SET
     generated_utc = EXCLUDED.generated_utc;
 """
 
+UPSERT_ACCURACY_RECEIPT_SQL = """
+INSERT INTO model_accuracy_receipts (
+    trade_date,
+    nse_ticker,
+    pred_low,
+    pred_high,
+    actual_low,
+    actual_high,
+    actual_close,
+    band_hit,
+    direction_correct,
+    audited_utc
+)
+VALUES (
+    %(trade_date)s,
+    %(nse_ticker)s,
+    %(pred_low)s,
+    %(pred_high)s,
+    %(actual_low)s,
+    %(actual_high)s,
+    %(actual_close)s,
+    %(band_hit)s,
+    %(direction_correct)s,
+    NOW()
+)
+ON CONFLICT (trade_date, nse_ticker) DO UPDATE SET
+    pred_low = EXCLUDED.pred_low,
+    pred_high = EXCLUDED.pred_high,
+    actual_low = EXCLUDED.actual_low,
+    actual_high = EXCLUDED.actual_high,
+    actual_close = EXCLUDED.actual_close,
+    band_hit = EXCLUDED.band_hit,
+    direction_correct = EXCLUDED.direction_correct,
+    audited_utc = NOW();
+"""
+
 
 def prepare_payloads() -> dict[str, Any]:
     """Load, Pydantic-validate, and prepare all SQL upsert rows."""
@@ -311,6 +349,9 @@ def prepare_payloads() -> dict[str, Any]:
     )
     live_candlesticks = LiveCandlesticksResponse.model_validate_json(
         (PROCESSED_DIR / "live_candlesticks.json").read_text(encoding="utf-8")
+    )
+    accuracy_scorecard = AccuracyScorecardResponse.model_validate_json(
+        (PROCESSED_DIR / "accuracy_scorecard.json").read_text(encoding="utf-8")
     )
 
     all_catalyst_items = (
@@ -396,6 +437,21 @@ def prepare_payloads() -> dict[str, Any]:
         for sig in live_candlesticks.signals
     ]
 
+    accuracy_receipt_rows = [
+        {
+            "trade_date": rec.trade_date,
+            "nse_ticker": rec.nse_ticker,
+            "pred_low": rec.pred_low,
+            "pred_high": rec.pred_high,
+            "actual_low": rec.actual_low,
+            "actual_high": rec.actual_high,
+            "actual_close": rec.actual_close,
+            "band_hit": rec.band_hit,
+            "direction_correct": rec.direction_correct,
+        }
+        for rec in accuracy_scorecard.recent_receipts
+    ]
+
     snapshot_rows = [
         {
             "endpoint": "regime",
@@ -439,6 +495,12 @@ def prepare_payloads() -> dict[str, Any]:
             "feature_cutoff_utc": regime.feature_cutoff_utc,
             "payload": live_candlesticks.model_dump_json(),
         },
+        {
+            "endpoint": "accuracy-scorecard",
+            "trade_date": regime.trade_date,
+            "feature_cutoff_utc": regime.feature_cutoff_utc,
+            "payload": accuracy_scorecard.model_dump_json(),
+        },
     ]
 
     return {
@@ -448,6 +510,7 @@ def prepare_payloads() -> dict[str, Any]:
         "regime_rows": regime_rows,
         "upper_circuit_rows": upper_circuit_rows,
         "candlestick_rows": candlestick_rows,
+        "accuracy_receipt_rows": accuracy_receipt_rows,
         "snapshot_rows": snapshot_rows,
         "trade_date": regime.trade_date,
         "feature_cutoff_utc": regime.feature_cutoff_utc,
@@ -470,6 +533,7 @@ def publish_to_neon(dry_run: bool = False) -> None:
         print(f"  sector_regimes           : {len(prepared['regime_rows'])} rows ready")
         print(f"  upper_circuit_watch      : {len(prepared['upper_circuit_rows'])} rows ready")
         print(f"  candlestick_signals      : {len(prepared['candlestick_rows'])} rows ready")
+        print(f"  model_accuracy_receipts  : {len(prepared['accuracy_receipt_rows'])} rows ready")
         print(
             f"  api_snapshots            : {len(prepared['snapshot_rows'])} endpoints ready "
             f"({[r['endpoint'] for r in prepared['snapshot_rows']]})"
@@ -499,15 +563,18 @@ def publish_to_neon(dry_run: bool = False) -> None:
                 cur.executemany(UPSERT_UPPER_CIRCUIT_SQL, prepared["upper_circuit_rows"])
                 if prepared["candlestick_rows"]:
                     cur.executemany(UPSERT_CANDLESTICK_SIGNAL_SQL, prepared["candlestick_rows"])
+                if prepared["accuracy_receipt_rows"]:
+                    cur.executemany(UPSERT_ACCURACY_RECEIPT_SQL, prepared["accuracy_receipt_rows"])
                 cur.executemany(UPSERT_API_SNAPSHOT_SQL, prepared["snapshot_rows"])
 
     print("[publish_to_neon] Successfully published to Neon PostgreSQL:")
-    print(f"  us_india_exposure_map : {len(prepared['exposure_rows'])} upserted")
-    print(f"  catalysts             : {len(prepared['catalyst_rows'])} upserted")
-    print(f"  sector_regimes        : {len(prepared['regime_rows'])} upserted")
-    print(f"  upper_circuit_watch   : {len(prepared['upper_circuit_rows'])} upserted")
-    print(f"  candlestick_signals   : {len(prepared['candlestick_rows'])} upserted")
-    print(f"  api_snapshots         : {len(prepared['snapshot_rows'])} upserted")
+    print(f"  us_india_exposure_map   : {len(prepared['exposure_rows'])} upserted")
+    print(f"  catalysts               : {len(prepared['catalyst_rows'])} upserted")
+    print(f"  sector_regimes          : {len(prepared['regime_rows'])} upserted")
+    print(f"  upper_circuit_watch     : {len(prepared['upper_circuit_rows'])} upserted")
+    print(f"  candlestick_signals     : {len(prepared['candlestick_rows'])} upserted")
+    print(f"  model_accuracy_receipts : {len(prepared['accuracy_receipt_rows'])} upserted")
+    print(f"  api_snapshots           : {len(prepared['snapshot_rows'])} upserted")
 
 
 def main() -> None:
