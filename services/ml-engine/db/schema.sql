@@ -316,3 +316,26 @@ CREATE TABLE IF NOT EXISTS model_accuracy_receipts (
 
 CREATE INDEX IF NOT EXISTS idx_model_accuracy_receipts_date
     ON model_accuracy_receipts (trade_date DESC, nse_ticker);
+
+-- 9. Paper Trading Ledger (Phase 11)
+CREATE TABLE IF NOT EXISTS paper_trades (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    nse_ticker TEXT NOT NULL,
+    side TEXT NOT NULL CHECK (side IN ('BUY', 'SELL')),
+    tech_tier TEXT NOT NULL,
+    entry_price NUMERIC NOT NULL,
+    quantity INT NOT NULL CHECK (quantity > 0),
+    stop_loss NUMERIC,
+    target_price NUMERIC,
+    status TEXT NOT NULL DEFAULT 'OPEN' CHECK (status IN ('OPEN', 'CLOSED')),
+    exit_price NUMERIC,
+    opened_utc TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    closed_utc TIMESTAMPTZ,
+    notes TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_paper_trades_status_opened
+    ON paper_trades (status, opened_utc DESC);
+
+CREATE INDEX IF NOT EXISTS idx_paper_trades_ticker
+    ON paper_trades (nse_ticker);

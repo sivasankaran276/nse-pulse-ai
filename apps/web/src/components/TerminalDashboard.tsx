@@ -4,41 +4,80 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity,
   AlertCircle,
-  BarChart3,
+  Briefcase,
   CandlestickChart,
   Clock,
   Flame,
   Gauge,
-  Newspaper,
   Radio,
   RefreshCw,
+  Search,
   Shield,
   ShieldAlert,
   ShieldCheck,
+  Sparkles,
   TrendingUp,
 } from "lucide-react";
 import {
+  closePaperTrade,
+  createPaperTrade,
   fetchDashboardData,
+  fetchPaperTrades,
   formatCutoffLabel,
   formatSignedPct,
   getApiBaseUrl,
   isActionableTechUnder500,
   matchesPolicyFilter,
+  type CreatePaperTradeInput,
   type DashboardPayload,
+  type PaperTrade,
+  type PaperTradeStorageMode,
   type TierFilter,
 } from "@/lib/api";
 import { AccuracyScorecardPanel } from "./AccuracyScorecardPanel";
 import { CatalystSplitPanel } from "./CatalystSplitPanel";
+import {
+  CommandPalette,
+  type CommandPaletteMode,
+} from "./CommandPalette";
 import { HorizonSplitPanel } from "./HorizonSplitPanel";
 import { IntradayBoundsGrid } from "./IntradayBoundsGrid";
 import { LiveCandlestickPanel } from "./LiveCandlestickPanel";
+import { PaperPortfolioPanel } from "./PaperPortfolioPanel";
 import { RegimeStrip } from "./RegimeStrip";
 import { StockDeepDiveDrawer } from "./StockDeepDiveDrawer";
 import { TopGainersTable } from "./TopGainersTable";
 import { UpperCircuitPanel } from "./UpperCircuitPanel";
 
+const PAPER_TRADES_STORAGE_KEY = "nse_pulse_paper_trades_v1";
+
+function readLocalPaperTrades(): PaperTrade[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(PAPER_TRADES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed) ? (parsed as PaperTrade[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocalPaperTrades(trades: PaperTrade[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      PAPER_TRADES_STORAGE_KEY,
+      JSON.stringify(trades)
+    );
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
 const OBSERVED_SECTION_IDS = [
   "section-overview",
+  "section-portfolio",
   "section-catalysts",
   "section-gainers",
   "section-ranges",
@@ -51,9 +90,8 @@ type ObservedSectionId = (typeof OBSERVED_SECTION_IDS)[number];
 
 const MOBILE_DOCK_ITEMS = [
   { id: "section-overview", label: "Overview", icon: Radio },
-  { id: "section-catalysts", label: "Catalysts", icon: Newspaper },
+  { id: "section-portfolio", label: "Portfolio", icon: Briefcase },
   { id: "section-gainers", label: "Gainers", icon: Flame },
-  { id: "section-ranges", label: "Ranges", icon: BarChart3 },
   { id: "section-upper-circuit", label: "Circuit", icon: Gauge },
   { id: "section-candlesticks", label: "Candles", icon: CandlestickChart },
 ] as const;
@@ -162,6 +200,145 @@ export function TerminalDashboard() {
   const [actionableOnly, setActionableOnly] = useState(true);
   const [tierFilter, setTierFilter] = useState<TierFilter>("ALL_TECH");
   const [selectedTicker, setSelectedTicker] = useState<string | null>(null);
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const [commandPaletteMode, setCommandPaletteMode] =
+    useState<CommandPaletteMode>("search");
+  const [paperTrades, setPaperTrades] = useState<PaperTrade[]>([]);
+  const [paperTradesLoading, setPaperTradesLoading] = useState(true);
+  const [paperStorageMode, setPaperStorageMode] =
+    useState<PaperTradeStorageMode>("local_fallback");
+
+  const openCommandPalette = useCallback((mode: CommandPaletteMode = "search") => {
+    setCommandPaletteMode(mode);
+    setCommandPaletteOpen(true);
+  }, []);
+
+  // Global Ctrl+K / Cmd+K shortcut to toggle Command Palette
+  useEffect(() => {
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandPaletteOpen((prev) => {
+          if (!prev) {
+            setCommandPaletteMode("search");
+          }
+          return !prev;
+        });
+      }
+    };
+    window.addEventListener("keydown", handleGlobalKeyDown);
+    return () => window.removeEventListener("keydown", handleGlobalKeyDown);
+  }, []);
+
+  // Load paper trades (Neon PostgreSQL with graceful localStorage fallback)
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadPaperLedger() {
+      try {
+        const res = await fetchPaperTrades();
+        if (cancelled) return;
+        setPaperStorageMode(res.storage);
+        if (res.fallback) {
+          setPaperTrades(readLocalPaperTrades());
+        } else {
+          setPaperTrades(res.trades);
+        }
+      } catch {
+        if (!cancelled) {
+          setPaperStorageMode("local_fallback");
+          setPaperTrades(readLocalPaperTrades());
+        }
+      } finally {
+        if (!cancelled) {
+          setPaperTradesLoading(false);
+        }
+      }
+    }
+
+    void loadPaperLedger();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleTrackPaperTrade = useCallback(
+    async (
+      input: CreatePaperTradeInput
+    ): Promise<{ ok: boolean; error?: string; storage?: string }> => {
+      try {
+        const res = await createPaperTrade(input);
+        setPaperStorageMode(res.storage);
+        if (res.trade) {
+          const createdTrade = res.trade;
+          setPaperTrades((prev) => {
+            const next = [createdTrade, ...prev];
+            if (res.fallback) {
+              writeLocalPaperTrades(next);
+            }
+            return next;
+          });
+        }
+        return { ok: true, storage: res.storage };
+      } catch (err) {
+        return {
+          ok: false,
+          error:
+            err instanceof Error
+              ? err.message
+              : "Failed to record paper trade.",
+        };
+      }
+    },
+    []
+  );
+
+  const handleClosePaperTrade = useCallback(
+    async (trade: PaperTrade, exitPrice: number) => {
+      const closedIso = new Date().toISOString();
+      const roundedExit = Number(exitPrice.toFixed(2));
+      try {
+        const res = await closePaperTrade({
+          id: trade.id,
+          exit_price: roundedExit,
+        });
+        setPaperStorageMode(res.storage);
+        setPaperTrades((prev) => {
+          const next = prev.map((item) => {
+            if (item.id !== trade.id) return item;
+            if (res.trade) return res.trade;
+            return {
+              ...item,
+              status: "CLOSED" as const,
+              exit_price: roundedExit,
+              closed_utc: closedIso,
+            };
+          });
+          if (res.fallback) {
+            writeLocalPaperTrades(next);
+          }
+          return next;
+        });
+      } catch {
+        // Fallback close locally if request failed
+        setPaperTrades((prev) => {
+          const next = prev.map((item) =>
+            item.id === trade.id
+              ? {
+                  ...item,
+                  status: "CLOSED" as const,
+                  exit_price: roundedExit,
+                  closed_utc: closedIso,
+                }
+              : item
+          );
+          writeLocalPaperTrades(next);
+          return next;
+        });
+      }
+    },
+    []
+  );
 
   const refreshData = useCallback(async () => {
     setRefreshing(true);
@@ -256,6 +433,24 @@ export function TerminalDashboard() {
       el.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }, []);
+
+  const ltpByTicker = useMemo<Record<string, number>>(() => {
+    const map: Record<string, number> = {};
+    if (!data) return map;
+    for (const item of data.upperCircuit.items) {
+      map[item.nse_ticker.toUpperCase()] = item.last_price;
+    }
+    for (const item of data.topGainers.items) {
+      map[item.nse_ticker.toUpperCase()] = item.last_price;
+    }
+    for (const item of data.intradayBounds.items) {
+      map[item.nse_ticker.toUpperCase()] = item.last_price;
+    }
+    for (const sig of data.liveCandlesticks.signals) {
+      map[sig.nse_ticker.toUpperCase()] = sig.last_price;
+    }
+    return map;
+  }, [data]);
 
   const tierCounts = useMemo(() => {
     const items = data?.intradayBounds.items ?? [];
@@ -396,7 +591,11 @@ export function TerminalDashboard() {
   );
 
   const activeDockId: DockSectionId =
-    activeSection === "section-horizon" ? "section-ranges" : activeSection;
+    activeSection === "section-catalysts"
+      ? "section-overview"
+      : activeSection === "section-ranges" || activeSection === "section-horizon"
+        ? "section-gainers"
+        : activeSection;
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden pb-24 md:pb-8">
@@ -426,6 +625,30 @@ export function TerminalDashboard() {
               </p>
             </div>
           </div>
+
+          {/* Prominent Ctrl+K Search & Ask AI Pill (Desktop & Mobile) */}
+          <button
+            type="button"
+            onClick={() => openCommandPalette("search")}
+            aria-label="Search tickers or Ask NSE-Pulse AI (Ctrl+K)"
+            className="group mx-1 flex min-h-[36px] flex-1 max-w-md items-center justify-between gap-2 rounded-xl border border-white/[0.1] bg-[#0d1322]/90 px-3 py-1.5 text-left transition-all duration-200 hover:border-[#38bdf8]/45 hover:bg-[#0d1322] hover:shadow-[0_0_20px_rgba(56,189,248,0.14)]"
+          >
+            <span className="flex min-w-0 items-center gap-2">
+              <Search className="h-3.5 w-3.5 shrink-0 text-[#38bdf8]" />
+              <span className="truncate text-xs text-slate-400 group-hover:text-slate-200">
+                <span className="hidden sm:inline">
+                  Search 35 tickers or Ask NSE-Pulse AI...
+                </span>
+                <span className="sm:hidden">Search / Ask AI...</span>
+              </span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-1">
+              <Sparkles className="h-3 w-3 text-[#38bdf8]/80 sm:hidden" />
+              <kbd className="hidden rounded-md border border-white/[0.12] bg-[#060912] px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-300 sm:inline-block">
+                Ctrl K
+              </kbd>
+            </span>
+          </button>
 
           {/* Right Status & Action Cluster */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -779,6 +1002,16 @@ export function TerminalDashboard() {
           onSelectTicker={handleSelectTicker}
         />
 
+        {/* Phase 11: One-Click Paper Portfolio Tracker (Neon + localStorage Fallback) */}
+        <PaperPortfolioPanel
+          trades={paperTrades}
+          storageMode={paperStorageMode}
+          loading={paperTradesLoading}
+          ltpByTicker={ltpByTicker}
+          onCloseTrade={handleClosePaperTrade}
+          onSelectTicker={handleSelectTicker}
+        />
+
         {/* Panel 1: Bullish vs. Bearish / Loss Risk Catalysts */}
         <CatalystSplitPanel
           catalysts={data.catalysts}
@@ -840,12 +1073,23 @@ export function TerminalDashboard() {
         </footer>
       </main>
 
-      {/* Phase 10: Flagship Stock Deep-Dive Slide-Over Drawer */}
+      {/* Phase 10 + 11: Flagship Stock Deep-Dive Slide-Over Drawer with Track Paper Trade CTA */}
       <StockDeepDiveDrawer
         ticker={selectedTicker}
         data={data}
         onClose={() => setSelectedTicker(null)}
+        onTrackPaperTrade={handleTrackPaperTrade}
       />
+
+      {/* Phase 11: Ctrl+K Obsidian-Glass Command Palette & Grounded Ask NSE-Pulse AI */}
+      {commandPaletteOpen ? (
+        <CommandPalette
+          initialMode={commandPaletteMode}
+          data={data}
+          onClose={() => setCommandPaletteOpen(false)}
+          onSelectTicker={handleSelectTicker}
+        />
+      ) : null}
 
       {/* Mobile Native-Feel Frosted-Glass Bottom Navigation Dock (< md, 44px+ touch targets) */}
       <nav
@@ -884,6 +1128,18 @@ export function TerminalDashboard() {
               </button>
             );
           })}
+          {/* Mobile Bar Trigger for CommandPalette / Ask NSE-Pulse AI */}
+          <button
+            type="button"
+            onClick={() => openCommandPalette("ask")}
+            aria-label="Open Ask NSE-Pulse AI and ticker search"
+            className="relative flex min-h-[50px] min-w-[44px] flex-col items-center justify-center gap-1 rounded-xl bg-[#38bdf8]/10 px-1 py-1.5 text-[#7dd3fc] transition-all duration-200 hover:bg-[#38bdf8]/20 active:scale-95"
+          >
+            <Sparkles className="h-4 w-4 drop-shadow-[0_0_8px_rgba(56,189,248,0.65)]" />
+            <span className="font-mono text-[9px] font-semibold tracking-tight">
+              Ask AI
+            </span>
+          </button>
         </div>
       </nav>
     </div>

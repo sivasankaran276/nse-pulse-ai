@@ -3,12 +3,16 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import {
   AlertTriangle,
+  Briefcase,
   Calculator,
   CandlestickChart,
+  CheckCircle2,
   ExternalLink,
   Eye,
   Flame,
   Layers,
+  Loader2,
+  Lock,
   ShieldCheck,
   Sparkles,
   TrendingDown,
@@ -27,9 +31,11 @@ import {
   type CandlestickSignalItem,
   type CandlestickTimeframe,
   type CatalystItem,
+  type CreatePaperTradeInput,
   type DashboardPayload,
   type IntradayStockBoundsItem,
   type ModelDriver,
+  type PaperTradeSide,
   type TopGainerItem,
   type UpperCircuitWatchItem,
 } from "@/lib/api";
@@ -46,6 +52,9 @@ interface StockDeepDiveDrawerProps {
   ticker: string | null;
   data: DashboardPayload;
   onClose: () => void;
+  onTrackPaperTrade?: (
+    input: CreatePaperTradeInput
+  ) => Promise<{ ok: boolean; error?: string; storage?: string }>;
 }
 
 const CAPITAL_PRESETS = [10000, 25000, 50000, 100000] as const;
@@ -602,11 +611,18 @@ export function StockDeepDiveDrawer({
   ticker,
   data,
   onClose,
+  onTrackPaperTrade,
 }: StockDeepDiveDrawerProps) {
   const [timeframe, setTimeframe] = useState<CandlestickTimeframe>("15m");
   const [capitalInput, setCapitalInput] = useState<string>("25000");
   const [riskPctInput, setRiskPctInput] = useState<string>("1.5");
   const [entryMode, setEntryMode] = useState<"LTP" | "OPEN">("LTP");
+  const [submittingTrade, setSubmittingTrade] = useState(false);
+  const [tradeFeedback, setTradeFeedback] = useState<{
+    ticker: string;
+    ok: boolean;
+    message: string;
+  } | null>(null);
 
   // Lock body scroll & close on Escape while drawer is open
   useEffect(() => {
@@ -1326,6 +1342,100 @@ export function StockDeepDiveDrawer({
                   style={{ left: `${entryBarPct}%` }}
                 />
               </div>
+            </div>
+
+            {/* Phase 11: One-Click Track Paper Trade CTA (Strictly Tech < ₹500 Actionable Only) */}
+            <div className="mt-3.5 border-t border-white/[0.07] pt-3.5">
+              {riskCalc.isActionableTrade && onTrackPaperTrade ? (
+                <div className="space-y-2">
+                  <button
+                    type="button"
+                    disabled={submittingTrade || riskCalc.shareQty <= 0}
+                    onClick={async () => {
+                      if (!riskCalc.isActionableTrade || riskCalc.shareQty <= 0)
+                        return;
+                      const side: PaperTradeSide =
+                        context.tradeSuggestion === "SELL" ? "SELL" : "BUY";
+                      setSubmittingTrade(true);
+                      setTradeFeedback(null);
+                      try {
+                        const result = await onTrackPaperTrade({
+                          nse_ticker: context.ticker,
+                          side,
+                          tech_tier: context.techTier,
+                          entry_price: Number(riskCalc.entry.toFixed(2)),
+                          quantity: riskCalc.shareQty,
+                          stop_loss: Number(riskCalc.stopLoss.toFixed(2)),
+                          target_price: Number(riskCalc.target.toFixed(2)),
+                          notes: `${entryMode} entry · R:R 1:${riskCalc.rrRatio.toFixed(2)}`,
+                        });
+                        if (result.ok) {
+                          setTradeFeedback({
+                            ticker: context.ticker,
+                            ok: true,
+                            message: `Tracked ${side} ${riskCalc.shareQty} sh of ${context.ticker} @ ${formatInr(riskCalc.entry)} (${result.storage === "neon" ? "Neon DB" : "Local Ledger"}).`,
+                          });
+                        } else {
+                          setTradeFeedback({
+                            ticker: context.ticker,
+                            ok: false,
+                            message:
+                              result.error || "Unable to open paper trade.",
+                          });
+                        }
+                      } finally {
+                        setSubmittingTrade(false);
+                      }
+                    }}
+                    className={`flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border px-4 py-2.5 font-mono text-xs font-bold tracking-wide transition-all disabled:cursor-not-allowed disabled:opacity-50 ${
+                      context.tradeSuggestion === "SELL"
+                        ? "border-[#f43f5e]/55 bg-[#f43f5e]/18 text-rose-100 shadow-[0_0_20px_rgba(244,63,94,0.2)] hover:bg-[#f43f5e]/28"
+                        : "border-[#10b981]/55 bg-[#10b981]/18 text-emerald-100 shadow-[0_0_20px_rgba(16,185,129,0.2)] hover:bg-[#10b981]/28"
+                    }`}
+                  >
+                    {submittingTrade ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Briefcase className="h-4 w-4" />
+                    )}
+                    <span>
+                      Track Paper Trade &middot; {context.tradeSuggestion}{" "}
+                      {riskCalc.shareQty.toLocaleString("en-IN")} sh @{" "}
+                      {formatInr(riskCalc.entry)}
+                    </span>
+                  </button>
+
+                  {tradeFeedback && tradeFeedback.ticker === context.ticker ? (
+                    <div
+                      className={`flex items-center gap-2 rounded-xl border px-3 py-2 font-mono text-[11px] ${
+                        tradeFeedback.ok
+                          ? "border-[#10b981]/40 bg-[#10b981]/12 text-emerald-200"
+                          : "border-[#f43f5e]/40 bg-[#f43f5e]/12 text-rose-200"
+                      }`}
+                    >
+                      {tradeFeedback.ok ? (
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#10b981]" />
+                      ) : (
+                        <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[#f43f5e]" />
+                      )}
+                      <span>{tradeFeedback.message}</span>
+                    </div>
+                  ) : null}
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  title="Only actionable Tech < ₹500 picks with BUY/SELL suggestions can open paper trades"
+                  className="flex min-h-[42px] w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.025] px-4 py-2 font-mono text-[11px] text-slate-500"
+                >
+                  <Lock className="h-3.5 w-3.5" />
+                  <span>
+                    Track Paper Trade Locked &mdash; Actionable Tech &lt; ₹500
+                    Only
+                  </span>
+                </button>
+              )}
             </div>
           </section>
         </div>

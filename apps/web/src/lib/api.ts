@@ -301,6 +301,65 @@ export interface HealthResponse {
   snapshots: Record<string, boolean>;
 }
 
+export type PaperTradeSide = "BUY" | "SELL";
+export type PaperTradeStatus = "OPEN" | "CLOSED";
+export type PaperTradeStorageMode = "neon" | "local_fallback";
+
+export interface PaperTrade {
+  id: string;
+  nse_ticker: string;
+  side: PaperTradeSide;
+  tech_tier: TechTier;
+  entry_price: number;
+  quantity: number;
+  stop_loss: number | null;
+  target_price: number | null;
+  status: PaperTradeStatus;
+  exit_price: number | null;
+  opened_utc: string;
+  closed_utc: string | null;
+  notes: string | null;
+}
+
+export interface CreatePaperTradeInput {
+  nse_ticker: string;
+  side: PaperTradeSide;
+  tech_tier?: TechTier;
+  entry_price: number;
+  quantity: number;
+  stop_loss?: number | null;
+  target_price?: number | null;
+  notes?: string | null;
+}
+
+export interface ClosePaperTradeInput {
+  id: string;
+  exit_price: number;
+  notes?: string | null;
+}
+
+export interface PaperTradesListResponse {
+  trades: PaperTrade[];
+  storage: PaperTradeStorageMode;
+  fallback: boolean;
+  detail?: string;
+}
+
+export interface PaperTradeMutationResponse {
+  trade: PaperTrade | null;
+  storage: PaperTradeStorageMode;
+  fallback: boolean;
+  detail?: string;
+}
+
+export interface AskResponse {
+  answer: string;
+  mode: "gemini-2.5-flash" | "deterministic";
+  cited_tickers: string[];
+  trade_date: string | null;
+  generated_utc: string;
+}
+
 export interface DashboardPayload {
   regime: SectorRegimeResponse;
   catalysts: CatalystsResponse;
@@ -375,6 +434,75 @@ export function fetchLiveCandlesticks(
 
 export function fetchAccuracyScorecard(): Promise<AccuracyScorecardResponse> {
   return fetchJson<AccuracyScorecardResponse>("/api/accuracy-scorecard");
+}
+
+export async function fetchPaperTrades(): Promise<PaperTradesListResponse> {
+  return fetchJson<PaperTradesListResponse>("/api/paper-trades");
+}
+
+export async function createPaperTrade(
+  input: CreatePaperTradeInput
+): Promise<PaperTradeMutationResponse> {
+  const res = await fetch(`${getApiBaseUrl()}/api/paper-trades`, {
+    method: "POST",
+    cache: "no-store",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(input),
+  });
+  const body = (await res.json().catch(() => ({}))) as PaperTradeMutationResponse & {
+    detail?: string;
+  };
+  if (!res.ok) {
+    throw new Error(
+      body.detail || `Failed to create paper trade (${res.status})`
+    );
+  }
+  return body;
+}
+
+export async function closePaperTrade(
+  input: ClosePaperTradeInput
+): Promise<PaperTradeMutationResponse> {
+  const res = await fetch(`${getApiBaseUrl()}/api/paper-trades`, {
+    method: "PATCH",
+    cache: "no-store",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(input),
+  });
+  const body = (await res.json().catch(() => ({}))) as PaperTradeMutationResponse & {
+    detail?: string;
+  };
+  if (!res.ok) {
+    throw new Error(
+      body.detail || `Failed to close paper trade (${res.status})`
+    );
+  }
+  return body;
+}
+
+export async function askNsePulse(question: string): Promise<AskResponse> {
+  const res = await fetch(`${getApiBaseUrl()}/api/ask`, {
+    method: "POST",
+    cache: "no-store",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({ question }),
+  });
+  const body = (await res.json().catch(() => ({}))) as AskResponse & {
+    detail?: string;
+  };
+  if (!res.ok) {
+    throw new Error(body.detail || `Ask NSE-Pulse failed (${res.status})`);
+  }
+  return body;
 }
 
 export async function fetchDashboardData(): Promise<DashboardPayload> {

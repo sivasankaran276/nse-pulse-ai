@@ -24,6 +24,8 @@ jobs:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       PYTHONPATH: services/ml-engine
 
     steps:
@@ -66,4 +68,15 @@ jobs:
             python services/ml-engine/pipelines/publish_to_neon.py --dry-run
           else
             python services/ml-engine/pipelines/publish_to_neon.py
+          fi
+
+      - name: Step 8 — Send Automated Telegram Morning Brief
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python services/ml-engine/pipelines/telegram_alerts.py --dry-run
+          else
+            python services/ml-engine/pipelines/telegram_alerts.py
           fi

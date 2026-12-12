@@ -74,6 +74,25 @@ async function readLocalSnapshot(endpoint: SnapshotEndpoint): Promise<unknown> {
   return null;
 }
 
+export async function loadSnapshotData<T = unknown>(
+  endpoint: SnapshotEndpoint
+): Promise<T | null> {
+  const databaseUrl = process.env.DATABASE_URL?.trim();
+  if (databaseUrl) {
+    try {
+      const payload = await fetchNeonSnapshotCached(endpoint, databaseUrl);
+      if (payload !== null) {
+        return payload as T;
+      }
+    } catch {
+      // Fall through to local processed JSON snapshot if Neon is unreachable
+    }
+  }
+
+  const localPayload = await readLocalSnapshot(endpoint);
+  return localPayload !== null ? (localPayload as T) : null;
+}
+
 export async function serveSnapshot(
   endpoint: SnapshotEndpoint,
   transform?: (payload: unknown) => unknown
